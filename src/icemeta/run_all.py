@@ -3,8 +3,8 @@
     python -m icemeta.run_all [--hasta ETAPA] [--parcial]
 
 Cada etapa se importa en diferido: `--help` y las etapas ya construidas
-funcionan aunque falten las posteriores. La consola solo muestra avance y
-tiempos por etapa, nunca datos crudos ni secretos (§4.5).
+funcionan aunque falten las posteriores. La consola solo muestra avance,
+tiempos y métricas agregadas, nunca datos crudos ni secretos (§4.5).
 """
 
 import argparse
@@ -108,7 +108,17 @@ def _fijar_semilla(seed: int) -> None:
 
 
 def _etl(e: Estado, cfg: Config, modo: str) -> None:
-    e["datos"] = _atributo("etl", "cargar")(cfg.data_dir)
+    datos = _atributo("etl", "cargar")(cfg.data_dir)
+    e["datos"] = datos
+    # La etapa es pura: el orquestador guarda sus tablas intermedias (§7.1, punto 13).
+    for nombre in _atributo("etl", "TABLAS_INTERIM"):
+        getattr(datos, nombre).to_parquet(cfg.interim_dir / f"{nombre}.parquet", index=False)
+    metricas = getattr(datos, "validacion", {}).get("etl", {})
+    if metricas:
+        log.info(
+            "ETL: %s",
+            ", ".join(f"{k}={round(v, 4) if isinstance(v, float) else v}" for k, v in metricas.items()),
+        )
 
 
 def _ciclos(e: Estado, cfg: Config, modo: str) -> None:

@@ -253,7 +253,7 @@ El ICE promedia, así que un buen resultado en un subíndice compensa uno malo e
 - **Hallazgos en conceptos (`concepts` ya deduplicados):**
   - Los 22 hogares registran descuentos en `Subsidios` (hasta ~15 % sobre energía activa, perfil típico de estrato 3) y ninguno registra cobro positivo en `Contribución`.
   - **Piso de subsistencia confirmado: 130,0 kWh-mes.** Al despejar el tope del subsidio del 15 % en las 172 facturas con consumo > 200 kWh se obtiene exactamente 130,0 kWh-mes (> 1.000 msnm, Valle de Aburrá).
-  - Hay cobros reales positivos por **`Energía reactiva en exceso`** (hasta ~\$109.093 COP en una factura mensual; **cifra por reconfirmar con `concepts` deduplicado**). Respaldan el caso de negocio de `EPM_A_TU_PUERTA · Corrección Reactiva`.
+  - Hay cobros reales positivos por **`Energía reactiva en exceso`** (hasta ~\$109.149 COP por factura válida, ~\$109.093 en un solo cobro; cifras verificadas con `concepts` deduplicado). Respaldan el caso de negocio de `EPM_A_TU_PUERTA · Corrección Reactiva`.
   - 1 hogar presenta autogeneración solar activa (`injec > 0`).
 - **Curva oficial de referencia:** valle a las 4:00 a. m. (0,12 kWh) y pico a las 8:00 p. m. (0,30 kWh).
 

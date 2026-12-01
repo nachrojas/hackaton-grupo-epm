@@ -1,9 +1,12 @@
-"""Pruebas del pipeline. T1.1: configuración y orquestador (docs/03 §4.2 y §7.0).
+"""Pruebas del pipeline: configuración y orquestador (T1.1, docs/03 §4.2 y §7.0) y ETL (T1.2, §7.1).
 
-No leen data/ ni artifacts/interim/: las etapas se simulan con módulos falsos y
-todas las rutas de escritura apuntan a carpetas temporales.
+Todas las escrituras van a carpetas temporales. Las pruebas del orquestador
+simulan las etapas con módulos falsos y las de la ETL usan datos sintéticos
+inventados. Solo `test_etl_datos_reales_cumple_t12` lee data/ y únicamente
+compara agregados; se omite si los CSV no están (solo existen en el equipo de Ignacio).
 """
 
+import csv
 import os
 import random
 import subprocess
@@ -11,12 +14,13 @@ import sys
 import types
 from dataclasses import FrozenInstanceError
 
+import pandas as pd
 import pytest
 
 import contract.parametros
 from contract.parametros import repo_root
 from icemeta import config as config_mod
-from icemeta import run_all
+from icemeta import etl, run_all
 from icemeta.config import Config, cargar_config
 
 RAIZ = repo_root()
@@ -174,7 +178,7 @@ def _instalar_etapas_falsas(monkeypatch) -> dict[str, tuple]:
         return funcion
 
     modulos = {
-        "etl": {"cargar": falsa("etl.cargar", "DATOS")},
+        "etl": {"cargar": falsa("etl.cargar", "DATOS"), "TABLAS_INTERIM": ()},
         "ciclos": {
             "construir": falsa("ciclos.construir", "CICLOS"),
             "conciliar": falsa("ciclos.conciliar", "REPORTE"),
@@ -354,3 +358,219 @@ def test_t11_no_importa_pandas_ni_sklearn(tmp_path):
     proc = _python("-c", codigo, cwd=tmp_path)
     assert proc.returncode == 0, proc.stderr
     assert proc.stdout.strip() == "[]"
+
+
+def test_run_all_guarda_tablas_intermedias_del_etl(monkeypatch, cfg):
+    guardadas = []
+
+    class TablaFalsa:
+        def __init__(self, nombre):
+            self.nombre = nombre
+
+        def to_parquet(self, ruta, index=True):
+            guardadas.append((self.nombre, ruta, index))
+
+    datos = types.SimpleNamespace(
+        consumos=TablaFalsa("consumos"),
+        facturas=TablaFalsa("facturas"),
+        validacion={"etl": {"horas_n": 1}},
+    )
+    modulo = types.ModuleType("icemeta.etl")
+    modulo.cargar = lambda data_dir: datos
+    modulo.TABLAS_INTERIM = ("consumos", "facturas")
+    monkeypatch.setitem(sys.modules, "icemeta.etl", modulo)
+
+    run_all.ejecutar(hasta="etl", config=cfg)
+    assert guardadas == [
+        ("consumos", cfg.interim_dir / "consumos.parquet", False),
+        ("facturas", cfg.interim_dir / "facturas.parquet", False),
+    ]
+
+
+# ---------------------------------------------------------------------------- etl.py
+
+ACTIVA = ("Energía activa", 100.0, 800.0, 80000.0, "A1")
+ALUMBRADO = ("Alumbrado público", 1.0, 5000.0, 5000.0, None)
+REACTIVA = ("Energía reactiva en exceso", 10.0, 500.0, 5000.0, "R1")
+PRIVADO = ("CONCEPTO_PRIVADO_XYZ", 7.0, 11.0, 123457.0, "Z9")  # no debe aparecer en errores
+PAGO = {"date": "2025-10-20", "method": "pse", "payment_Value": 85000}
+
+
+def _conceptos(*items, veces=3):
+    """Literal de lista como en facturas.csv: la lista completa repetida `veces` veces."""
+    return repr([dict(zip(etl.CLAVE_CONCEPTO, item)) for item in items] * veces)
+
+
+def _horas(id_service, desde, hasta):
+    return [
+        [id_service, t.strftime("%Y-%m-%d %H:%M:%S"), 0.5, 0.0, 0.1, 0.0, 0.0, 0.0,
+         1.0, 0.0, 0.0, 120.0, 0.0, 0.0]
+        for t in pd.date_range(desde, hasta, freq="h")
+    ]
+
+
+def _tablas_sinteticas():
+    """Datos inventados con el esquema de docs/01 §6.D (no son datos de EPM).
+
+    H01: 2025-12-07 22:00 a 2025-12-09 01:00 (domingo parcial, lunes festivo
+    completo, martes parcial). H02: el lunes 2025-12-08 completo. Facturas: una
+    Pagada y una Pendiente de H01 (esta en dias_mora) y una Cancelada de H02 con el
+    mismo vencimiento, que no debe cruzar.
+    """
+    return {
+        "consumos.csv": _horas("H01", "2025-12-07 22:00", "2025-12-09 01:00")
+        + _horas("H02", "2025-12-08 00:00", "2025-12-08 23:00"),
+        "facturas.csv": [
+            ["H01", "C01", "2025-10-13", "2025-10-21", "2025-10-20", "Pagada", 85000,
+             _conceptos(ACTIVA, ALUMBRADO), repr([PAGO] * 3)],
+            ["H01", "C01", "2025-11-12", "2025-11-20", "", "Pendiente", 85000,
+             _conceptos(ACTIVA, REACTIVA), "[]"],
+            ["H02", "C02", "2025-11-12", "2025-11-20", "", "Cancelada", 1, _conceptos(ACTIVA), ""],
+        ],
+        "dias_mora.csv": [["F0001", "2025-11-20", 30]],
+        "fecha_pago.csv": [["F0001", "H01"], ["F0002", "H02"]],
+    }
+
+
+def _escribir(carpeta, tablas):
+    for nombre, filas in tablas.items():
+        with (carpeta / nombre).open("w", newline="", encoding="utf-8") as archivo:
+            escritor = csv.writer(archivo)
+            escritor.writerow(list(etl.COLUMNAS[nombre]))
+            escritor.writerows(filas)
+    return carpeta
+
+
+def test_etl_sintetico_cumple_7_1(tmp_path):
+    datos = etl.cargar(_escribir(tmp_path, _tablas_sinteticas()))
+    assert datos.validacion["etl"] == {
+        "facturas_n": 3,
+        "facturas_validas_n": 2,
+        "ratio_dup_concepts": 3.0,
+        "facturas_ratio_no_3_n": 0,
+        "pct_facturas_suma_ok": 100.0,
+        "ratio_dup_platform_payments": 3.0,
+        "horas_n": 52,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "join_dias_mora_ok_n": 1,
+    }
+    assert all(isinstance(getattr(datos, t), pd.DataFrame) for t in etl.TABLAS_INTERIM)
+    assert len(datos.conceptos) == 5  # 2 + 2 + 1 ítems reales
+    assert datos.facturas["cargos_cop"].tolist() == [85000.0, 85000.0, 80000.0]
+    assert datos.facturas["valida"].tolist() == [True, True, False]
+    assert len(datos.pagos) == 1  # triplicados → deduplicados
+    assert datos.facturas["dias_mora"].notna().tolist() == [False, True, False]
+    assert datos.facturas.loc[1, "dias_mora"] == 30
+    assert {"concepts", "platform_payments"}.isdisjoint(datos.facturas.columns)
+
+
+def test_etl_columnas_derivadas_dias_completos_y_calidad(tmp_path):
+    datos = etl.cargar(_escribir(tmp_path, _tablas_sinteticas()))
+    h01 = datos.consumos[datos.consumos["id_service"] == "H01"]
+    por_dia = h01.groupby("fecha").agg(
+        laboral=("laboral", "first"), completo=("dia_completo", "first"), horas=("hora", "size")
+    )
+    assert por_dia["laboral"].tolist() == [False, False, True]  # domingo, festivo, martes
+    assert por_dia["completo"].tolist() == [False, True, False]
+    assert por_dia["horas"].tolist() == [2, 24, 2]
+    assert set(h01["mes"]) == {"2025-12"}
+    assert h01["hora"].between(0, 23).all()
+
+    calidad = datos.calidad.set_index("id_service")
+    assert calidad.loc["H01", "cobertura_18m_pct"] == 100.0
+    assert calidad.loc["H02", "cobertura_18m_pct"] == pytest.approx(100 * 24 / 28)
+    assert calidad["huecos_internos_pct"].tolist() == [0.0, 0.0]
+    assert calidad["dias_completos_n"].tolist() == [1, 1]
+    assert (calidad.loc["H01", "inicio_serie"], calidad.loc["H01", "fin_serie"]) == ("2025-12", "2025-12")
+    assert datos.validacion["cobertura"] == {
+        "pct_global": pytest.approx(100 * 52 / 56),
+        "horas_min": 24,
+        "horas_max": 28,
+    }
+
+
+def test_etl_platform_payments_sin_triplicar_se_dejan(tmp_path):
+    tablas = _tablas_sinteticas()
+    otro = {"date": "2025-10-21", "method": "pse", "payment_Value": 1000}
+    tablas["facturas.csv"][0][8] = repr([PAGO, otro])
+    datos = etl.cargar(_escribir(tmp_path, tablas))
+    assert datos.validacion["etl"]["ratio_dup_platform_payments"] == 1.0
+    assert len(datos.pagos) == 2
+
+
+def _conceptos_no_multiplo(t):
+    t["facturas.csv"][0][7] = repr(
+        [dict(zip(etl.CLAVE_CONCEPTO, PRIVADO))] * 2 + [dict(zip(etl.CLAVE_CONCEPTO, ACTIVA))] * 3
+    )
+
+
+def _lista_ilegible(t):
+    t["facturas.csv"][0][7] = "[{'concept': CONCEPTO_PRIVADO_XYZ, 'total': 123457}]"
+
+
+def _sumas_descuadradas(t):
+    for fila in t["facturas.csv"][:2]:
+        fila[6] = 1
+
+
+def _mora_sin_cruce(t):
+    t["dias_mora.csv"][0][1] = "2025-11-21"
+
+
+def _hueco(t):
+    del t["consumos.csv"][10]
+
+
+def _hora_duplicada(t):
+    t["consumos.csv"].append(list(t["consumos.csv"][10]))
+
+
+@pytest.mark.parametrize(
+    "alterar, patron",
+    [
+        (_conceptos_no_multiplo, "múltiplo de 3"),
+        (_lista_ilegible, "ast.literal_eval"),
+        (_sumas_descuadradas, r"pct_facturas_suma_ok = 0\.0"),
+        (_mora_sin_cruce, "join_dias_mora_ok_n = 0/1"),
+        (_hueco, "horas faltantes"),
+        (_hora_duplicada, "horas duplicadas"),
+    ],
+)
+def test_etl_exigencias_fallan_solo_con_agregados(tmp_path, alterar, patron):
+    tablas = _tablas_sinteticas()
+    alterar(tablas)
+    with pytest.raises(etl.ErrorETL, match=patron) as error:
+        etl.cargar(_escribir(tmp_path, tablas))
+    mensaje = str(error.value)
+    assert "CONCEPTO_PRIVADO_XYZ" not in mensaje and "123457" not in mensaje
+
+
+def test_etl_archivo_faltante(tmp_path):
+    carpeta = _escribir(tmp_path, _tablas_sinteticas())
+    (carpeta / "fecha_pago.csv").unlink()
+    with pytest.raises(etl.ErrorETL, match="Falta fecha_pago.csv"):
+        etl.cargar(carpeta)
+
+
+@pytest.fixture(scope="module")
+def datos_reales():
+    data_dir = cargar_config().data_dir
+    if not all((data_dir / nombre).is_file() for nombre in etl.COLUMNAS):
+        pytest.skip("Sin los CSV de EPM en ICE_DATA_DIR (solo están en el equipo de Ignacio).")
+    return etl.cargar(data_dir)
+
+
+def test_etl_datos_reales_cumple_t12(datos_reales):
+    """Checklist de T1.2 sobre los datos reales; solo compara agregados."""
+    m = datos_reales.validacion["etl"]
+    assert m["facturas_n"] == 345
+    assert m["facturas_validas_n"] == 318
+    assert m["ratio_dup_concepts"] == 3.0
+    assert m["facturas_ratio_no_3_n"] == 0
+    assert m["pct_facturas_suma_ok"] >= 70.0
+    assert m["horas_n"] == 249_450
+    assert m["huecos_internos_pct"] == 0.0
+    assert m["duplicados_n"] == 0
+    assert m["join_dias_mora_ok_n"] == 32
+    assert len(datos_reales.calidad) == 22
