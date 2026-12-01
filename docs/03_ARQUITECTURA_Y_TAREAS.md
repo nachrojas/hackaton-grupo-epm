@@ -278,6 +278,10 @@ artifacts/interim/
 venv/
 __pycache__/
 *.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
 .ipynb_checkpoints/
 .pytest_cache/
 *.sqlite3
@@ -356,7 +360,7 @@ Thumbs.db
 ### 6.1 Convenciones
 - `artifacts/<modo>/` contiene exactamente 6 archivos: `manifest.json`, `ice_tabla.csv`, `hogares.json`, `segmentos.json`, `kpis_nino.json` y `validacion.json`.
 - **Formato:** UTF-8; JSON con indentación 2; CSV separado por `,` y con punto decimal.
-- **Redondeo:** COP sin decimales; MW, MWh y GWh con 6; todo lo demás con 4.
+- **Redondeo:** COP sin decimales; MW, MWh y GWh con 6; todo lo demás con 4. Se redondea antes de derivar: lo que `validate` recalcula con `contract.reglas` (umbrales recalibrados, semáforos, `en_riesgo_base`, `kpis.muestra_22` y sensibilidades) se calcula sobre los campos ya redondeados de `hogares.json` y `manifest`, y después se redondea. Así, un `p_mora` a menos de 5e-5 de un umbral no cambia de color entre el pipeline y `validate`. `por_100k` y `universo_epm` escalan `muestra_22` antes de su redondeo, para no perder precisión.
 - **Unidad por sufijo:** `_kwh`, `_kwh_dia`, `_kwh_mes`, `_w`, `_kw`, `_mw`, `_mwh`, `_gwh`, `_cop`, `_cop_mes`, `_cop_kwh`, `_pct` (0–100), `_n` (conteo). Prefijo `p_` = probabilidad (0–1). `delta_f_*` = fracción de la factura.
 - **Ids:** `id_service` `^H(0[1-9]|1[0-9]|2[0-2])$`; segmento `^S[1-9]$`; arquetipo `^A[1-9]$`.
 - **Enumeraciones:**
@@ -473,7 +477,7 @@ Raíz: `{"contract_version": "1.0.0", "hogares": [Hogar × 22]}`, ordenada por `
 | Modelo.campo | Tipo | Regla |
 |---|---|---|
 | Segmento.`id` · `nombre` · `arquetipo_dominante` | str | — |
-| Segmento.`prop_arquetipos` | dict[A → float] | suma 1 ± 1e-6 |
+| Segmento.`prop_arquetipos` | dict[A → float] | suma 1 ± 1e-3 |
 | Segmento.`tercil_consumo` | bajo \| medio \| alto | — |
 | Segmento.`referencia_cb` | segmento \| global | global si el segmento tiene < 3 hogares |
 | Ice.`total` · `cb` · `pf` · `sp` | float 0–100 | — |
@@ -509,7 +513,7 @@ Raíz: `{"contract_version": "1.0.0", "hogares": [Hogar × 22]}`, ordenada por `
 | Usos.`pct` | {permanente, alta_potencia, motores, resto} | suma 100 ± 0,1 |
 | Usos.`kwh_mes` | ídem | suma = `kwh_mes` ± 0,5 % |
 | Usos.`autogeneracion_pct` · `inyeccion_kwh_mes` | float | 0 si no hay inyección |
-| Usos.`perfil_24h_kwh` | {permanente, alta_potencia, motores, resto, total, inyeccion}: list[24] | las 4 capas suman el total por hora ± 1e-6 |
+| Usos.`perfil_24h_kwh` | {permanente, alta_potencia, motores, resto, total, inyeccion}: list[24] | las 4 capas suman el total por hora ± 1e-3 |
 | Vpp.`elegible` | bool | — |
 | Vpp.`kw_ventana` · `kw_flex` | float | — |
 | Vpp.`w_evento` | {bajo, base, alto} | — |
@@ -525,7 +529,7 @@ Raíz: `{"contract_version": "1.0.0", "hogares": [Hogar × 22]}`, ordenada por `
 | Calidad.`conciliacion_error_mediano_pct` · `ciclos_fuera_tolerancia_n` | float · int | — |
 | Calidad.`nilm_cierre_ok` | bool | — |
 
-Ejemplo de un hogar (valores ilustrativos y coherentes entre sí):
+Ejemplo de un hogar (valores ilustrativos y coherentes entre sí; en `recomendaciones` se muestra solo la de prioridad 1, aunque las reglas de §7.9 pueden asignarle hasta 3):
 ```jsonc
 {
   "id_service": "H07",
@@ -580,7 +584,7 @@ Ejemplo de un hogar (valores ilustrativos y coherentes entre sí):
 |---|---|---|
 | `metodo` | {unidad: "dia_hogar", n_curvas, k_evaluados: [{k, silueta}], k_elegido, silueta, estabilidad_ari_media} | — |
 | `curva_referencia_reto` | {valle: {hora: 4, kwh: 0.12}, pico: {hora: 20, kwh: 0.30}} | fija |
-| `arquetipos` | list[{id, nombre, n_dias, pct_dias, hora_pico, curva_norm_24h[24]}] | cada curva suma 1 |
+| `arquetipos` | list[{id, nombre, n_dias, pct_dias, hora_pico, curva_norm_24h[24]}] | cada curva suma 1 ± 2e-3 |
 | `segmentos` | list[{id, nombre, arquetipo, hogares[], n_hogares, curva_kwh_24h[24], kwh_dia_mediana, w_permanente_mediana}] | hogares disjuntos; unión = 22 |
 | `patrones_portafolio` | {meses[18] (2025-04…2026-09), n_hogares_mes[18], kwh_dia_promedio_mes[18], heatmap_mes_hora_kwh[18][24], laboral_24h[24], no_laboral_24h[24]} | solo a nivel portafolio |
 | `correlaciones` | {variables[8], spearman[8][8]} | variables: kwh_dia, w_permanente, e_punta_pct, f_flex_pct, r_proyectado, p_mora, prop_subsidio_pct, ice |
@@ -638,23 +642,23 @@ CLI: `validar <dir> [--publicacion]` y `auditar-repo`. Imprime solo un resumen. 
   - Están los 6 archivos y cada uno parsea con su modelo.
   - `contract_version = 1.0.0`.
   - Ids H01–H22 únicos en `hogares.json` y en `ice_tabla.csv`.
-- **B · Coherencia** (modos `mock`, `parcial` y `real`):
+- **B · Coherencia** (modos `mock`, `parcial` y `real`; toda regla se evalúa con `manifest.parametros`, nunca con constantes del código, porque `p_amarillo` y `p_rojo` cambian entre `mock` y `real`):
   1. `ice_tabla` y `hogares` coinciden en ICE, subíndices, semáforos, `p_mora`, usos y productos.
   2. `ice.total = reglas.ice_total(...)` ± 0,05.
-  3. Los semáforos coinciden con `reglas` evaluadas con `alza_base`.
-  4. Las 4 capas NILM suman el total por hora (± 1e-6), todas ≥ 0, y `usos.pct` suma 100 ± 0,1.
+  3. Los semáforos coinciden exactamente con `reglas` evaluadas con `alza_base` y con `p_amarillo`, `p_rojo`, `tau`, `r_verde` y `r_rojo` de `manifest.parametros` (en `mock`, 0,30 · 0,55; en `real`, los recalibrados de §7.7).
+  4. Las 4 capas NILM suman el total por hora (± 1e-3; peor caso de redondeo: 2,5e-4), todas ≥ 0, y `usos.pct` suma 100 ± 0,1.
   5. Recomendaciones:
      - Entre 1 y 3, con prioridades consecutivas.
      - Combinación válida y `nombre_display` exacto.
      - Impactos ≥ 0 en cada recomendación. `bajo ≤ base ≤ alto` se exige en P1, en las recomendaciones de tipo `evento` y en la suma de las recomendaciones `estructural` del hogar (para `kwh_mes`, `cop_mes` y `w_20h`). En P2 y P3 estructurales no se exige: el tope sobre el remanente puede bajar el tramo `alto`.
-  6. `kpis.muestra_22 = reglas.kpis_bloque(...)` (tolerancia relativa 1e-6); `por_100k` y `universo_epm` escalan solo magnitudes extensivas con `escalar(muestra)` (`clientes_en_riesgo_pct` permanece invariante).
-  7. `sensibilidad_alza` en `alza_pct = alza_base × 100` = KPI muestra/base; `sensibilidad_vpp` con `participacion = participacion_pct / 100` = `reglas.mw_evento`.
-  8. Segmentos disjuntos con unión de 22 hogares; curvas de 24 valores; `prop_arquetipos` suma 1.
+  6. `kpis.muestra_22 = reglas.kpis_bloque(...)`; `por_100k` y `universo_epm` escalan solo magnitudes extensivas con `escalar(muestra)` (`clientes_en_riesgo_pct` permanece invariante). Los conteos coinciden exactamente; cada float `a` coincide con su recálculo `b` si `|a − b| ≤ (1 + f) · 0,5 · 10^(−d) + 1e-9`, con `d` = decimales de `a` según §6.1 (6 en MW, MWh y GWh; 0 en COP; 4 en el resto) y `f` = 0 en `muestra_22`, o escala / `n_hogares` en `por_100k` (100.000 / 22) y `universo_epm` (2.620.000 / 22 por defecto). Una tolerancia relativa fija falla: con MW de muestra ~1e-4, el redondeo a 6 decimales ya da un error relativo de hasta 5e-3.
+  7. `sensibilidad_alza` en `alza_pct = alza_base × 100` = KPI muestra/base; `sensibilidad_vpp` con `participacion = participacion_pct / 100` = `reglas.mw_evento`. Ambas con la tolerancia de B.6 y `f` = 0.
+  8. Segmentos disjuntos con unión de 22 hogares; curvas de 24 valores; cada `curva_norm_24h` suma 1 ± 2e-3 (peor caso de redondeo: 24 × 0,5e-4 = 1,2e-3) y `prop_arquetipos` suma 1 ± 1e-3.
   9. `calidad.huecos_internos_pct = 0` y `duplicados_n = 0`.
   10. Los sha256 y bytes de `manifest.archivos` coinciden.
 - **C · Publicación** (`--publicacion`; también en modo `parcial`):
   1. La carpeta contiene solo los 6 archivos.
-  2. No hay ejes de fechas por hogar: en `hogares.json`, toda lista tiene 24 elementos (perfiles) o ≤ 3 (recomendaciones). Ninguna clave contiene `fecha`, `date` o `timestamp` fuera de esta lista blanca: `manifest.generado_en`, `manifest.fecha_corte`, `kpis_nino.ventana_nino`, `segmentos.patrones_portafolio.meses`, `calidad.inicio_serie` y `calidad.fin_serie`.
+  2. No hay ejes de fechas por hogar: en `hogares.json`, salvo la lista raíz `hogares` (22 elementos), toda lista tiene 24 elementos (perfiles) o ≤ 3 (recomendaciones). Ninguna clave contiene `fecha`, `date` o `timestamp` fuera de esta lista blanca: `manifest.generado_en`, `manifest.fecha_corte`, `kpis_nino.ventana_nino`, `segmentos.patrones_portafolio.meses`, `calidad.inicio_serie` y `calidad.fin_serie`.
   3. Cada archivo pesa < 1 MB.
   4. `modo` es `real` o `parcial`; nunca `mock` dentro de `artifacts/real/`.
 - **D · `auditar-repo`:** `git ls-files` y `git log --all --name-only --format=` no deben contener `data/`, `artifacts/interim/`, `*.zip`, `*.parquet` ni CSV distintos de `artifacts/{mock,real}/ice_tabla.csv`. Imprime OK o la lista de rutas (solo rutas).
