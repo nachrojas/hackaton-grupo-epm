@@ -1,0 +1,12 @@
+pandas>=2.2
+numpy>=1.26
+scipy>=1.13
+scikit-learn>=1.5
+pydantic>=2.7
+pyarrow>=16.0
+plotly>=5.22
+streamlit>=1.39
+matplotlib>=3.8
+openpyxl>=3.1
+python-dotenv>=1.0
+holidays>=0.50

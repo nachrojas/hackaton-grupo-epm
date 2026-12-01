@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ice-meta"
+version = "0.1.0"   # no se actualiza: los hitos se marcan con tags de Git
+requires-python = ">=3.11"
+
+[tool.setuptools]
+package-dir = {"icemeta" = "src/icemeta", "contract" = "contract", "entrega" = "entrega"}
+packages = ["icemeta", "contract", "entrega"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+testpaths = ["tests"]
