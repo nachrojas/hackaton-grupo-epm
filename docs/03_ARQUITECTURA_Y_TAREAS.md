@@ -1139,7 +1139,7 @@ h. **Calidad:** `cobertura_18m_pct`, `huecos_internos_pct` (0,0 %), error de con
 ## 11. Checklist secuencial
 
 ### Fase 0 · Arranque y contrato (mar 1 dic · meta 18:00 / 16:00)
-- [ ] **T0.1 [Ignacio]** Rama `chore/andamiaje` → PR a `dev`. Commit: `chore: andamiaje, regla de datos y docs de arquitectura`. Incluye:
+- [x] **T0.1 [Ignacio]** Rama `chore/andamiaje` → PR a `dev`. Commit: `chore: andamiaje, regla de datos y docs de arquitectura`. Incluye:
   - `.gitignore` (§4.3), `.env.example` (§4.2), `.claude/settings.json` (§4.4) y la sección de `CLAUDE.md` (§4.5);
   - `pyproject.toml` y `requirements*.txt` (§4.1);
   - `__init__.py` vacíos en `contract/`, `src/icemeta/`, `dashboard/`, `dashboard/vistas/` y `entrega/`, y `contract/parametros.py` solo con `repo_root()` (§4.2), para que T1.1 lo use desde el inicio; Henry lo completa en T0.5;
