@@ -172,12 +172,17 @@ El ICE promedia, así que un buen resultado en un subíndice compensa uno malo e
 | Dimensión | 🟢 Verde | 🟡 Amarillo | 🔴 Rojo |
 |---|---|---|---|
 | **Meta CREG** (R proyectado) | R < 0,90 (gana saldo a favor) | 0,90 ≤ R ≤ 1,10 (banda neutral) | R > 1,10 (paga recargo) |
-| **Pago y tarifa** (P(mora) y ΔF) | P < 0,20 y ΔF < 10 % | 0,20 ≤ P < 0,50, o ΔF ≥ 10 % | P ≥ 0,50, o (P ≥ 0,20 y ΔF ≥ 10 %) |
+| **Pago y tarifa** (P(mora) y ΔF) | P < p_amarillo y ΔF < τ | p_amarillo ≤ P < p_rojo, o ΔF ≥ τ | P ≥ p_rojo, o (P ≥ p_amarillo y ΔF ≥ τ) |
 
-- `ΔF = (recargo CREG proyectado + escenario de alza general) / factura de referencia`
-- Escenario de estrés: alza de +20 % sobre la tarifa. Es un parámetro editable, no una cifra oficial.
-- Los umbrales de P son provisionales y se ajustan según la calibración del modelo.
-- Hogares exentos del programa CREG: el semáforo usa solo la dimensión de pago.
+- `ΔF = recargo CREG proyectado / factura de referencia + alza general`.
+- **τ = 25 %** (editable) = alza de estrés de +20 % + 5 puntos de recargo propio. Con el umbral anterior de 10 %, el alza de +20 % bastaba sola para superarlo en los 22 hogares: ninguno podía quedar en verde y el semáforo no distinguía.
+- **Umbrales de P recalibrados** sobre la distribución calibrada de los 22 hogares:
+  - `p_amarillo = máx(0,20; percentil 33,3)`
+  - `p_rojo = máx(0,50; percentil 66,7)`
+
+  En producción se fijan con la población de EPM.
+- **Escenario de estrés:** alza de +20 % sobre la tarifa, editable entre 0 % y 40 %. Es un supuesto de simulación, no una cifra oficial.
+- **Hogares exentos del programa CREG:** el semáforo usa solo la dimensión de pago.
 
 ### 4.5 Salidas
 - **Tabla del ICE (22 hogares):** `id_service`, segmento, ICE, CB, PF, MM, SP, semáforo, meta CREG (kWh/día), R proyectado, P(mora), usos estimados (% permanente, alta potencia, motores, resto y autogeneración), kW flexibles a las 8 p. m. y top 3 productos.
@@ -197,19 +202,21 @@ El ICE promedia, así que un buen resultado en un subíndice compensa uno malo e
 
 | KPI | Definición operativa | Unidad |
 |---|---|---|
-| **GWh ahorrados** | Suma, sobre hogares y acciones, de ΔkWh/mes × 5 meses del verano energético (dic 2026 – abr 2027 [R30]) × adopción | GWh |
+| **GWh ahorrados** | Suma, sobre hogares y acciones de su plan, de ΔkWh/mes incremental × 5 meses del verano energético (dic 2026 – abr 2027 [R30]) × adopción | GWh |
 | **MW evitados en punta** | (a) **Estructural:** reducción promedio a las 8 p. m. sobre la demanda conjunta de los hogares (nunca la suma de picos individuales). (b) **Central virtual:** MW por evento = Σ mín(kW flexibles; % de respuesta × kW de la ventana) × participación | MW, reportando (a) y (b) por separado |
-| **Clientes en riesgo por alza tarifaria** | Hogares con P(mora) ≥ 0,20 y ΔF ≥ 10 % | N.º y % de hogares; COP de cartera expuesta |
+| **Clientes en riesgo por alza tarifaria** | Hogares con P(mora) ≥ p_amarillo y ΔF ≥ τ (25 %) con el alza de estrés de +20 %, más la curva de sensibilidad del alza entre 0 % y 40 % | N.º y % de hogares; COP de cartera expuesta |
 
 **Reglas de coherencia física**
 - 1 kWh consumido en una hora equivale a 1 kW promedio en esa hora: los MW salen directo de los kWh horarios.
 - Solar sin baterías aporta GWh pero casi 0 MW a las 8 p. m.
 - Mover consumo de hora reduce MW pero no ahorra GWh.
+- Los ahorros de un hogar se aplican en orden de prioridad sobre el consumo restante, así que nada se cuenta dos veces.
 
 **Escalamiento**
-- Cada KPI se reporta para los 22 hogares, **por cada 100.000 hogares** y para el universo de EPM: ≈ 2,62 millones de clientes y usuarios en Antioquia [R31]; la cifra residencial está por confirmar.
-- Adopción bajo / base / alto: 5 % / 10 % / 20 % de los hogares objetivo de cada producto (supuesto).
-- Para hacer tangibles los GWh, se traducen a horas de demanda nacional (≈ 262 GWh/día en junio de 2026 [R32]) o a días de generación térmica (≈ 100 GWh/día [R7]).
+- **Indicador comparable principal: por cada 100.000 hogares.** Se reporta junto a la muestra de 22 hogares y al universo de EPM.
+- **Universo EPM:** parámetro editable. Por defecto son 2,62 millones, el total de clientes y usuarios en Antioquia [R31]; la cifra total ronda 2,62–2,90 M. Se reemplaza por la cifra estrictamente residencial cuando el foro la confirme.
+- **Adopción** bajo / base / alto: 5 % / 10 % / 20 % de los hogares objetivo de cada producto (supuesto).
+- **GWh tangibles:** se traducen a horas de demanda nacional (≈ 262 GWh/día en junio de 2026 [R32]) o a días de generación térmica (≈ 100 GWh/día [R7]).
 
 ### 5.2 Valor para EPM
 
@@ -235,11 +242,18 @@ El ICE promedia, así que un buen resultado en un subíndice compensa uno malo e
 ---
 
 ## 6. Datos disponibles y hallazgos estructurales verificados (ver `docs/01`)
-- **Consumos horarios (`consumos.csv`):** 22 hogares (`H01`–`H22`), 249.450 lecturas horarias entre abril 2025 y septiembre 2026 (~87 % de cobertura; entre 8.168 y 13.014 horas por hogar). Los 22 hogares tienen `dic 2025–ene 2026`, pero **17 hogares** tienen traslape interanual abr–sep y **5 hogares** inician en `oct 2025` (`2025-10` a `2026-09`).
-- **Facturación y mora (`facturas.csv`, `dias_mora.csv`, `fecha_pago.csv`):** 345 facturas en total (27 `Cancelada`, **318 válidas**, de las cuales **158 presentan pago tardío o mora** distribuidas en los 22 hogares). 32 facturas siguen vencidas sin pagar al corte (`2026-09-14`), con entre 25 y 453 días de mora.
-- **Hallazgos clave en conceptos (`concepts`):**
-  - Los 22 hogares de la muestra registran descuentos en `Subsidios` (hasta ~15 % sobre energía activa, perfil típico de estrato 3) y ninguno registra cobro positivo en `Contribución`.
-  - Existen cobros reales positivos por **`Energía reactiva en exceso`** en la muestra (hasta ~\$109.093 COP en una factura mensual), respaldando directamente el caso de negocio de `EPM_A_TU_PUERTA · mantenimiento`.
+- **Consumos horarios (`consumos.csv`):** 22 hogares (`H01`–`H22`), 249.450 lecturas horarias entre abril 2025 y septiembre 2026, con entre 8.168 y 13.014 horas por hogar.
+  - **Series 100 % continuas:** dentro de la ventana activa de cada hogar hay **0,0 % de horas faltantes y 0 duplicados**. El 87 % de cobertura global frente a 18 meses se explica solo por medidores dados de alta después de abril de 2025.
+  - **Regla:** prohibido interpolar. Cada hogar se analiza en su ventana real, y la ficha reporta `cobertura_18m_pct` y `huecos_internos_pct` (0,0).
+  - Los 22 hogares tienen `dic 2025–ene 2026`. **17 hogares** tienen traslape interanual abr–sep y **5 hogares** inician en `oct 2025` (`2025-10` a `2026-09`).
+- **Facturación y mora (`facturas.csv`, `dias_mora.csv`, `fecha_pago.csv`):**
+  - 345 facturas: 27 `Cancelada` y **318 válidas**, de las cuales **158 presentan pago tardío o mora**, distribuidas en los 22 hogares.
+  - 32 facturas siguen vencidas sin pagar al corte (`2026-09-14`), con entre 25 y 453 días de mora.
+- **Deduplicación obligatoria de `concepts`:** en las 345 facturas, cada ítem de la lista (parseada con `ast.literal_eval`) viene **triplicado** por un fan-out de la exportación SQL (`len(concepts) / len(únicos) = 3,0`). Antes de sumar `quantity` o `total` se eliminan los duplicados, para no triplicar los kWh facturados ni la conciliación AMI vs. factura. La suma deduplicada cuadra con `payment_value` (± 1 COP) en 233 de 318 facturas válidas (73,3 %); el resto difiere por redondeo del cupón o arrastre de saldos previos.
+- **Hallazgos en conceptos (`concepts` ya deduplicados):**
+  - Los 22 hogares registran descuentos en `Subsidios` (hasta ~15 % sobre energía activa, perfil típico de estrato 3) y ninguno registra cobro positivo en `Contribución`.
+  - **Piso de subsistencia confirmado: 130,0 kWh-mes.** Al despejar el tope del subsidio del 15 % en las 172 facturas con consumo > 200 kWh se obtiene exactamente 130,0 kWh-mes (> 1.000 msnm, Valle de Aburrá).
+  - Hay cobros reales positivos por **`Energía reactiva en exceso`** (hasta ~\$109.093 COP en una factura mensual; **cifra por reconfirmar con `concepts` deduplicado**). Respaldan el caso de negocio de `EPM_A_TU_PUERTA · Corrección Reactiva`.
   - 1 hogar presenta autogeneración solar activa (`injec > 0`).
 - **Curva oficial de referencia:** valle a las 4:00 a. m. (0,12 kWh) y pico a las 8:00 p. m. (0,30 kWh).
 
@@ -253,16 +267,23 @@ El ICE promedia, así que un buen resultado en un subíndice compensa uno malo e
 
 ---
 
-## 8. Decisiones abiertas (se cierran con el foro del miércoles 2 dic)
+## 8. Decisiones (actualizado el 1 dic 2026; las marcadas con * pueden cambiar con el foro del 2 dic)
 
-| Tema | Valor por defecto si no hay respuesta |
+| Tema | Decisión vigente |
 |---|---|
-| Etiqueta de mora | Pago posterior al vencimiento, o factura vencida sin pagar al corte |
-| Significado de `Cancelada` | Se excluye del modelo de mora |
-| Ventana de punta | Bloque 18–21 h para la exposición; hora 20 (8 p. m.) para los MW |
-| Universo de escalamiento | Por cada 100.000 hogares, más el universo de EPM en Antioquia (cifra residencial por confirmar) |
-| Altitud (piso de 130 o 173 kWh-mes) | Se infiere de los kWh subsidiados en `concepts` (por defecto 130 kWh-mes Valle de Aburrá si no es concluyente) |
-| Procesamiento de datos con IA | Los CSV reales en `data/` nunca se publican en Git ni se pegan crudos en chats externos; los scripts locales de Python (`.py` / `.ipynb`) los procesan en máquina para generar las métricas, modelos y tablas agregadas de `H01`–`H22` |
+| Etiqueta de mora* | **Base** (activa): pago posterior al vencimiento, o factura vencida sin pagar al corte. **Severidad** (sensibilidad): atraso > 30 días, factura en `dias_mora.csv` o cobro de `Intereses mora` en la factura siguiente. Se reportan ambas. |
+| Significado de `Cancelada` | Se excluye del modelo de mora, de la conciliación y de la meta. |
+| Ventana de punta | Bloque 18–21 h para la exposición; hora 20 (8 p. m.) para los MW. |
+| Umbral de choque τ | 25 %, editable: +20 % de alza de estrés + 5 puntos de recargo propio. |
+| Umbrales de P(mora) | Recalibrados sobre la distribución calibrada: `máx(0,20; p33,3)` y `máx(0,50; p66,7)`. |
+| Recargo CREG* | `kWh sobre el 110 % × tarifa de referencia × 1,30` (lectura literal). La Circular 348 no aclara si el 1,30 reemplaza el cobro ordinario de esos kWh o se suma; queda como parámetro editable. |
+| Universo de escalamiento* | Por cada 100.000 hogares (indicador principal), más el universo EPM (2,62 M por defecto; cifra residencial por confirmar). |
+| Altitud / piso de subsistencia | **Confirmado: 130,0 kWh-mes** (> 1.000 msnm), verificado en las facturas. |
+| `concepts` | Se deduplica antes de cualquier suma (ítems triplicados). |
+| Huecos horarios | 0 % internos: no se interpola. |
+| Publicación | Solo se versionan artefactos agregados que pasan `contract.validate --publicacion`; nunca `data/` ni `artifacts/interim/`. |
+| Procesamiento de datos con IA | Los CSV reales de `data/` nunca se publican en Git ni se pegan crudos en chats externos. Los scripts locales los procesan en máquina y solo imprimen agregados. El agente de código tiene bloqueada la lectura de `data/` (`.claude/settings.json`) y la regla está en `CLAUDE.md`. |
+| Stack del dashboard | Streamlit + Plotly, compartiendo `contract/reglas.py` con el pipeline. |
 
 ---
 
