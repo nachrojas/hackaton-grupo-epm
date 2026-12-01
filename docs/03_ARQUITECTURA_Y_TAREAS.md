@@ -441,6 +441,8 @@ Combinaciones válidas. Es el único lugar donde se definen; se cargan en `contr
 | escalas | `principal` | por_100k | — |
 | general | `dias_mes` | 30 | — |
 
+`contract/parametros.py` expone `parametros_por_defecto() -> Parametros` con estos valores: es el `p` que reciben las etapas del pipeline (§7.0).
+
 ### 6.3 `ice_tabla.csv` (22 filas, ordenadas por `id_service`, columnas en este orden)
 
 | # | Columna | Tipo | Regla |
@@ -699,9 +701,13 @@ CLI: `validar <dir> [--publicacion]` y `auditar-repo`. Imprime solo un resumen. 
 | ice | `calcular(capas, perfiles, metas, mora, p) -> Indices` |
 | recomendador | `recomendar(datos, capas, perfiles, linea_base, metas, mora, indices, p) -> Planes` |
 | kpis | `calcular(hogares: list[Hogar], p) -> KpisNino` (delega en `contract.reglas`) |
-| export | `exportar(resultados, out_dir: Path, modo: Modo) -> Path` |
+| export | `construir_hogares(datos, capas, perfiles, linea_base, metas, mora, indices, planes, p) -> list[Hogar]` · `exportar(resultados: Resultados, out_dir: Path, modo: Modo) -> Path` |
 
-`Datos`, `Capas`, `Perfiles`, etc. son dataclasses internas con DataFrames y no forman parte del contrato. `p` = parámetros de `contract.parametros`.
+`Datos`, `Capas`, `Perfiles`, etc. son dataclasses internas con DataFrames y no forman parte del contrato.
+- **`p`:** `contract.parametros.parametros_por_defecto() -> Parametros` (§6.2.1). `run_all` lo obtiene en diferido y solo si `--hasta` va más allá de `etl`; así `--help` y `--hasta etl` no dependen de T0.5.
+- **Etapa `kpis`:** `run_all` llama primero a `export.construir_hogares(...)` y luego a `kpis.calcular(hogares, p)`; los KPIs salen de los mismos `Hogar` que el validador recalcula con `reglas.kpis_bloque` (§6.8, §6.9 B.6).
+- **`Resultados`:** dataclass interna de `export.py` con los campos `datos`, `ciclos`, `reporte_ciclos`, `capas`, `perfiles`, `linea_base`, `metas`, `mora`, `indices`, `planes`, `hogares`, `kpis`, `p` y `semilla` (`ICE_SEED`, para `manifest.semilla`). `p` viaja para que `export` escriba `manifest.parametros` (§6.2).
+- **Salida:** `run_all` llama a `exportar(resultados, <ICE_ARTIFACTS_DIR>/real, modo)` con `modo = "parcial"` si se pasa `--parcial` y `"real"` si no; `artifacts/real/` solo admite esos dos modos (§6.9 C.4).
 
 ### 7.1 ETL (`etl.py`)
 1. **Lectura:** tipos explícitos según `docs/01` §6.D. `consumos.date` → datetime sin zona (hora local de Colombia).
