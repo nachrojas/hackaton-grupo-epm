@@ -61,9 +61,12 @@ def _curva_24h(h: Hogar, artefactos: Artefactos) -> go.Figure:
     fig.add_trace(go.Scatter(x=[HORAS[ref.valle.hora], HORAS[ref.pico.hora]], y=[ref.valle.kwh, ref.pico.kwh],
                              name="Referencia del reto (hogar típico)", mode="markers",
                              marker={"color": REFERENCIA, "size": 13, "symbol": "diamond"}, legendrank=7))
-    # Franja de punta: horas 18, 19 y 20 (de 18:00 a 21:00).
-    fig.add_vrect(x0=17.5, x1=20.5, fillcolor=AMARILLO_PUNTA, opacity=0.18, line_width=0, layer="below",
-                  annotation_text="<b>Horario punta · 18:00–21:00</b>", annotation_position="top",
+    # Franja de punta desde manifest.parametros.ventanas.punta (18, 19 y 20 → de 18:00 a 21:00).
+    punta = artefactos.manifest.parametros.ventanas.punta
+    inicio, fin = min(punta), max(punta) + 1
+    fig.add_vrect(x0=min(punta) - 0.5, x1=max(punta) + 0.5, fillcolor=AMARILLO_PUNTA, opacity=0.18, line_width=0,
+                  layer="below", annotation_text=f"<b>Horario punta · {inicio:02d}:00–{fin:02d}:00</b>",
+                  annotation_position="top",
                   annotation_font={"size": 12, "color": "black"}, annotation_bgcolor="#FEFCE8",
                   annotation_bordercolor=AMARILLO_PUNTA, annotation_borderwidth=1.5, annotation_borderpad=4)
     fig.update_layout(xaxis_title="Hora del día", yaxis_title="kWh promedio", hovermode="x unified", height=380,
@@ -77,5 +80,5 @@ def render(artefactos: Artefactos) -> None:
     st.header("Ficha por cliente")
     h = _selector(artefactos)
     _cabecera(h, len(artefactos.hogares.hogares))
-    st.subheader("Curva de 24 h por uso")
+    st.subheader("Perfil energético de 24 horas")
     st.plotly_chart(_curva_24h(h, artefactos), width="stretch")
