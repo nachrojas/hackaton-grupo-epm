@@ -1,0 +1,272 @@
+{
+  "contract_version": "1.0.0",
+  "modo": "mock",
+  "generado_en": "2026-12-02T17:10:24.479434-03:00",
+  "git_sha": "54dc25c",
+  "semilla": 42,
+  "fecha_corte": "2026-09-14",
+  "n_hogares": 22,
+  "modulos": {
+    "etl": "mock",
+    "ciclos": "mock",
+    "nilm": "mock",
+    "perfiles": "mock",
+    "linea_base": "mock",
+    "meta_creg": "mock",
+    "mora": "mock",
+    "ice": "mock",
+    "recomendador": "mock",
+    "kpis": "mock"
+  },
+  "parametros": {
+    "ice": {
+      "pesos": {
+        "cb": 0.3,
+        "pf": 0.25,
+        "mm": 0.2,
+        "sp": 0.25
+      },
+      "anclas": {
+        "b_ratio": [
+          0.7689,
+          1.4121
+        ],
+        "e_punta_pct": [
+          15.0498,
+          23.566
+        ],
+        "f_flex_pct": [
+          4.2889,
+          26.4756
+        ]
+      },
+      "pesos_robustez": {
+        "iguales": {
+          "cb": 0.25,
+          "pf": 0.25,
+          "mm": 0.25,
+          "sp": 0.25
+        },
+        "energia": {
+          "cb": 0.35,
+          "pf": 0.2,
+          "mm": 0.3,
+          "sp": 0.15
+        },
+        "pago": {
+          "cb": 0.2,
+          "pf": 0.2,
+          "mm": 0.15,
+          "sp": 0.45
+        }
+      }
+    },
+    "umbrales": {
+      "r_verde": 0.9,
+      "r_rojo": 1.1,
+      "p_amarillo_min": 0.2,
+      "p_rojo_min": 0.5,
+      "p_amarillo": 0.3,
+      "p_rojo": 0.55,
+      "tau": 0.25
+    },
+    "escenarios": {
+      "alza_base": 0.2,
+      "alza_pct": [
+        0.0,
+        2.5,
+        5.0,
+        7.5,
+        10.0,
+        12.5,
+        15.0,
+        17.5,
+        20.0,
+        22.5,
+        25.0,
+        27.5,
+        30.0,
+        32.5,
+        35.0,
+        37.5,
+        40.0
+      ],
+      "adopcion": {
+        "bajo": 0.05,
+        "base": 0.1,
+        "alto": 0.2
+      },
+      "respuesta_vpp": {
+        "bajo": 0.1,
+        "base": 0.15,
+        "alto": 0.2
+      }
+    },
+    "efectos": {
+      "EFICIENCIA": {
+        "bajo": 0.02,
+        "base": 0.03,
+        "alto": 0.045
+      },
+      "RECAMBIO_EFICIENTE": {
+        "bajo": 0.4,
+        "base": 0.45,
+        "alto": 0.5
+      },
+      "PREPAGO": {
+        "bajo": 0.07,
+        "base": 0.1,
+        "alto": 0.14
+      },
+      "MANTENIMIENTO_REACTIVA": 1.0
+    },
+    "solar": {
+      "kwh_por_kwp_dia": 4.0,
+      "kwp_max": 3.0,
+      "bateria_kwh_util": 5.0
+    },
+    "creg": {
+      "piso_subsistencia_kwh_mes": 130.0,
+      "factor_recargo": 1.3,
+      "bandas": [
+        0.9,
+        1.1
+      ],
+      "periodo_meta": {
+        "inicio": "2025-09-01",
+        "fin": "2026-08-31"
+      },
+      "min_dias_meta": 180
+    },
+    "mora": {
+      "etiqueta_activa": "base",
+      "severidad_dias": 30,
+      "corte": "2026-09-14",
+      "corte_temporal": "2026-04-01",
+      "bootstrap_reps": 1000
+    },
+    "nilm": {
+      "horas_base": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "cuantil_base": 0.2,
+      "fp_motor": 0.8,
+      "ap_z": 3.0,
+      "ap_min_kwh": 0.3
+    },
+    "ventanas": {
+      "punta": [
+        18,
+        19,
+        20
+      ],
+      "hora_mw": 20,
+      "diurna": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "temporada_ref": {
+        "inicio": "2025-12-01",
+        "fin": "2026-01-31"
+      },
+      "nino": {
+        "inicio": "2026-12",
+        "fin": "2027-04",
+        "meses": 5
+      }
+    },
+    "perfiles": {
+      "k_rango": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "n_init": 20,
+      "muestra_silueta": 5000,
+      "bootstrap": {
+        "n": 20,
+        "frac": 0.8
+      }
+    },
+    "linea_base": {
+      "dias_comparables": 10
+    },
+    "recomendador": {
+      "umbral_b_ratio": 1.1,
+      "umbral_motores_rel": 1.1,
+      "umbral_flex_kw": 0.05,
+      "umbral_f_pct": 10.0,
+      "solar_kwh_mes_min": 195.0,
+      "solar_diurna_pct_min": 30.0,
+      "baterias_e_pct_min": 20.0,
+      "baterias_sp_min": 60.0,
+      "prepago_cv_min": 0.35,
+      "reactiva_horas_pct_min": 5.0
+    },
+    "vpp": {
+      "eventos_mes": 8,
+      "duracion_h": 3.0,
+      "fraccion_valor_hogar": 0.5
+    },
+    "mercado": {
+      "precio_bolsa_ref_cop_kwh": 946.6,
+      "demanda_nacional_gwh_dia": 262.0,
+      "termica_gwh_dia": 100.0
+    },
+    "escalas": {
+      "muestra_22": 22,
+      "por_100k": 100000,
+      "universo_epm": 2620000,
+      "principal": "por_100k"
+    },
+    "general": {
+      "dias_mes": 30
+    }
+  },
+  "archivos": [
+    {
+      "nombre": "ice_tabla.csv",
+      "sha256": "4d3f4feab03a39e6cf60cd82cca81ec91e55d740c66e40a3d0c64ed2fc184fa4",
+      "bytes": 5251,
+      "registros": 22
+    },
+    {
+      "nombre": "hogares.json",
+      "sha256": "466c79565c3105c7658d743890fa6e4d118dc78e14aef72787adac02c2256c7c",
+      "bytes": 181595,
+      "registros": 22
+    },
+    {
+      "nombre": "segmentos.json",
+      "sha256": "211d221a4ef8347a9bfcc1b2dcc7dae1ab2dee9fec8ee8350b56964cdd50a345",
+      "bytes": 15801,
+      "registros": 4
+    },
+    {
+      "nombre": "kpis_nino.json",
+      "sha256": "c309734467e9001d7d3727c4c4a056c23ac0a89551dcbb66cbbb9230f88c0631",
+      "bytes": 21355,
+      "registros": 9
+    },
+    {
+      "nombre": "validacion.json",
+      "sha256": "53ac45e7105951eb34872e16f37cf8d9b3d4e9fc0f2222078b3193868167d04b",
+      "bytes": 4552,
+      "registros": 9
+    }
+  ],
+  "advertencias": [
+    "DATOS SINTÉTICOS — generados por contract.mock; no usar para el video ni como resultados"
+  ]
+}

@@ -1,0 +1,7531 @@
+{
+  "contract_version": "1.0.0",
+  "hogares": [
+    {
+      "id_service": "H01",
+      "segmento": {
+        "id": "S2",
+        "nombre": "Diurno",
+        "arquetipo_dominante": "A2",
+        "prop_arquetipos": {
+          "A1": 0.1198,
+          "A2": 0.7435,
+          "A3": 0.1223,
+          "A4": 0.0144
+        },
+        "tercil_consumo": "bajo",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 87.8107,
+        "ranking": 1,
+        "cb": 100.0,
+        "pf": 63.2426,
+        "mm": 100.0,
+        "sp": 88.0,
+        "pesos_aplicados": {
+          "cb": 0.3,
+          "pf": 0.25,
+          "mm": 0.2,
+          "sp": 0.25
+        }
+      },
+      "metricas": {
+        "kwh_dia": 3.6037,
+        "kwh_mes": 108.111,
+        "w_permanente": 49.9,
+        "w_referencia_cb": 64.95,
+        "b_ratio": 0.7683,
+        "motores_rel": 1.0108,
+        "e_punta_pct": 17.1518,
+        "f_flex_pct": 12.0692,
+        "diurna_pct": 36.9898,
+        "kw_20h": 0.2255,
+        "cv_factura": 0.1068,
+        "prop_subsidio_pct": 4.0844,
+        "reactiva_cop_12m": 0.0,
+        "horas_reactiva_pct": 1.4271
+      },
+      "semaforo": {
+        "final": "verde",
+        "meta": "verde",
+        "pago": "verde",
+        "motivo": "ninguno"
+      },
+      "meta_creg": {
+        "aplica": true,
+        "motivo_na": null,
+        "metodo_meta": "12_ciclos",
+        "n_ciclos": 12,
+        "dias_validos": 365,
+        "meta_kwh_dia": 4.3333,
+        "piso_aplicado": true,
+        "banda_90_kwh_dia": 3.9,
+        "banda_110_kwh_dia": 4.7666,
+        "consumo_dic_ene_obs_kwh_dia": 3.3525,
+        "tendencia": 1.0599,
+        "metodo_proyeccion": "interanual",
+        "proyeccion_dic_ene_kwh_dia": 3.5533,
+        "r_proyectado": 0.82,
+        "exceso_kwh_mes": 0.0,
+        "tarifa_ref_cop_kwh": 847.0,
+        "recargo_proyectado_cop_mes": 0.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.12,
+        "p_mora_base": 0.12,
+        "p_mora_severidad": 0.054,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 177076.0,
+        "delta_f_recargo": 0.0,
+        "delta_f_base": 0.2,
+        "factura_proyectada_cop_mes": 212491.0,
+        "cartera_expuesta_cop": 25499.0,
+        "en_riesgo_base": false
+      },
+      "usos": {
+        "pct": {
+          "permanente": 33.2325,
+          "alta_potencia": 6.6654,
+          "motores": 7.5006,
+          "resto": 52.6015
+        },
+        "kwh_mes": {
+          "permanente": 35.928,
+          "alta_potencia": 7.206,
+          "motores": 8.109,
+          "resto": 56.868
+        },
+        "autogeneracion_pct": 0.0,
+        "inyeccion_kwh_mes": 0.0,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.0499,
+            0.0499,
+            0.0499,
+            0.0499,
+            0.0499,
+            0.0499,
+            0.0499,
+            0.0499,
+            0.0499,
+            0.0499,
+            0.0499,
+            0.0499,
+            0.0499,
+            0.0499,
+            0.0499,
+            0.0499,
+            0.0499,
+            0.0499,
+            0.0499,
+            0.0499,
+            0.0499,
+            0.0499,
+            0.0499,
+            0.0499
+          ],
+          "alta_potencia": [
+            0.0007,
+            0.0006,
+            0.0005,
+            0.0005,
+            0.0006,
+            0.0012,
+            0.0155,
+            0.0196,
+            0.0218,
+            0.0028,
+            0.0031,
+            0.0043,
+            0.0046,
+            0.0055,
+            0.0049,
+            0.0042,
+            0.0034,
+            0.0037,
+            0.0289,
+            0.0355,
+            0.0386,
+            0.0349,
+            0.0031,
+            0.0017
+          ],
+          "motores": [
+            0.0012,
+            0.001,
+            0.0008,
+            0.0009,
+            0.0009,
+            0.0021,
+            0.007,
+            0.0089,
+            0.0099,
+            0.0095,
+            0.0103,
+            0.0142,
+            0.0154,
+            0.0183,
+            0.0164,
+            0.014,
+            0.0112,
+            0.0122,
+            0.0209,
+            0.0257,
+            0.028,
+            0.0253,
+            0.0104,
+            0.0058
+          ],
+          "resto": [
+            0.0229,
+            0.0188,
+            0.0149,
+            0.016,
+            0.0174,
+            0.038,
+            0.0479,
+            0.0607,
+            0.0674,
+            0.0827,
+            0.0896,
+            0.1243,
+            0.1342,
+            0.1602,
+            0.1432,
+            0.122,
+            0.0981,
+            0.1063,
+            0.0815,
+            0.1003,
+            0.109,
+            0.0984,
+            0.0911,
+            0.0507
+          ],
+          "total": [
+            0.0747,
+            0.0703,
+            0.0661,
+            0.0673,
+            0.0688,
+            0.0912,
+            0.1203,
+            0.1391,
+            0.149,
+            0.1449,
+            0.1529,
+            0.1927,
+            0.2041,
+            0.2339,
+            0.2144,
+            0.1901,
+            0.1626,
+            0.1721,
+            0.1812,
+            0.2114,
+            0.2255,
+            0.2085,
+            0.1545,
+            0.1081
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": false,
+        "kw_ventana": 0.206,
+        "kw_flex": 0.0249,
+        "w_evento": {
+          "bajo": 20.6,
+          "base": 24.9,
+          "alto": 24.9
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "EFICIENCIA",
+          "subproducto": null,
+          "nombre_display": "EFICIENCIA · Diagnóstico Energético",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "b_ratio",
+            "valor": 0.7683,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Diagnóstico preventivo (sin señal dominante)"
+          },
+          "accion": "Visita técnica para encontrar y corregir el consumo permanente y de motores",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 2.1622,
+              "base": 3.2433,
+              "alto": 4.865
+            },
+            "cop_mes": {
+              "bajo": 1831.0,
+              "base": 2747.0,
+              "alto": 4121.0
+            },
+            "w_20h": {
+              "bajo": 4.51,
+              "base": 6.765,
+              "alto": 10.1475
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 99.99,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-04",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 546,
+        "conciliacion_error_mediano_pct": 4.5013,
+        "ciclos_fuera_tolerancia_n": 0,
+        "nilm_cierre_ok": true
+      }
+    },
+    {
+      "id_service": "H02",
+      "segmento": {
+        "id": "S1",
+        "nombre": "Pico matutino",
+        "arquetipo_dominante": "A1",
+        "prop_arquetipos": {
+          "A1": 0.7581,
+          "A2": 0.1189,
+          "A3": 0.0985,
+          "A4": 0.0245
+        },
+        "tercil_consumo": "alto",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 59.178,
+        "ranking": 10,
+        "cb": 64.0703,
+        "pf": 83.5643,
+        "mm": 30.2667,
+        "sp": 52.05,
+        "pesos_aplicados": {
+          "cb": 0.3,
+          "pf": 0.25,
+          "mm": 0.2,
+          "sp": 0.25
+        }
+      },
+      "metricas": {
+        "kwh_dia": 4.8143,
+        "kwh_mes": 144.429,
+        "w_permanente": 61.2,
+        "w_referencia_cb": 61.2,
+        "b_ratio": 1.0,
+        "motores_rel": 2.1627,
+        "e_punta_pct": 16.9142,
+        "f_flex_pct": 25.6539,
+        "diurna_pct": 21.1287,
+        "kw_20h": 0.3063,
+        "cv_factura": 0.2992,
+        "prop_subsidio_pct": 14.6524,
+        "reactiva_cop_12m": 0.0,
+        "horas_reactiva_pct": 1.2192
+      },
+      "semaforo": {
+        "final": "rojo",
+        "meta": "rojo",
+        "pago": "amarillo",
+        "motivo": "meta"
+      },
+      "meta_creg": {
+        "aplica": true,
+        "motivo_na": null,
+        "metodo_meta": "12_ciclos",
+        "n_ciclos": 12,
+        "dias_validos": 365,
+        "meta_kwh_dia": 4.6699,
+        "piso_aplicado": false,
+        "banda_90_kwh_dia": 4.2029,
+        "banda_110_kwh_dia": 5.1369,
+        "consumo_dic_ene_obs_kwh_dia": 5.3358,
+        "tendencia": 0.9708,
+        "metodo_proyeccion": "interanual",
+        "proyeccion_dic_ene_kwh_dia": 5.18,
+        "r_proyectado": 1.1092,
+        "exceso_kwh_mes": 1.2933,
+        "tarifa_ref_cop_kwh": 831.0,
+        "recargo_proyectado_cop_mes": 1397.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.4795,
+        "p_mora_base": 0.4795,
+        "p_mora_severidad": 0.2158,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 111706.0,
+        "delta_f_recargo": 0.0125,
+        "delta_f_base": 0.2125,
+        "factura_proyectada_cop_mes": 135444.0,
+        "cartera_expuesta_cop": 64945.0,
+        "en_riesgo_base": false
+      },
+      "usos": {
+        "pct": {
+          "permanente": 30.5091,
+          "alta_potencia": 9.7771,
+          "motores": 15.7738,
+          "resto": 43.9399
+        },
+        "kwh_mes": {
+          "permanente": 44.064,
+          "alta_potencia": 14.121,
+          "motores": 22.782,
+          "resto": 63.462
+        },
+        "autogeneracion_pct": 0.0,
+        "inyeccion_kwh_mes": 0.0,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.0612,
+            0.0612,
+            0.0612,
+            0.0612,
+            0.0612,
+            0.0612,
+            0.0612,
+            0.0612,
+            0.0612,
+            0.0612,
+            0.0612,
+            0.0612,
+            0.0612,
+            0.0612,
+            0.0612,
+            0.0612,
+            0.0612,
+            0.0612,
+            0.0612,
+            0.0612,
+            0.0612,
+            0.0612,
+            0.0612,
+            0.0612
+          ],
+          "alta_potencia": [
+            0.0017,
+            0.0013,
+            0.0011,
+            0.0012,
+            0.0021,
+            0.0043,
+            0.0725,
+            0.0942,
+            0.0722,
+            0.0051,
+            0.0028,
+            0.0018,
+            0.0022,
+            0.0018,
+            0.002,
+            0.002,
+            0.0023,
+            0.0032,
+            0.0368,
+            0.048,
+            0.0539,
+            0.0513,
+            0.0045,
+            0.0024
+          ],
+          "motores": [
+            0.0058,
+            0.0046,
+            0.0039,
+            0.0043,
+            0.0071,
+            0.0149,
+            0.0682,
+            0.0886,
+            0.068,
+            0.0349,
+            0.0195,
+            0.0124,
+            0.0153,
+            0.0121,
+            0.0137,
+            0.014,
+            0.0159,
+            0.0222,
+            0.0554,
+            0.0723,
+            0.0812,
+            0.0772,
+            0.0312,
+            0.0167
+          ],
+          "resto": [
+            0.0486,
+            0.0384,
+            0.0325,
+            0.0357,
+            0.0594,
+            0.1248,
+            0.1888,
+            0.2452,
+            0.1882,
+            0.1286,
+            0.0718,
+            0.0458,
+            0.0564,
+            0.0447,
+            0.0504,
+            0.0515,
+            0.0587,
+            0.0818,
+            0.0751,
+            0.098,
+            0.11,
+            0.1046,
+            0.1149,
+            0.0615
+          ],
+          "total": [
+            0.1173,
+            0.1055,
+            0.0987,
+            0.1024,
+            0.1298,
+            0.2052,
+            0.3907,
+            0.4892,
+            0.3896,
+            0.2298,
+            0.1553,
+            0.1212,
+            0.1351,
+            0.1198,
+            0.1273,
+            0.1287,
+            0.1381,
+            0.1684,
+            0.2285,
+            0.2795,
+            0.3063,
+            0.2943,
+            0.2118,
+            0.1418
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": true,
+        "kw_ventana": 0.2714,
+        "kw_flex": 0.0696,
+        "w_evento": {
+          "bajo": 27.14,
+          "base": 40.71,
+          "alto": 54.28
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "EFICIENCIA",
+          "subproducto": null,
+          "nombre_display": "EFICIENCIA · Diagnóstico Energético",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "motores_rel",
+            "valor": 2.1627,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo de motores 116 % sobre la mediana de su segmento"
+          },
+          "accion": "Visita técnica para encontrar y corregir el consumo permanente y de motores",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 2.8886,
+              "base": 4.3329,
+              "alto": 6.4993
+            },
+            "cop_mes": {
+              "bajo": 2400.0,
+              "base": 3601.0,
+              "alto": 5401.0
+            },
+            "w_20h": {
+              "bajo": 6.126,
+              "base": 9.189,
+              "alto": 13.7835
+            }
+          }
+        },
+        {
+          "prioridad": 2,
+          "codigo": "SOLAR_COMUNITARIA",
+          "subproducto": "CENTRAL_VIRTUAL",
+          "nombre_display": "SOLAR_COMUNITARIA · Pico Cero EPM (Central Virtual)",
+          "tipo_impacto": "evento",
+          "senal": {
+            "metrica": "f_flex_pct",
+            "valor": 25.6539,
+            "referencia": 10.0,
+            "unidad": "%",
+            "texto": "26 % de su consumo de 6–9 p. m. son motores desplazables (70 W)"
+          },
+          "accion": "Inscribirse en la central virtual y mover lavadora o bombeo fuera de 6–9 p. m. en días de evento",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 0.0,
+              "base": 0.0,
+              "alto": 0.0
+            },
+            "cop_mes": {
+              "bajo": 308.0,
+              "base": 462.0,
+              "alto": 617.0
+            },
+            "w_20h": {
+              "bajo": 27.14,
+              "base": 40.71,
+              "alto": 54.28
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 99.99,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-04",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 546,
+        "conciliacion_error_mediano_pct": 4.6118,
+        "ciclos_fuera_tolerancia_n": 0,
+        "nilm_cierre_ok": true
+      }
+    },
+    {
+      "id_service": "H03",
+      "segmento": {
+        "id": "S3",
+        "nombre": "Pico nocturno",
+        "arquetipo_dominante": "A3",
+        "prop_arquetipos": {
+          "A1": 0.0856,
+          "A2": 0.2074,
+          "A3": 0.6655,
+          "A4": 0.0415
+        },
+        "tercil_consumo": "medio",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 51.25,
+        "ranking": 15,
+        "cb": 100.0,
+        "pf": 0.0,
+        "mm": 0.0,
+        "sp": 85.0,
+        "pesos_aplicados": {
+          "cb": 0.3,
+          "pf": 0.25,
+          "mm": 0.2,
+          "sp": 0.25
+        }
+      },
+      "metricas": {
+        "kwh_dia": 4.3975,
+        "kwh_mes": 131.925,
+        "w_permanente": 48.4,
+        "w_referencia_cb": 88.6,
+        "b_ratio": 0.5463,
+        "motores_rel": 0.7872,
+        "e_punta_pct": 25.137,
+        "f_flex_pct": 4.1704,
+        "diurna_pct": 21.9761,
+        "kw_20h": 0.4485,
+        "cv_factura": 0.2097,
+        "prop_subsidio_pct": 8.8918,
+        "reactiva_cop_12m": 38000.0,
+        "horas_reactiva_pct": 5.7705
+      },
+      "semaforo": {
+        "final": "rojo",
+        "meta": "rojo",
+        "pago": "amarillo",
+        "motivo": "meta"
+      },
+      "meta_creg": {
+        "aplica": true,
+        "motivo_na": null,
+        "metodo_meta": "12_ciclos",
+        "n_ciclos": 12,
+        "dias_validos": 365,
+        "meta_kwh_dia": 4.3333,
+        "piso_aplicado": true,
+        "banda_90_kwh_dia": 3.9,
+        "banda_110_kwh_dia": 4.7666,
+        "consumo_dic_ene_obs_kwh_dia": 5.4367,
+        "tendencia": 0.9724,
+        "metodo_proyeccion": "interanual",
+        "proyeccion_dic_ene_kwh_dia": 5.2866,
+        "r_proyectado": 1.22,
+        "exceso_kwh_mes": 15.5991,
+        "tarifa_ref_cop_kwh": 836.0,
+        "recargo_proyectado_cop_mes": 16953.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.15,
+        "p_mora_base": 0.15,
+        "p_mora_severidad": 0.0675,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 132882.0,
+        "delta_f_recargo": 0.1276,
+        "delta_f_base": 0.3276,
+        "factura_proyectada_cop_mes": 176411.0,
+        "cartera_expuesta_cop": 26462.0,
+        "en_riesgo_base": false
+      },
+      "usos": {
+        "pct": {
+          "permanente": 26.415,
+          "alta_potencia": 9.6282,
+          "motores": 2.6333,
+          "resto": 61.3235
+        },
+        "kwh_mes": {
+          "permanente": 34.848,
+          "alta_potencia": 12.702,
+          "motores": 3.474,
+          "resto": 80.901
+        },
+        "autogeneracion_pct": 0.0,
+        "inyeccion_kwh_mes": 0.0,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.0484,
+            0.0484,
+            0.0484,
+            0.0484,
+            0.0484,
+            0.0484,
+            0.0484,
+            0.0484,
+            0.0484,
+            0.0484,
+            0.0484,
+            0.0484,
+            0.0484,
+            0.0484,
+            0.0484,
+            0.0484,
+            0.0484,
+            0.0484,
+            0.0484,
+            0.0484,
+            0.0484,
+            0.0484,
+            0.0484,
+            0.0484
+          ],
+          "alta_potencia": [
+            0.0022,
+            0.0014,
+            0.0012,
+            0.0013,
+            0.0013,
+            0.0022,
+            0.0263,
+            0.0329,
+            0.0316,
+            0.0028,
+            0.0024,
+            0.0028,
+            0.0026,
+            0.003,
+            0.0026,
+            0.0026,
+            0.0028,
+            0.0043,
+            0.0551,
+            0.0681,
+            0.088,
+            0.0758,
+            0.0066,
+            0.0035
+          ],
+          "motores": [
+            0.0011,
+            0.0007,
+            0.0006,
+            0.0006,
+            0.0007,
+            0.0011,
+            0.0036,
+            0.0045,
+            0.0043,
+            0.0028,
+            0.0024,
+            0.0028,
+            0.0026,
+            0.003,
+            0.0026,
+            0.0026,
+            0.0028,
+            0.0043,
+            0.012,
+            0.0149,
+            0.0192,
+            0.0165,
+            0.0066,
+            0.0035
+          ],
+          "resto": [
+            0.0708,
+            0.045,
+            0.0378,
+            0.0399,
+            0.042,
+            0.0703,
+            0.0896,
+            0.112,
+            0.1079,
+            0.0893,
+            0.0754,
+            0.0869,
+            0.0829,
+            0.0932,
+            0.0801,
+            0.0822,
+            0.0869,
+            0.134,
+            0.1833,
+            0.2267,
+            0.2929,
+            0.2521,
+            0.2074,
+            0.1081
+          ],
+          "total": [
+            0.1225,
+            0.0955,
+            0.088,
+            0.0902,
+            0.0924,
+            0.122,
+            0.1679,
+            0.1978,
+            0.1922,
+            0.1433,
+            0.1286,
+            0.1409,
+            0.1365,
+            0.1476,
+            0.1337,
+            0.1358,
+            0.1409,
+            0.191,
+            0.2988,
+            0.3581,
+            0.4485,
+            0.3928,
+            0.269,
+            0.1635
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": false,
+        "kw_ventana": 0.3685,
+        "kw_flex": 0.0154,
+        "w_evento": {
+          "bajo": 15.4,
+          "base": 15.4,
+          "alto": 15.4
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "EPM_A_TU_PUERTA",
+          "subproducto": "MANTENIMIENTO_REACTIVA",
+          "nombre_display": "EPM_A_TU_PUERTA · Corrección Reactiva",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "reactiva_cop_12m",
+            "valor": 38000.0,
+            "referencia": 0.0,
+            "unidad": "COP",
+            "texto": "Cobro por energía reactiva de $38,000 en los últimos 12 meses"
+          },
+          "accion": "Revisar motores y corregir el factor de potencia para eliminar el cobro por reactiva",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 0.0,
+              "base": 0.0,
+              "alto": 0.0
+            },
+            "cop_mes": {
+              "bajo": 3167.0,
+              "base": 3167.0,
+              "alto": 3167.0
+            },
+            "w_20h": {
+              "bajo": 0.0,
+              "base": 0.0,
+              "alto": 0.0
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 99.99,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-04",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 546,
+        "conciliacion_error_mediano_pct": 3.9382,
+        "ciclos_fuera_tolerancia_n": 2,
+        "nilm_cierre_ok": true
+      }
+    },
+    {
+      "id_service": "H04",
+      "segmento": {
+        "id": "S1",
+        "nombre": "Pico matutino",
+        "arquetipo_dominante": "A1",
+        "prop_arquetipos": {
+          "A1": 0.7813,
+          "A2": 0.021,
+          "A3": 0.0999,
+          "A4": 0.0978
+        },
+        "tercil_consumo": "bajo",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 57.5108,
+        "ranking": 12,
+        "cb": 35.37,
+        "pf": 86.9526,
+        "mm": 26.8333,
+        "sp": 79.18,
+        "pesos_aplicados": {
+          "cb": 0.3,
+          "pf": 0.25,
+          "mm": 0.2,
+          "sp": 0.25
+        }
+      },
+      "metricas": {
+        "kwh_dia": 3.9915,
+        "kwh_mes": 119.745,
+        "w_permanente": 72.5,
+        "w_referencia_cb": 61.2,
+        "b_ratio": 1.1846,
+        "motores_rel": 1.9405,
+        "e_punta_pct": 16.2671,
+        "f_flex_pct": 24.2261,
+        "diurna_pct": 19.1858,
+        "kw_20h": 0.2572,
+        "cv_factura": 0.1742,
+        "prop_subsidio_pct": 5.2365,
+        "reactiva_cop_12m": 0.0,
+        "horas_reactiva_pct": 2.8587
+      },
+      "semaforo": {
+        "final": "rojo",
+        "meta": "rojo",
+        "pago": "verde",
+        "motivo": "meta"
+      },
+      "meta_creg": {
+        "aplica": true,
+        "motivo_na": null,
+        "metodo_meta": "12_ciclos",
+        "n_ciclos": 12,
+        "dias_validos": 365,
+        "meta_kwh_dia": 4.3333,
+        "piso_aplicado": true,
+        "banda_90_kwh_dia": 3.9,
+        "banda_110_kwh_dia": 4.7666,
+        "consumo_dic_ene_obs_kwh_dia": 4.5239,
+        "tendencia": 1.0723,
+        "metodo_proyeccion": "interanual",
+        "proyeccion_dic_ene_kwh_dia": 4.851,
+        "r_proyectado": 1.1195,
+        "exceso_kwh_mes": 2.5311,
+        "tarifa_ref_cop_kwh": 840.0,
+        "recargo_proyectado_cop_mes": 2764.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.2082,
+        "p_mora_base": 0.2082,
+        "p_mora_severidad": 0.0937,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 156957.0,
+        "delta_f_recargo": 0.0176,
+        "delta_f_base": 0.2176,
+        "factura_proyectada_cop_mes": 191112.0,
+        "cartera_expuesta_cop": 39790.0,
+        "en_riesgo_base": false
+      },
+      "usos": {
+        "pct": {
+          "permanente": 43.5926,
+          "alta_potencia": 8.6283,
+          "motores": 14.1526,
+          "resto": 33.6265
+        },
+        "kwh_mes": {
+          "permanente": 52.2,
+          "alta_potencia": 10.332,
+          "motores": 16.947,
+          "resto": 40.266
+        },
+        "autogeneracion_pct": 0.0,
+        "inyeccion_kwh_mes": 0.0,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725
+          ],
+          "alta_potencia": [
+            0.0007,
+            0.0005,
+            0.0005,
+            0.0007,
+            0.0015,
+            0.0044,
+            0.0607,
+            0.0736,
+            0.0512,
+            0.0037,
+            0.0011,
+            0.0006,
+            0.0005,
+            0.0005,
+            0.0007,
+            0.0007,
+            0.0009,
+            0.0015,
+            0.0202,
+            0.0341,
+            0.0406,
+            0.0402,
+            0.0033,
+            0.002
+          ],
+          "motores": [
+            0.0027,
+            0.0018,
+            0.002,
+            0.0025,
+            0.0057,
+            0.0168,
+            0.0628,
+            0.0762,
+            0.053,
+            0.0281,
+            0.0083,
+            0.0043,
+            0.0036,
+            0.0041,
+            0.0054,
+            0.005,
+            0.0069,
+            0.0117,
+            0.0335,
+            0.0565,
+            0.0673,
+            0.0665,
+            0.0251,
+            0.0151
+          ],
+          "resto": [
+            0.0206,
+            0.0132,
+            0.0153,
+            0.0187,
+            0.0427,
+            0.1264,
+            0.1523,
+            0.1849,
+            0.1287,
+            0.0918,
+            0.0269,
+            0.0139,
+            0.0117,
+            0.0134,
+            0.0177,
+            0.0163,
+            0.0226,
+            0.0383,
+            0.0383,
+            0.0645,
+            0.0768,
+            0.076,
+            0.0818,
+            0.0494
+          ],
+          "total": [
+            0.0965,
+            0.088,
+            0.0903,
+            0.0944,
+            0.1224,
+            0.2201,
+            0.3483,
+            0.4072,
+            0.3054,
+            0.1961,
+            0.1088,
+            0.0913,
+            0.0883,
+            0.0905,
+            0.0963,
+            0.0945,
+            0.1029,
+            0.124,
+            0.1645,
+            0.2276,
+            0.2572,
+            0.2552,
+            0.1827,
+            0.139
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": true,
+        "kw_ventana": 0.2164,
+        "kw_flex": 0.0524,
+        "w_evento": {
+          "bajo": 21.64,
+          "base": 32.46,
+          "alto": 43.28
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "EPM_A_TU_PUERTA",
+          "subproducto": "RECAMBIO_EFICIENTE",
+          "nombre_display": "EPM_A_TU_PUERTA · Recambio Eficiente (Nevera A)",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "b_ratio",
+            "valor": 1.1846,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo permanente 18 % sobre la mediana de su segmento (72 W vs. 61 W)"
+          },
+          "accion": "Cambiar la nevera por una etiqueta A, financiada en la factura, y reciclar la vieja",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 8.1345,
+              "base": 8.1345,
+              "alto": 8.1345
+            },
+            "cop_mes": {
+              "bajo": 6833.0,
+              "base": 6833.0,
+              "alto": 6833.0
+            },
+            "w_20h": {
+              "bajo": 11.2979,
+              "base": 11.2979,
+              "alto": 11.2979
+            }
+          }
+        },
+        {
+          "prioridad": 2,
+          "codigo": "EFICIENCIA",
+          "subproducto": null,
+          "nombre_display": "EFICIENCIA · Diagnóstico Energético",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "b_ratio",
+            "valor": 1.1846,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo permanente 18 % sobre la mediana de su segmento (72 W vs. 61 W)"
+          },
+          "accion": "Visita técnica para encontrar y corregir el consumo permanente y de motores",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 2.2322,
+              "base": 3.3483,
+              "alto": 5.0225
+            },
+            "cop_mes": {
+              "bajo": 1875.0,
+              "base": 2813.0,
+              "alto": 4219.0
+            },
+            "w_20h": {
+              "bajo": 4.918,
+              "base": 7.3771,
+              "alto": 11.0656
+            }
+          }
+        },
+        {
+          "prioridad": 3,
+          "codigo": "SOLAR_COMUNITARIA",
+          "subproducto": "CENTRAL_VIRTUAL",
+          "nombre_display": "SOLAR_COMUNITARIA · Pico Cero EPM (Central Virtual)",
+          "tipo_impacto": "evento",
+          "senal": {
+            "metrica": "f_flex_pct",
+            "valor": 24.2261,
+            "referencia": 10.0,
+            "unidad": "%",
+            "texto": "24 % de su consumo de 6–9 p. m. son motores desplazables (52 W)"
+          },
+          "accion": "Inscribirse en la central virtual y mover lavadora o bombeo fuera de 6–9 p. m. en días de evento",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 0.0,
+              "base": 0.0,
+              "alto": 0.0
+            },
+            "cop_mes": {
+              "bajo": 246.0,
+              "base": 369.0,
+              "alto": 492.0
+            },
+            "w_20h": {
+              "bajo": 21.64,
+              "base": 32.46,
+              "alto": 43.28
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 99.99,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-04",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 546,
+        "conciliacion_error_mediano_pct": 1.823,
+        "ciclos_fuera_tolerancia_n": 0,
+        "nilm_cierre_ok": true
+      }
+    },
+    {
+      "id_service": "H05",
+      "segmento": {
+        "id": "S3",
+        "nombre": "Pico nocturno",
+        "arquetipo_dominante": "A3",
+        "prop_arquetipos": {
+          "A1": 0.1428,
+          "A2": 0.1772,
+          "A3": 0.5612,
+          "A4": 0.1188
+        },
+        "tercil_consumo": "alto",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 20.6511,
+        "ranking": 22,
+        "cb": 0.0,
+        "pf": 5.6576,
+        "mm": 27.4333,
+        "sp": 55.0,
+        "pesos_aplicados": {
+          "cb": 0.3,
+          "pf": 0.25,
+          "mm": 0.2,
+          "sp": 0.25
+        }
+      },
+      "metricas": {
+        "kwh_dia": 8.0008,
+        "kwh_mes": 240.024,
+        "w_permanente": 162.0,
+        "w_referencia_cb": 88.6,
+        "b_ratio": 1.8284,
+        "motores_rel": 0.5691,
+        "e_punta_pct": 22.8777,
+        "f_flex_pct": 3.5238,
+        "diurna_pct": 21.9066,
+        "kw_20h": 0.7146,
+        "cv_factura": 0.15,
+        "prop_subsidio_pct": 2.359,
+        "reactiva_cop_12m": 0.0,
+        "horas_reactiva_pct": 2.217
+      },
+      "semaforo": {
+        "final": "rojo",
+        "meta": "rojo",
+        "pago": "amarillo",
+        "motivo": "meta"
+      },
+      "meta_creg": {
+        "aplica": true,
+        "motivo_na": null,
+        "metodo_meta": "12_ciclos",
+        "n_ciclos": 12,
+        "dias_validos": 365,
+        "meta_kwh_dia": 7.7608,
+        "piso_aplicado": false,
+        "banda_90_kwh_dia": 6.9847,
+        "banda_110_kwh_dia": 8.5369,
+        "consumo_dic_ene_obs_kwh_dia": 8.6082,
+        "tendencia": 1.0077,
+        "metodo_proyeccion": "interanual",
+        "proyeccion_dic_ene_kwh_dia": 8.6745,
+        "r_proyectado": 1.1177,
+        "exceso_kwh_mes": 4.1286,
+        "tarifa_ref_cop_kwh": 867.0,
+        "recargo_proyectado_cop_mes": 4653.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.45,
+        "p_mora_base": 0.45,
+        "p_mora_severidad": 0.2025,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 106088.0,
+        "delta_f_recargo": 0.0439,
+        "delta_f_base": 0.2439,
+        "factura_proyectada_cop_mes": 131959.0,
+        "cartera_expuesta_cop": 59382.0,
+        "en_riesgo_base": false
+      },
+      "usos": {
+        "pct": {
+          "permanente": 48.5951,
+          "alta_potencia": 7.4193,
+          "motores": 1.9036,
+          "resto": 42.082
+        },
+        "kwh_mes": {
+          "permanente": 116.64,
+          "alta_potencia": 17.808,
+          "motores": 4.569,
+          "resto": 101.007
+        },
+        "autogeneracion_pct": 0.0,
+        "inyeccion_kwh_mes": 0.0,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.162,
+            0.162,
+            0.162,
+            0.162,
+            0.162,
+            0.162,
+            0.162,
+            0.162,
+            0.162,
+            0.162,
+            0.162,
+            0.162,
+            0.162,
+            0.162,
+            0.162,
+            0.162,
+            0.162,
+            0.162,
+            0.162,
+            0.162,
+            0.162,
+            0.162,
+            0.162,
+            0.162
+          ],
+          "alta_potencia": [
+            0.0019,
+            0.0011,
+            0.0004,
+            0.0003,
+            0.0012,
+            0.0028,
+            0.047,
+            0.0545,
+            0.0391,
+            0.0029,
+            0.0028,
+            0.0028,
+            0.0024,
+            0.0025,
+            0.0031,
+            0.002,
+            0.0026,
+            0.0055,
+            0.0679,
+            0.1063,
+            0.1216,
+            0.1081,
+            0.0102,
+            0.0046
+          ],
+          "motores": [
+            0.0009,
+            0.0005,
+            0.0002,
+            0.0001,
+            0.0006,
+            0.0014,
+            0.0064,
+            0.0074,
+            0.0053,
+            0.0029,
+            0.0028,
+            0.0028,
+            0.0024,
+            0.0025,
+            0.0031,
+            0.002,
+            0.0026,
+            0.0055,
+            0.0148,
+            0.0232,
+            0.0265,
+            0.0236,
+            0.0102,
+            0.0046
+          ],
+          "resto": [
+            0.0601,
+            0.0336,
+            0.0133,
+            0.0081,
+            0.0388,
+            0.0903,
+            0.1602,
+            0.1859,
+            0.1331,
+            0.0919,
+            0.0885,
+            0.0876,
+            0.0758,
+            0.078,
+            0.0965,
+            0.0634,
+            0.0817,
+            0.172,
+            0.2258,
+            0.3538,
+            0.4045,
+            0.3598,
+            0.3212,
+            0.143
+          ],
+          "total": [
+            0.2249,
+            0.1972,
+            0.1759,
+            0.1705,
+            0.2026,
+            0.2565,
+            0.3756,
+            0.4098,
+            0.3395,
+            0.2597,
+            0.2561,
+            0.2552,
+            0.2426,
+            0.245,
+            0.2647,
+            0.2294,
+            0.2489,
+            0.345,
+            0.4705,
+            0.6453,
+            0.7146,
+            0.6535,
+            0.5036,
+            0.3142
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": false,
+        "kw_ventana": 0.6101,
+        "kw_flex": 0.0215,
+        "w_evento": {
+          "bajo": 21.5,
+          "base": 21.5,
+          "alto": 21.5
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "EPM_A_TU_PUERTA",
+          "subproducto": "RECAMBIO_EFICIENTE",
+          "nombre_display": "EPM_A_TU_PUERTA · Recambio Eficiente (Nevera A)",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "b_ratio",
+            "valor": 1.8284,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo permanente 83 % sobre la mediana de su segmento (162 W vs. 89 W)"
+          },
+          "accion": "Cambiar la nevera por una etiqueta A, financiada en la factura, y reciclar la vieja",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 46.656,
+              "base": 52.488,
+              "alto": 52.8465
+            },
+            "cop_mes": {
+              "bajo": 40451.0,
+              "base": 45507.0,
+              "alto": 45818.0
+            },
+            "w_20h": {
+              "bajo": 64.8,
+              "base": 72.9,
+              "alto": 73.3979
+            }
+          }
+        },
+        {
+          "prioridad": 2,
+          "codigo": "EFICIENCIA",
+          "subproducto": null,
+          "nombre_display": "EFICIENCIA · Diagnóstico Energético",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "b_ratio",
+            "valor": 1.8284,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo permanente 83 % sobre la mediana de su segmento (162 W vs. 89 W)"
+          },
+          "accion": "Visita técnica para encontrar y corregir el consumo permanente y de motores",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 3.8674,
+              "base": 5.6261,
+              "alto": 8.423
+            },
+            "cop_mes": {
+              "bajo": 3353.0,
+              "base": 4878.0,
+              "alto": 7303.0
+            },
+            "w_20h": {
+              "bajo": 12.996,
+              "base": 19.251,
+              "alto": 28.8541
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 99.99,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-04",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 546,
+        "conciliacion_error_mediano_pct": 2.5047,
+        "ciclos_fuera_tolerancia_n": 0,
+        "nilm_cierre_ok": true
+      }
+    },
+    {
+      "id_service": "H06",
+      "segmento": {
+        "id": "S1",
+        "nombre": "Pico matutino",
+        "arquetipo_dominante": "A1",
+        "prop_arquetipos": {
+          "A1": 0.7157,
+          "A2": 0.0912,
+          "A3": 0.0826,
+          "A4": 0.1105
+        },
+        "tercil_consumo": "bajo",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 68.3883,
+        "ranking": 6,
+        "cb": 85.1524,
+        "pf": 70.7302,
+        "mm": 100.0,
+        "sp": 20.64,
+        "pesos_aplicados": {
+          "cb": 0.3,
+          "pf": 0.25,
+          "mm": 0.2,
+          "sp": 0.25
+        }
+      },
+      "metricas": {
+        "kwh_dia": 3.9913,
+        "kwh_mes": 119.739,
+        "w_permanente": 52.9,
+        "w_referencia_cb": 61.2,
+        "b_ratio": 0.8644,
+        "motores_rel": 1.0,
+        "e_punta_pct": 16.2378,
+        "f_flex_pct": 12.0506,
+        "diurna_pct": 20.6249,
+        "kw_20h": 0.2521,
+        "cv_factura": 0.3569,
+        "prop_subsidio_pct": 2.5897,
+        "reactiva_cop_12m": 0.0,
+        "horas_reactiva_pct": 0.931
+      },
+      "semaforo": {
+        "final": "rojo",
+        "meta": "verde",
+        "pago": "rojo",
+        "motivo": "pago"
+      },
+      "meta_creg": {
+        "aplica": true,
+        "motivo_na": null,
+        "metodo_meta": "12_ciclos",
+        "n_ciclos": 12,
+        "dias_validos": 365,
+        "meta_kwh_dia": 4.3333,
+        "piso_aplicado": true,
+        "banda_90_kwh_dia": 3.9,
+        "banda_110_kwh_dia": 4.7666,
+        "consumo_dic_ene_obs_kwh_dia": 3.6673,
+        "tendencia": 0.9942,
+        "metodo_proyeccion": "interanual",
+        "proyeccion_dic_ene_kwh_dia": 3.646,
+        "r_proyectado": 0.8414,
+        "exceso_kwh_mes": 0.0,
+        "tarifa_ref_cop_kwh": 837.0,
+        "recargo_proyectado_cop_mes": 0.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.7936,
+        "p_mora_base": 0.7936,
+        "p_mora_severidad": 0.3571,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 209726.0,
+        "delta_f_recargo": 0.0,
+        "delta_f_base": 0.2,
+        "factura_proyectada_cop_mes": 251671.0,
+        "cartera_expuesta_cop": 199726.0,
+        "en_riesgo_base": false
+      },
+      "usos": {
+        "pct": {
+          "permanente": 31.8092,
+          "alta_potencia": 9.4055,
+          "motores": 7.2934,
+          "resto": 51.492
+        },
+        "kwh_mes": {
+          "permanente": 38.088,
+          "alta_potencia": 11.262,
+          "motores": 8.733,
+          "resto": 61.656
+        },
+        "autogeneracion_pct": 0.0,
+        "inyeccion_kwh_mes": 0.0,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.0529,
+            0.0529,
+            0.0529,
+            0.0529,
+            0.0529,
+            0.0529,
+            0.0529,
+            0.0529,
+            0.0529,
+            0.0529,
+            0.0529,
+            0.0529,
+            0.0529,
+            0.0529,
+            0.0529,
+            0.0529,
+            0.0529,
+            0.0529,
+            0.0529,
+            0.0529,
+            0.0529,
+            0.0529,
+            0.0529,
+            0.0529
+          ],
+          "alta_potencia": [
+            0.0016,
+            0.0012,
+            0.001,
+            0.0012,
+            0.0018,
+            0.0046,
+            0.0658,
+            0.0732,
+            0.0589,
+            0.0037,
+            0.002,
+            0.0017,
+            0.0018,
+            0.0016,
+            0.0015,
+            0.0013,
+            0.0018,
+            0.0023,
+            0.027,
+            0.0368,
+            0.0438,
+            0.0346,
+            0.0034,
+            0.0028
+          ],
+          "motores": [
+            0.0027,
+            0.0021,
+            0.0016,
+            0.0019,
+            0.0029,
+            0.0077,
+            0.0298,
+            0.0332,
+            0.0267,
+            0.0124,
+            0.0065,
+            0.0055,
+            0.0061,
+            0.0052,
+            0.0051,
+            0.0043,
+            0.006,
+            0.0076,
+            0.0196,
+            0.0267,
+            0.0318,
+            0.0251,
+            0.0113,
+            0.0093
+          ],
+          "resto": [
+            0.0491,
+            0.0383,
+            0.0297,
+            0.0357,
+            0.0539,
+            0.1425,
+            0.2035,
+            0.2264,
+            0.1821,
+            0.1086,
+            0.0566,
+            0.0482,
+            0.0532,
+            0.0452,
+            0.0449,
+            0.0375,
+            0.052,
+            0.0663,
+            0.0762,
+            0.1039,
+            0.1236,
+            0.0977,
+            0.0987,
+            0.0814
+          ],
+          "total": [
+            0.1063,
+            0.0945,
+            0.0852,
+            0.0917,
+            0.1115,
+            0.2077,
+            0.352,
+            0.3857,
+            0.3206,
+            0.1776,
+            0.118,
+            0.1083,
+            0.114,
+            0.1049,
+            0.1044,
+            0.096,
+            0.1127,
+            0.1291,
+            0.1757,
+            0.2203,
+            0.2521,
+            0.2103,
+            0.1663,
+            0.1464
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": false,
+        "kw_ventana": 0.216,
+        "kw_flex": 0.026,
+        "w_evento": {
+          "bajo": 21.6,
+          "base": 26.0,
+          "alto": 26.0
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "PREPAGO",
+          "subproducto": null,
+          "nombre_display": "PREPAGO · Energía Prepago",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "p_mora",
+            "valor": 0.7936,
+            "referencia": 0.55,
+            "unidad": "probabilidad",
+            "texto": "P(mora) de 0.79"
+          },
+          "accion": "Pagar por adelantado para controlar el gasto mes a mes; es una herramienta de control, no una vía para salir del programa CREG",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 8.3817,
+              "base": 11.9739,
+              "alto": 16.7635
+            },
+            "cop_mes": {
+              "bajo": 7016.0,
+              "base": 10022.0,
+              "alto": 14031.0
+            },
+            "w_20h": {
+              "bajo": 17.647,
+              "base": 25.21,
+              "alto": 35.294
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 99.99,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-04",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 546,
+        "conciliacion_error_mediano_pct": 1.7681,
+        "ciclos_fuera_tolerancia_n": 1,
+        "nilm_cierre_ok": true
+      }
+    },
+    {
+      "id_service": "H07",
+      "segmento": {
+        "id": "S3",
+        "nombre": "Pico nocturno",
+        "arquetipo_dominante": "A3",
+        "prop_arquetipos": {
+          "A1": 0.1733,
+          "A2": 0.2264,
+          "A3": 0.5789,
+          "A4": 0.0214
+        },
+        "tercil_consumo": "alto",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 44.4976,
+        "ranking": 19,
+        "cb": 24.2382,
+        "pf": 33.5312,
+        "mm": 50.4667,
+        "sp": 75.0,
+        "pesos_aplicados": {
+          "cb": 0.3,
+          "pf": 0.25,
+          "mm": 0.2,
+          "sp": 0.25
+        }
+      },
+      "metricas": {
+        "kwh_dia": 9.5006,
+        "kwh_mes": 285.018,
+        "w_permanente": 111.3,
+        "w_referencia_cb": 88.6,
+        "b_ratio": 1.2562,
+        "motores_rel": 6.3132,
+        "e_punta_pct": 23.1364,
+        "f_flex_pct": 33.9248,
+        "diurna_pct": 22.5796,
+        "kw_20h": 0.8595,
+        "cv_factura": 0.12,
+        "prop_subsidio_pct": 8.6018,
+        "reactiva_cop_12m": 0.0,
+        "horas_reactiva_pct": 0.4193
+      },
+      "semaforo": {
+        "final": "amarillo",
+        "meta": "amarillo",
+        "pago": "verde",
+        "motivo": "meta"
+      },
+      "meta_creg": {
+        "aplica": true,
+        "motivo_na": null,
+        "metodo_meta": "12_ciclos",
+        "n_ciclos": 12,
+        "dias_validos": 365,
+        "meta_kwh_dia": 9.2156,
+        "piso_aplicado": false,
+        "banda_90_kwh_dia": 8.294,
+        "banda_110_kwh_dia": 10.1372,
+        "consumo_dic_ene_obs_kwh_dia": 9.6241,
+        "tendencia": 1.0041,
+        "metodo_proyeccion": "interanual",
+        "proyeccion_dic_ene_kwh_dia": 9.6636,
+        "r_proyectado": 1.0486,
+        "exceso_kwh_mes": 0.0,
+        "tarifa_ref_cop_kwh": 839.0,
+        "recargo_proyectado_cop_mes": 0.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.25,
+        "p_mora_base": 0.25,
+        "p_mora_severidad": 0.1125,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 144196.0,
+        "delta_f_recargo": 0.0,
+        "delta_f_base": 0.2,
+        "factura_proyectada_cop_mes": 173035.0,
+        "cartera_expuesta_cop": 43259.0,
+        "en_riesgo_base": false
+      },
+      "usos": {
+        "pct": {
+          "permanente": 28.1161,
+          "alta_potencia": 9.4289,
+          "motores": 21.1176,
+          "resto": 41.3374
+        },
+        "kwh_mes": {
+          "permanente": 80.136,
+          "alta_potencia": 26.874,
+          "motores": 60.189,
+          "resto": 117.819
+        },
+        "autogeneracion_pct": 0.0,
+        "inyeccion_kwh_mes": 0.0,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.1113,
+            0.1113,
+            0.1113,
+            0.1113,
+            0.1113,
+            0.1113,
+            0.1113,
+            0.1113,
+            0.1113,
+            0.1113,
+            0.1113,
+            0.1113,
+            0.1113,
+            0.1113,
+            0.1113,
+            0.1113,
+            0.1113,
+            0.1113,
+            0.1113,
+            0.1113,
+            0.1113,
+            0.1113,
+            0.1113,
+            0.1113
+          ],
+          "alta_potencia": [
+            0.0043,
+            0.0026,
+            0.0023,
+            0.0023,
+            0.0031,
+            0.0051,
+            0.0708,
+            0.0861,
+            0.084,
+            0.0076,
+            0.0053,
+            0.0049,
+            0.0052,
+            0.0065,
+            0.0059,
+            0.0057,
+            0.0052,
+            0.0092,
+            0.1062,
+            0.1393,
+            0.1646,
+            0.149,
+            0.0134,
+            0.0072
+          ],
+          "motores": [
+            0.0179,
+            0.011,
+            0.0097,
+            0.0097,
+            0.0127,
+            0.0214,
+            0.0804,
+            0.0979,
+            0.0954,
+            0.063,
+            0.0444,
+            0.0407,
+            0.0432,
+            0.0539,
+            0.0489,
+            0.0475,
+            0.0433,
+            0.0768,
+            0.1932,
+            0.2532,
+            0.2993,
+            0.2709,
+            0.1119,
+            0.06
+          ],
+          "resto": [
+            0.1208,
+            0.0742,
+            0.0657,
+            0.0652,
+            0.0861,
+            0.1449,
+            0.1705,
+            0.2075,
+            0.2023,
+            0.1813,
+            0.1278,
+            0.1172,
+            0.1244,
+            0.1551,
+            0.1408,
+            0.1368,
+            0.1246,
+            0.2212,
+            0.1835,
+            0.2406,
+            0.2843,
+            0.2574,
+            0.3224,
+            0.1727
+          ],
+          "total": [
+            0.2543,
+            0.1991,
+            0.189,
+            0.1885,
+            0.2132,
+            0.2827,
+            0.433,
+            0.5028,
+            0.493,
+            0.3632,
+            0.2888,
+            0.2741,
+            0.2841,
+            0.3268,
+            0.3069,
+            0.3013,
+            0.2844,
+            0.4185,
+            0.5942,
+            0.7444,
+            0.8595,
+            0.7886,
+            0.559,
+            0.3512
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": true,
+        "kw_ventana": 0.7327,
+        "kw_flex": 0.2486,
+        "w_evento": {
+          "bajo": 73.27,
+          "base": 109.905,
+          "alto": 146.54
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "SOLAR_BATERIAS",
+          "subproducto": null,
+          "nombre_display": "SOLAR_BATERIAS · Paneles + Baterías",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "kwh_mes",
+            "valor": 285.018,
+            "referencia": 195.0,
+            "unidad": "kWh/mes",
+            "texto": "285 kWh/mes, 155 sobre el bloque subsidiado; 23 % entre 6 y 9 p. m."
+          },
+          "accion": "Paneles con batería que descarga entre 6 y 9 p. m.",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 64.3559,
+              "base": 64.3559,
+              "alto": 64.3559
+            },
+            "cop_mes": {
+              "bajo": 53995.0,
+              "base": 53995.0,
+              "alto": 53995.0
+            },
+            "w_20h": {
+              "bajo": 859.5,
+              "base": 859.5,
+              "alto": 859.5
+            }
+          }
+        },
+        {
+          "prioridad": 2,
+          "codigo": "EPM_A_TU_PUERTA",
+          "subproducto": "RECAMBIO_EFICIENTE",
+          "nombre_display": "EPM_A_TU_PUERTA · Recambio Eficiente (Nevera A)",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "b_ratio",
+            "valor": 1.2562,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo permanente 26 % sobre la mediana de su segmento (111 W vs. 89 W)"
+          },
+          "accion": "Cambiar la nevera por una etiqueta A, financiada en la factura, y reciclar la vieja",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 16.3436,
+              "base": 16.3436,
+              "alto": 16.3436
+            },
+            "cop_mes": {
+              "bajo": 13712.0,
+              "base": 13712.0,
+              "alto": 13712.0
+            },
+            "w_20h": {
+              "bajo": 22.6995,
+              "base": 22.6995,
+              "alto": 22.6995
+            }
+          }
+        },
+        {
+          "prioridad": 3,
+          "codigo": "EFICIENCIA",
+          "subproducto": null,
+          "nombre_display": "EFICIENCIA · Diagnóstico Energético",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "b_ratio",
+            "valor": 1.2562,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo permanente 26 % sobre la mediana de su segmento (111 W vs. 89 W)"
+          },
+          "accion": "Visita técnica para encontrar y corregir el consumo permanente y de motores",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 4.0864,
+              "base": 6.1296,
+              "alto": 9.1943
+            },
+            "cop_mes": {
+              "bajo": 3428.0,
+              "base": 5143.0,
+              "alto": 7714.0
+            },
+            "w_20h": {
+              "bajo": 0.0,
+              "base": 0.0,
+              "alto": 0.0
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 99.99,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-04",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 546,
+        "conciliacion_error_mediano_pct": 2.832,
+        "ciclos_fuera_tolerancia_n": 2,
+        "nilm_cierre_ok": true
+      }
+    },
+    {
+      "id_service": "H08",
+      "segmento": {
+        "id": "S1",
+        "nombre": "Pico matutino",
+        "arquetipo_dominante": "A1",
+        "prop_arquetipos": {
+          "A1": 0.6449,
+          "A2": 0.0984,
+          "A3": 0.0653,
+          "A4": 0.1914
+        },
+        "tercil_consumo": "medio",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 46.2856,
+        "ranking": 17,
+        "cb": 0.0,
+        "pf": 69.0089,
+        "mm": 59.8667,
+        "sp": 68.24,
+        "pesos_aplicados": {
+          "cb": 0.3,
+          "pf": 0.25,
+          "mm": 0.2,
+          "sp": 0.25
+        }
+      },
+      "metricas": {
+        "kwh_dia": 4.513,
+        "kwh_mes": 135.39,
+        "w_permanente": 92.0,
+        "w_referencia_cb": 61.2,
+        "b_ratio": 1.5033,
+        "motores_rel": 0.4633,
+        "e_punta_pct": 15.4243,
+        "f_flex_pct": 5.8325,
+        "diurna_pct": 22.4862,
+        "kw_20h": 0.2647,
+        "cv_factura": 0.2278,
+        "prop_subsidio_pct": 13.7506,
+        "reactiva_cop_12m": 0.0,
+        "horas_reactiva_pct": 1.5679
+      },
+      "semaforo": {
+        "final": "amarillo",
+        "meta": "amarillo",
+        "pago": "amarillo",
+        "motivo": "ambos"
+      },
+      "meta_creg": {
+        "aplica": true,
+        "motivo_na": null,
+        "metodo_meta": "12_ciclos",
+        "n_ciclos": 12,
+        "dias_validos": 365,
+        "meta_kwh_dia": 4.3776,
+        "piso_aplicado": false,
+        "banda_90_kwh_dia": 3.9398,
+        "banda_110_kwh_dia": 4.8154,
+        "consumo_dic_ene_obs_kwh_dia": 4.3285,
+        "tendencia": 1.032,
+        "metodo_proyeccion": "interanual",
+        "proyeccion_dic_ene_kwh_dia": 4.467,
+        "r_proyectado": 1.0204,
+        "exceso_kwh_mes": 0.0,
+        "tarifa_ref_cop_kwh": 850.0,
+        "recargo_proyectado_cop_mes": 0.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.3176,
+        "p_mora_base": 0.3176,
+        "p_mora_severidad": 0.1429,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 193902.0,
+        "delta_f_recargo": 0.0,
+        "delta_f_base": 0.2,
+        "factura_proyectada_cop_mes": 232682.0,
+        "cartera_expuesta_cop": 73900.0,
+        "en_riesgo_base": false
+      },
+      "usos": {
+        "pct": {
+          "permanente": 48.9253,
+          "alta_potencia": 7.4319,
+          "motores": 3.3791,
+          "resto": 40.2637
+        },
+        "kwh_mes": {
+          "permanente": 66.24,
+          "alta_potencia": 10.062,
+          "motores": 4.575,
+          "resto": 54.513
+        },
+        "autogeneracion_pct": 0.0,
+        "inyeccion_kwh_mes": 0.0,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.092,
+            0.092,
+            0.092,
+            0.092,
+            0.092,
+            0.092,
+            0.092,
+            0.092,
+            0.092,
+            0.092,
+            0.092,
+            0.092,
+            0.092,
+            0.092,
+            0.092,
+            0.092,
+            0.092,
+            0.092,
+            0.092,
+            0.092,
+            0.092,
+            0.092,
+            0.092,
+            0.092
+          ],
+          "alta_potencia": [
+            0.0013,
+            0.0008,
+            0.0006,
+            0.0008,
+            0.0011,
+            0.0035,
+            0.0528,
+            0.072,
+            0.0521,
+            0.0038,
+            0.0012,
+            0.0012,
+            0.001,
+            0.0013,
+            0.0012,
+            0.0014,
+            0.0014,
+            0.0015,
+            0.0232,
+            0.0312,
+            0.038,
+            0.0389,
+            0.0034,
+            0.0017
+          ],
+          "motores": [
+            0.0013,
+            0.0008,
+            0.0006,
+            0.0008,
+            0.0011,
+            0.0035,
+            0.0145,
+            0.0197,
+            0.0143,
+            0.0076,
+            0.0024,
+            0.0023,
+            0.0021,
+            0.0027,
+            0.0025,
+            0.0028,
+            0.0027,
+            0.003,
+            0.0102,
+            0.0137,
+            0.0167,
+            0.017,
+            0.0069,
+            0.0033
+          ],
+          "resto": [
+            0.041,
+            0.0256,
+            0.0172,
+            0.0243,
+            0.0351,
+            0.1095,
+            0.1726,
+            0.2354,
+            0.1705,
+            0.1154,
+            0.0358,
+            0.0352,
+            0.0311,
+            0.0404,
+            0.0371,
+            0.0423,
+            0.041,
+            0.0458,
+            0.0722,
+            0.0969,
+            0.118,
+            0.1208,
+            0.1036,
+            0.0503
+          ],
+          "total": [
+            0.1356,
+            0.1192,
+            0.1104,
+            0.1179,
+            0.1293,
+            0.2085,
+            0.3319,
+            0.4191,
+            0.3289,
+            0.2188,
+            0.1314,
+            0.1307,
+            0.1262,
+            0.1364,
+            0.1328,
+            0.1385,
+            0.1371,
+            0.1423,
+            0.1976,
+            0.2338,
+            0.2647,
+            0.2687,
+            0.2059,
+            0.1473
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": false,
+        "kw_ventana": 0.232,
+        "kw_flex": 0.0135,
+        "w_evento": {
+          "bajo": 13.5,
+          "base": 13.5,
+          "alto": 13.5
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "EPM_A_TU_PUERTA",
+          "subproducto": "RECAMBIO_EFICIENTE",
+          "nombre_display": "EPM_A_TU_PUERTA · Recambio Eficiente (Nevera A)",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "b_ratio",
+            "valor": 1.5033,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo permanente 50 % sobre la mediana de su segmento (92 W vs. 61 W)"
+          },
+          "accion": "Cambiar la nevera por una etiqueta A, financiada en la factura, y reciclar la vieja",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 22.1769,
+              "base": 22.1769,
+              "alto": 22.1769
+            },
+            "cop_mes": {
+              "bajo": 18850.0,
+              "base": 18850.0,
+              "alto": 18850.0
+            },
+            "w_20h": {
+              "bajo": 30.8013,
+              "base": 30.8013,
+              "alto": 30.8013
+            }
+          }
+        },
+        {
+          "prioridad": 2,
+          "codigo": "EFICIENCIA",
+          "subproducto": null,
+          "nombre_display": "EFICIENCIA · Diagnóstico Energético",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "b_ratio",
+            "valor": 1.5033,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo permanente 50 % sobre la mediana de su segmento (92 W vs. 61 W)"
+          },
+          "accion": "Visita técnica para encontrar y corregir el consumo permanente y de motores",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 2.2643,
+              "base": 3.3964,
+              "alto": 5.0946
+            },
+            "cop_mes": {
+              "bajo": 1925.0,
+              "base": 2887.0,
+              "alto": 4330.0
+            },
+            "w_20h": {
+              "bajo": 4.678,
+              "base": 7.017,
+              "alto": 10.5254
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 99.99,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-04",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 546,
+        "conciliacion_error_mediano_pct": 5.6562,
+        "ciclos_fuera_tolerancia_n": 0,
+        "nilm_cierre_ok": true
+      }
+    },
+    {
+      "id_service": "H09",
+      "segmento": {
+        "id": "S3",
+        "nombre": "Pico nocturno",
+        "arquetipo_dominante": "A3",
+        "prop_arquetipos": {
+          "A1": 0.0813,
+          "A2": 0.044,
+          "A3": 0.5799,
+          "A4": 0.2948
+        },
+        "tercil_consumo": "alto",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 43.4957,
+        "ranking": 20,
+        "cb": 64.0703,
+        "pf": 2.4319,
+        "mm": 83.3333,
+        "sp": 28.0,
+        "pesos_aplicados": {
+          "cb": 0.3,
+          "pf": 0.25,
+          "mm": 0.2,
+          "sp": 0.25
+        }
+      },
+      "metricas": {
+        "kwh_dia": 4.7862,
+        "kwh_mes": 143.586,
+        "w_permanente": 88.6,
+        "w_referencia_cb": 88.6,
+        "b_ratio": 1.0,
+        "motores_rel": 1.0,
+        "e_punta_pct": 23.6137,
+        "f_flex_pct": 6.0874,
+        "diurna_pct": 19.4789,
+        "kw_20h": 0.4423,
+        "cv_factura": 0.1663,
+        "prop_subsidio_pct": 7.9617,
+        "reactiva_cop_12m": 0.0,
+        "horas_reactiva_pct": 1.3756
+      },
+      "semaforo": {
+        "final": "rojo",
+        "meta": "amarillo",
+        "pago": "rojo",
+        "motivo": "pago"
+      },
+      "meta_creg": {
+        "aplica": true,
+        "motivo_na": null,
+        "metodo_meta": "12_ciclos",
+        "n_ciclos": 12,
+        "dias_validos": 365,
+        "meta_kwh_dia": 4.6426,
+        "piso_aplicado": false,
+        "banda_90_kwh_dia": 4.1783,
+        "banda_110_kwh_dia": 5.1069,
+        "consumo_dic_ene_obs_kwh_dia": 4.1853,
+        "tendencia": 1.0538,
+        "metodo_proyeccion": "interanual",
+        "proyeccion_dic_ene_kwh_dia": 4.4105,
+        "r_proyectado": 0.95,
+        "exceso_kwh_mes": 0.0,
+        "tarifa_ref_cop_kwh": 867.0,
+        "recargo_proyectado_cop_mes": 0.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.72,
+        "p_mora_base": 0.72,
+        "p_mora_severidad": 0.324,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 129251.0,
+        "delta_f_recargo": 0.0,
+        "delta_f_base": 0.2,
+        "factura_proyectada_cop_mes": 155101.0,
+        "cartera_expuesta_cop": 111673.0,
+        "en_riesgo_base": false
+      },
+      "usos": {
+        "pct": {
+          "permanente": 44.4277,
+          "alta_potencia": 7.7138,
+          "motores": 3.345,
+          "resto": 44.5134
+        },
+        "kwh_mes": {
+          "permanente": 63.792,
+          "alta_potencia": 11.076,
+          "motores": 4.803,
+          "resto": 63.915
+        },
+        "autogeneracion_pct": 0.0,
+        "inyeccion_kwh_mes": 0.0,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.0886,
+            0.0886,
+            0.0886,
+            0.0886,
+            0.0886,
+            0.0886,
+            0.0886,
+            0.0886,
+            0.0886,
+            0.0886,
+            0.0886,
+            0.0886,
+            0.0886,
+            0.0886,
+            0.0886,
+            0.0886,
+            0.0886,
+            0.0886,
+            0.0886,
+            0.0886,
+            0.0886,
+            0.0886,
+            0.0886,
+            0.0886
+          ],
+          "alta_potencia": [
+            0.0018,
+            0.0014,
+            0.0012,
+            0.001,
+            0.0013,
+            0.0021,
+            0.0226,
+            0.0295,
+            0.0245,
+            0.0022,
+            0.0015,
+            0.0009,
+            0.0011,
+            0.0014,
+            0.001,
+            0.0011,
+            0.0018,
+            0.0035,
+            0.0429,
+            0.0695,
+            0.0778,
+            0.0686,
+            0.0063,
+            0.0042
+          ],
+          "motores": [
+            0.0015,
+            0.0012,
+            0.001,
+            0.0008,
+            0.001,
+            0.0017,
+            0.0051,
+            0.0067,
+            0.0055,
+            0.0037,
+            0.0026,
+            0.0015,
+            0.0018,
+            0.0024,
+            0.0017,
+            0.0019,
+            0.0031,
+            0.0058,
+            0.0155,
+            0.0251,
+            0.0282,
+            0.0248,
+            0.0105,
+            0.007
+          ],
+          "resto": [
+            0.0571,
+            0.0453,
+            0.0388,
+            0.0322,
+            0.0395,
+            0.0659,
+            0.0751,
+            0.0979,
+            0.0814,
+            0.0678,
+            0.0473,
+            0.0285,
+            0.0339,
+            0.044,
+            0.0315,
+            0.0343,
+            0.0567,
+            0.1072,
+            0.1365,
+            0.2212,
+            0.2477,
+            0.2183,
+            0.1938,
+            0.1286
+          ],
+          "total": [
+            0.149,
+            0.1365,
+            0.1296,
+            0.1226,
+            0.1304,
+            0.1583,
+            0.1914,
+            0.2227,
+            0.2,
+            0.1623,
+            0.14,
+            0.1195,
+            0.1254,
+            0.1364,
+            0.1228,
+            0.1259,
+            0.1502,
+            0.2051,
+            0.2835,
+            0.4044,
+            0.4423,
+            0.4003,
+            0.2992,
+            0.2284
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": false,
+        "kw_ventana": 0.3767,
+        "kw_flex": 0.0229,
+        "w_evento": {
+          "bajo": 22.9,
+          "base": 22.9,
+          "alto": 22.9
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "PREPAGO",
+          "subproducto": null,
+          "nombre_display": "PREPAGO · Energía Prepago",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "p_mora",
+            "valor": 0.72,
+            "referencia": 0.55,
+            "unidad": "probabilidad",
+            "texto": "P(mora) de 0.72"
+          },
+          "accion": "Pagar por adelantado para controlar el gasto mes a mes; es una herramienta de control, no una vía para salir del programa CREG",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 10.051,
+              "base": 14.3586,
+              "alto": 20.102
+            },
+            "cop_mes": {
+              "bajo": 8714.0,
+              "base": 12449.0,
+              "alto": 17428.0
+            },
+            "w_20h": {
+              "bajo": 30.961,
+              "base": 44.23,
+              "alto": 61.922
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 99.99,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-04",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 546,
+        "conciliacion_error_mediano_pct": 1.5529,
+        "ciclos_fuera_tolerancia_n": 1,
+        "nilm_cierre_ok": true
+      }
+    },
+    {
+      "id_service": "H10",
+      "segmento": {
+        "id": "S1",
+        "nombre": "Pico matutino",
+        "arquetipo_dominante": "A1",
+        "prop_arquetipos": {
+          "A1": 0.7698,
+          "A2": 0.053,
+          "A3": 0.1751,
+          "A4": 0.0021
+        },
+        "tercil_consumo": "medio",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 57.8202,
+        "ranking": 11,
+        "cb": 65.5939,
+        "pf": 73.9183,
+        "mm": 40.6,
+        "sp": 46.17,
+        "pesos_aplicados": {
+          "cb": 0.3,
+          "pf": 0.25,
+          "mm": 0.2,
+          "sp": 0.25
+        }
+      },
+      "metricas": {
+        "kwh_dia": 4.1799,
+        "kwh_mes": 125.397,
+        "w_permanente": 60.6,
+        "w_referencia_cb": 61.2,
+        "b_ratio": 0.9902,
+        "motores_rel": 3.029,
+        "e_punta_pct": 18.2229,
+        "f_flex_pct": 36.7993,
+        "diurna_pct": 17.9885,
+        "kw_20h": 0.3053,
+        "cv_factura": 0.4129,
+        "prop_subsidio_pct": 0.981,
+        "reactiva_cop_12m": 0.0,
+        "horas_reactiva_pct": 1.8346
+      },
+      "semaforo": {
+        "final": "amarillo",
+        "meta": "amarillo",
+        "pago": "amarillo",
+        "motivo": "ambos"
+      },
+      "meta_creg": {
+        "aplica": true,
+        "motivo_na": null,
+        "metodo_meta": "12_ciclos",
+        "n_ciclos": 12,
+        "dias_validos": 365,
+        "meta_kwh_dia": 4.3333,
+        "piso_aplicado": true,
+        "banda_90_kwh_dia": 3.9,
+        "banda_110_kwh_dia": 4.7666,
+        "consumo_dic_ene_obs_kwh_dia": 4.3823,
+        "tendencia": 1.0661,
+        "metodo_proyeccion": "interanual",
+        "proyeccion_dic_ene_kwh_dia": 4.672,
+        "r_proyectado": 1.0782,
+        "exceso_kwh_mes": 0.0,
+        "tarifa_ref_cop_kwh": 832.0,
+        "recargo_proyectado_cop_mes": 0.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.5383,
+        "p_mora_base": 0.5383,
+        "p_mora_severidad": 0.2422,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 170120.0,
+        "delta_f_recargo": 0.0,
+        "delta_f_base": 0.2,
+        "factura_proyectada_cop_mes": 204144.0,
+        "cartera_expuesta_cop": 109891.0,
+        "en_riesgo_base": false
+      },
+      "usos": {
+        "pct": {
+          "permanente": 34.7951,
+          "alta_potencia": 9.9835,
+          "motores": 22.0914,
+          "resto": 33.13
+        },
+        "kwh_mes": {
+          "permanente": 43.632,
+          "alta_potencia": 12.519,
+          "motores": 27.702,
+          "resto": 41.544
+        },
+        "autogeneracion_pct": 0.0,
+        "inyeccion_kwh_mes": 0.0,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.0606,
+            0.0606,
+            0.0606,
+            0.0606,
+            0.0606,
+            0.0606,
+            0.0606,
+            0.0606,
+            0.0606,
+            0.0606,
+            0.0606,
+            0.0606,
+            0.0606,
+            0.0606,
+            0.0606,
+            0.0606,
+            0.0606,
+            0.0606,
+            0.0606,
+            0.0606,
+            0.0606,
+            0.0606,
+            0.0606,
+            0.0606
+          ],
+          "alta_potencia": [
+            0.0013,
+            0.0008,
+            0.0007,
+            0.0006,
+            0.0014,
+            0.004,
+            0.0664,
+            0.0813,
+            0.0657,
+            0.004,
+            0.0016,
+            0.0011,
+            0.0007,
+            0.0008,
+            0.0008,
+            0.0007,
+            0.0013,
+            0.0025,
+            0.0292,
+            0.0446,
+            0.0538,
+            0.0476,
+            0.004,
+            0.0024
+          ],
+          "motores": [
+            0.0064,
+            0.004,
+            0.0036,
+            0.0032,
+            0.0069,
+            0.0202,
+            0.0911,
+            0.1117,
+            0.0902,
+            0.0404,
+            0.0161,
+            0.0116,
+            0.0072,
+            0.0084,
+            0.0081,
+            0.0073,
+            0.0127,
+            0.0249,
+            0.0641,
+            0.0979,
+            0.1183,
+            0.1045,
+            0.0399,
+            0.0247
+          ],
+          "resto": [
+            0.0345,
+            0.0214,
+            0.0197,
+            0.0175,
+            0.0376,
+            0.1096,
+            0.1442,
+            0.1767,
+            0.1427,
+            0.0894,
+            0.0357,
+            0.0255,
+            0.0159,
+            0.0185,
+            0.0179,
+            0.016,
+            0.0281,
+            0.055,
+            0.0393,
+            0.0601,
+            0.0726,
+            0.0641,
+            0.0883,
+            0.0545
+          ],
+          "total": [
+            0.1028,
+            0.0868,
+            0.0846,
+            0.0819,
+            0.1065,
+            0.1944,
+            0.3623,
+            0.4303,
+            0.3592,
+            0.1944,
+            0.114,
+            0.0988,
+            0.0844,
+            0.0883,
+            0.0874,
+            0.0846,
+            0.1027,
+            0.143,
+            0.1932,
+            0.2632,
+            0.3053,
+            0.2768,
+            0.1928,
+            0.1422
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": true,
+        "kw_ventana": 0.2539,
+        "kw_flex": 0.0934,
+        "w_evento": {
+          "bajo": 25.39,
+          "base": 38.085,
+          "alto": 50.78
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "PREPAGO",
+          "subproducto": null,
+          "nombre_display": "PREPAGO · Energía Prepago",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "cv_factura",
+            "valor": 0.4129,
+            "referencia": 0.35,
+            "unidad": "CV",
+            "texto": "Facturas volátiles (CV 0.41)"
+          },
+          "accion": "Pagar por adelantado para controlar el gasto mes a mes; es una herramienta de control, no una vía para salir del programa CREG",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 8.7778,
+              "base": 12.5397,
+              "alto": 17.5556
+            },
+            "cop_mes": {
+              "bajo": 7303.0,
+              "base": 10433.0,
+              "alto": 14606.0
+            },
+            "w_20h": {
+              "bajo": 21.371,
+              "base": 30.53,
+              "alto": 42.742
+            }
+          }
+        },
+        {
+          "prioridad": 2,
+          "codigo": "EFICIENCIA",
+          "subproducto": null,
+          "nombre_display": "EFICIENCIA · Diagnóstico Energético",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "motores_rel",
+            "valor": 3.029,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo de motores 203 % sobre la mediana de su segmento"
+          },
+          "accion": "Visita técnica para encontrar y corregir el consumo permanente y de motores",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 2.3324,
+              "base": 3.3857,
+              "alto": 4.8529
+            },
+            "cop_mes": {
+              "bajo": 1941.0,
+              "base": 2817.0,
+              "alto": 4038.0
+            },
+            "w_20h": {
+              "bajo": 5.6786,
+              "base": 8.2431,
+              "alto": 11.8151
+            }
+          }
+        },
+        {
+          "prioridad": 3,
+          "codigo": "SOLAR_COMUNITARIA",
+          "subproducto": "CENTRAL_VIRTUAL",
+          "nombre_display": "SOLAR_COMUNITARIA · Pico Cero EPM (Central Virtual)",
+          "tipo_impacto": "evento",
+          "senal": {
+            "metrica": "f_flex_pct",
+            "valor": 36.7993,
+            "referencia": 10.0,
+            "unidad": "%",
+            "texto": "37 % de su consumo de 6–9 p. m. son motores desplazables (93 W)"
+          },
+          "accion": "Inscribirse en la central virtual y mover lavadora o bombeo fuera de 6–9 p. m. en días de evento",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 0.0,
+              "base": 0.0,
+              "alto": 0.0
+            },
+            "cop_mes": {
+              "bajo": 288.0,
+              "base": 433.0,
+              "alto": 577.0
+            },
+            "w_20h": {
+              "bajo": 25.39,
+              "base": 38.085,
+              "alto": 50.78
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 99.99,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-04",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 546,
+        "conciliacion_error_mediano_pct": 4.5479,
+        "ciclos_fuera_tolerancia_n": 2,
+        "nilm_cierre_ok": true
+      }
+    },
+    {
+      "id_service": "H11",
+      "segmento": {
+        "id": "S2",
+        "nombre": "Diurno",
+        "arquetipo_dominante": "A2",
+        "prop_arquetipos": {
+          "A1": 0.035,
+          "A2": 0.5933,
+          "A3": 0.1279,
+          "A4": 0.2438
+        },
+        "tercil_consumo": "bajo",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 70.8014,
+        "ranking": 4,
+        "cb": 99.1449,
+        "pf": 56.3382,
+        "mm": 59.8667,
+        "sp": 60.0,
+        "pesos_aplicados": {
+          "cb": 0.3,
+          "pf": 0.25,
+          "mm": 0.2,
+          "sp": 0.25
+        }
+      },
+      "metricas": {
+        "kwh_dia": 3.8326,
+        "kwh_mes": 114.978,
+        "w_permanente": 50.3,
+        "w_referencia_cb": 64.95,
+        "b_ratio": 0.7744,
+        "motores_rel": 0.3035,
+        "e_punta_pct": 16.7119,
+        "f_flex_pct": 3.669,
+        "diurna_pct": 36.1791,
+        "kw_20h": 0.2343,
+        "cv_factura": 0.15,
+        "prop_subsidio_pct": 11.6631,
+        "reactiva_cop_12m": 22000.0,
+        "horas_reactiva_pct": 10.063
+      },
+      "semaforo": {
+        "final": "amarillo",
+        "meta": "amarillo",
+        "pago": "amarillo",
+        "motivo": "ambos"
+      },
+      "meta_creg": {
+        "aplica": true,
+        "motivo_na": null,
+        "metodo_meta": "12_ciclos",
+        "n_ciclos": 12,
+        "dias_validos": 365,
+        "meta_kwh_dia": 4.3333,
+        "piso_aplicado": true,
+        "banda_90_kwh_dia": 3.9,
+        "banda_110_kwh_dia": 4.7666,
+        "consumo_dic_ene_obs_kwh_dia": 4.1933,
+        "tendencia": 1.0545,
+        "metodo_proyeccion": "interanual",
+        "proyeccion_dic_ene_kwh_dia": 4.4218,
+        "r_proyectado": 1.0204,
+        "exceso_kwh_mes": 0.0,
+        "tarifa_ref_cop_kwh": 843.0,
+        "recargo_proyectado_cop_mes": 0.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.4,
+        "p_mora_base": 0.4,
+        "p_mora_severidad": 0.18,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 174816.0,
+        "delta_f_recargo": 0.0,
+        "delta_f_base": 0.2,
+        "factura_proyectada_cop_mes": 209779.0,
+        "cartera_expuesta_cop": 83912.0,
+        "en_riesgo_base": false
+      },
+      "usos": {
+        "pct": {
+          "permanente": 31.4982,
+          "alta_potencia": 6.3847,
+          "motores": 2.2517,
+          "resto": 59.8654
+        },
+        "kwh_mes": {
+          "permanente": 36.216,
+          "alta_potencia": 7.341,
+          "motores": 2.589,
+          "resto": 68.832
+        },
+        "autogeneracion_pct": 0.0,
+        "inyeccion_kwh_mes": 0.0,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.0503,
+            0.0503,
+            0.0503,
+            0.0503,
+            0.0503,
+            0.0503,
+            0.0503,
+            0.0503,
+            0.0503,
+            0.0503,
+            0.0503,
+            0.0503,
+            0.0503,
+            0.0503,
+            0.0503,
+            0.0503,
+            0.0503,
+            0.0503,
+            0.0503,
+            0.0503,
+            0.0503,
+            0.0503,
+            0.0503,
+            0.0503
+          ],
+          "alta_potencia": [
+            0.0018,
+            0.0013,
+            0.0013,
+            0.0012,
+            0.0014,
+            0.0014,
+            0.0119,
+            0.0181,
+            0.0178,
+            0.003,
+            0.0035,
+            0.0041,
+            0.0049,
+            0.0057,
+            0.0055,
+            0.0043,
+            0.0037,
+            0.0039,
+            0.0289,
+            0.0383,
+            0.0405,
+            0.0367,
+            0.0034,
+            0.0021
+          ],
+          "motores": [
+            0.0009,
+            0.0007,
+            0.0006,
+            0.0006,
+            0.0007,
+            0.0007,
+            0.0016,
+            0.0025,
+            0.0024,
+            0.003,
+            0.0035,
+            0.0041,
+            0.0049,
+            0.0057,
+            0.0055,
+            0.0043,
+            0.0037,
+            0.0039,
+            0.0063,
+            0.0084,
+            0.0088,
+            0.008,
+            0.0034,
+            0.0021
+          ],
+          "resto": [
+            0.0562,
+            0.0428,
+            0.0409,
+            0.0393,
+            0.0448,
+            0.0444,
+            0.0404,
+            0.0617,
+            0.0606,
+            0.0949,
+            0.1093,
+            0.1295,
+            0.1541,
+            0.1785,
+            0.172,
+            0.1342,
+            0.1173,
+            0.1212,
+            0.0962,
+            0.1275,
+            0.1347,
+            0.122,
+            0.1062,
+            0.0657
+          ],
+          "total": [
+            0.1092,
+            0.0951,
+            0.0931,
+            0.0914,
+            0.0972,
+            0.0968,
+            0.1042,
+            0.1326,
+            0.1311,
+            0.1512,
+            0.1666,
+            0.188,
+            0.2142,
+            0.2402,
+            0.2333,
+            0.1931,
+            0.175,
+            0.1793,
+            0.1817,
+            0.2245,
+            0.2343,
+            0.217,
+            0.1633,
+            0.1202
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": false,
+        "kw_ventana": 0.2135,
+        "kw_flex": 0.0078,
+        "w_evento": {
+          "bajo": 7.8,
+          "base": 7.8,
+          "alto": 7.8
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "EPM_A_TU_PUERTA",
+          "subproducto": "MANTENIMIENTO_REACTIVA",
+          "nombre_display": "EPM_A_TU_PUERTA · Corrección Reactiva",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "reactiva_cop_12m",
+            "valor": 22000.0,
+            "referencia": 0.0,
+            "unidad": "COP",
+            "texto": "Cobro por energía reactiva de $22,000 en los últimos 12 meses"
+          },
+          "accion": "Revisar motores y corregir el factor de potencia para eliminar el cobro por reactiva",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 0.0,
+              "base": 0.0,
+              "alto": 0.0
+            },
+            "cop_mes": {
+              "bajo": 1833.0,
+              "base": 1833.0,
+              "alto": 1833.0
+            },
+            "w_20h": {
+              "bajo": 0.0,
+              "base": 0.0,
+              "alto": 0.0
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 99.99,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-04",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 546,
+        "conciliacion_error_mediano_pct": 3.7457,
+        "ciclos_fuera_tolerancia_n": 0,
+        "nilm_cierre_ok": true
+      }
+    },
+    {
+      "id_service": "H12",
+      "segmento": {
+        "id": "S4",
+        "nombre": "Plano",
+        "arquetipo_dominante": "A4",
+        "prop_arquetipos": {
+          "A1": 0.0813,
+          "A2": 0.0662,
+          "A3": 0.146,
+          "A4": 0.7065
+        },
+        "tercil_consumo": "bajo",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 70.0677,
+        "ranking": 5,
+        "cb": 45.6468,
+        "pf": 63.4948,
+        "mm": 100.0,
+        "sp": 82.0,
+        "pesos_aplicados": {
+          "cb": 0.3,
+          "pf": 0.25,
+          "mm": 0.2,
+          "sp": 0.25
+        }
+      },
+      "metricas": {
+        "kwh_dia": 4.1507,
+        "kwh_mes": 124.521,
+        "w_permanente": 107.1,
+        "w_referencia_cb": 95.75,
+        "b_ratio": 1.1185,
+        "motores_rel": 0.2171,
+        "e_punta_pct": 16.0166,
+        "f_flex_pct": 5.355,
+        "diurna_pct": 25.0006,
+        "kw_20h": 0.2321,
+        "cv_factura": 0.1353,
+        "prop_subsidio_pct": 2.9475,
+        "reactiva_cop_12m": 0.0,
+        "horas_reactiva_pct": 1.5753
+      },
+      "semaforo": {
+        "final": "verde",
+        "meta": "verde",
+        "pago": "verde",
+        "motivo": "ninguno"
+      },
+      "meta_creg": {
+        "aplica": true,
+        "motivo_na": null,
+        "metodo_meta": "12_ciclos",
+        "n_ciclos": 12,
+        "dias_validos": 365,
+        "meta_kwh_dia": 4.3333,
+        "piso_aplicado": true,
+        "banda_90_kwh_dia": 3.9,
+        "banda_110_kwh_dia": 4.7666,
+        "consumo_dic_ene_obs_kwh_dia": 3.4547,
+        "tendencia": 1.0787,
+        "metodo_proyeccion": "interanual",
+        "proyeccion_dic_ene_kwh_dia": 3.7266,
+        "r_proyectado": 0.86,
+        "exceso_kwh_mes": 0.0,
+        "tarifa_ref_cop_kwh": 863.0,
+        "recargo_proyectado_cop_mes": 0.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.18,
+        "p_mora_base": 0.18,
+        "p_mora_severidad": 0.081,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 111568.0,
+        "delta_f_recargo": 0.0,
+        "delta_f_base": 0.2,
+        "factura_proyectada_cop_mes": 133882.0,
+        "cartera_expuesta_cop": 24099.0,
+        "en_riesgo_base": false
+      },
+      "usos": {
+        "pct": {
+          "permanente": 61.9269,
+          "alta_potencia": 4.2788,
+          "motores": 2.667,
+          "resto": 31.1273
+        },
+        "kwh_mes": {
+          "permanente": 77.112,
+          "alta_potencia": 5.328,
+          "motores": 3.321,
+          "resto": 38.76
+        },
+        "autogeneracion_pct": 0.0,
+        "inyeccion_kwh_mes": 0.0,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.1071,
+            0.1071,
+            0.1071,
+            0.1071,
+            0.1071,
+            0.1071,
+            0.1071,
+            0.1071,
+            0.1071,
+            0.1071,
+            0.1071,
+            0.1071,
+            0.1071,
+            0.1071,
+            0.1071,
+            0.1071,
+            0.1071,
+            0.1071,
+            0.1071,
+            0.1071,
+            0.1071,
+            0.1071,
+            0.1071,
+            0.1071
+          ],
+          "alta_potencia": [
+            0.0021,
+            0.0016,
+            0.0013,
+            0.001,
+            0.0012,
+            0.0012,
+            0.0165,
+            0.0202,
+            0.0163,
+            0.0015,
+            0.0014,
+            0.0012,
+            0.0015,
+            0.0009,
+            0.0013,
+            0.0009,
+            0.0011,
+            0.0023,
+            0.0224,
+            0.0257,
+            0.0275,
+            0.0221,
+            0.0032,
+            0.0032
+          ],
+          "motores": [
+            0.0023,
+            0.0017,
+            0.0014,
+            0.0011,
+            0.0013,
+            0.0014,
+            0.0049,
+            0.006,
+            0.0048,
+            0.0032,
+            0.0029,
+            0.0026,
+            0.0033,
+            0.002,
+            0.0027,
+            0.0019,
+            0.0025,
+            0.0049,
+            0.0105,
+            0.0121,
+            0.013,
+            0.0104,
+            0.0068,
+            0.007
+          ],
+          "resto": [
+            0.0658,
+            0.0488,
+            0.0399,
+            0.0305,
+            0.0384,
+            0.039,
+            0.0536,
+            0.0658,
+            0.053,
+            0.0445,
+            0.0411,
+            0.0356,
+            0.046,
+            0.0281,
+            0.0383,
+            0.0271,
+            0.0343,
+            0.069,
+            0.0687,
+            0.0791,
+            0.0845,
+            0.0679,
+            0.0954,
+            0.0976
+          ],
+          "total": [
+            0.1773,
+            0.1592,
+            0.1497,
+            0.1397,
+            0.148,
+            0.1487,
+            0.1821,
+            0.1991,
+            0.1812,
+            0.1563,
+            0.1525,
+            0.1465,
+            0.1579,
+            0.1381,
+            0.1494,
+            0.137,
+            0.145,
+            0.1833,
+            0.2087,
+            0.224,
+            0.2321,
+            0.2075,
+            0.2125,
+            0.2149
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": false,
+        "kw_ventana": 0.2216,
+        "kw_flex": 0.0119,
+        "w_evento": {
+          "bajo": 11.9,
+          "base": 11.9,
+          "alto": 11.9
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "EPM_A_TU_PUERTA",
+          "subproducto": "RECAMBIO_EFICIENTE",
+          "nombre_display": "EPM_A_TU_PUERTA · Recambio Eficiente (Nevera A)",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "b_ratio",
+            "valor": 1.1185,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo permanente 12 % sobre la mediana de su segmento (107 W vs. 96 W)"
+          },
+          "accion": "Cambiar la nevera por una etiqueta A, financiada en la factura, y reciclar la vieja",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 8.1697,
+              "base": 8.1697,
+              "alto": 8.1697
+            },
+            "cop_mes": {
+              "bajo": 7050.0,
+              "base": 7050.0,
+              "alto": 7050.0
+            },
+            "w_20h": {
+              "bajo": 11.3468,
+              "base": 11.3468,
+              "alto": 11.3468
+            }
+          }
+        },
+        {
+          "prioridad": 2,
+          "codigo": "EFICIENCIA",
+          "subproducto": null,
+          "nombre_display": "EFICIENCIA · Diagnóstico Energético",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "b_ratio",
+            "valor": 1.1185,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo permanente 12 % sobre la mediana de su segmento (107 W vs. 96 W)"
+          },
+          "accion": "Visita técnica para encontrar y corregir el consumo permanente y de motores",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 2.327,
+              "base": 3.4905,
+              "alto": 5.2358
+            },
+            "cop_mes": {
+              "bajo": 2008.0,
+              "base": 3012.0,
+              "alto": 4519.0
+            },
+            "w_20h": {
+              "bajo": 4.4151,
+              "base": 6.6226,
+              "alto": 9.9339
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 99.99,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-04",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 546,
+        "conciliacion_error_mediano_pct": 3.7798,
+        "ciclos_fuera_tolerancia_n": 1,
+        "nilm_cierre_ok": true
+      }
+    },
+    {
+      "id_service": "H13",
+      "segmento": {
+        "id": "S1",
+        "nombre": "Pico matutino",
+        "arquetipo_dominante": "A1",
+        "prop_arquetipos": {
+          "A1": 0.7598,
+          "A2": 0.0542,
+          "A3": 0.0861,
+          "A4": 0.0999
+        },
+        "tercil_consumo": "alto",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 28.3358,
+        "ranking": 21,
+        "cb": 0.0,
+        "pf": 68.98,
+        "mm": 20.9667,
+        "sp": 27.59,
+        "pesos_aplicados": {
+          "cb": 0.3,
+          "pf": 0.25,
+          "mm": 0.2,
+          "sp": 0.25
+        }
+      },
+      "metricas": {
+        "kwh_dia": 5.7216,
+        "kwh_mes": 171.648,
+        "w_permanente": 87.2,
+        "w_referencia_cb": 61.2,
+        "b_ratio": 1.4248,
+        "motores_rel": 0.965,
+        "e_punta_pct": 16.394,
+        "f_flex_pct": 11.7058,
+        "diurna_pct": 19.6151,
+        "kw_20h": 0.3473,
+        "cv_factura": 0.1826,
+        "prop_subsidio_pct": 9.5654,
+        "reactiva_cop_12m": 0.0,
+        "horas_reactiva_pct": 1.4965
+      },
+      "semaforo": {
+        "final": "rojo",
+        "meta": "rojo",
+        "pago": "rojo",
+        "motivo": "ambos"
+      },
+      "meta_creg": {
+        "aplica": true,
+        "motivo_na": null,
+        "metodo_meta": "12_ciclos",
+        "n_ciclos": 12,
+        "dias_validos": 365,
+        "meta_kwh_dia": 5.55,
+        "piso_aplicado": false,
+        "banda_90_kwh_dia": 4.995,
+        "banda_110_kwh_dia": 6.105,
+        "consumo_dic_ene_obs_kwh_dia": 5.8976,
+        "tendencia": 1.0701,
+        "metodo_proyeccion": "interanual",
+        "proyeccion_dic_ene_kwh_dia": 6.311,
+        "r_proyectado": 1.1371,
+        "exceso_kwh_mes": 6.18,
+        "tarifa_ref_cop_kwh": 846.0,
+        "recargo_proyectado_cop_mes": 6797.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.7241,
+        "p_mora_base": 0.7241,
+        "p_mora_severidad": 0.3258,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 103647.0,
+        "delta_f_recargo": 0.0656,
+        "delta_f_base": 0.2656,
+        "factura_proyectada_cop_mes": 131173.0,
+        "cartera_expuesta_cop": 94982.0,
+        "en_riesgo_base": true
+      },
+      "usos": {
+        "pct": {
+          "permanente": 36.5772,
+          "alta_potencia": 9.2649,
+          "motores": 7.0382,
+          "resto": 47.1197
+        },
+        "kwh_mes": {
+          "permanente": 62.784,
+          "alta_potencia": 15.903,
+          "motores": 12.081,
+          "resto": 80.88
+        },
+        "autogeneracion_pct": 0.0,
+        "inyeccion_kwh_mes": 0.0,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.0872,
+            0.0872,
+            0.0872,
+            0.0872,
+            0.0872,
+            0.0872,
+            0.0872,
+            0.0872,
+            0.0872,
+            0.0872,
+            0.0872,
+            0.0872,
+            0.0872,
+            0.0872,
+            0.0872,
+            0.0872,
+            0.0872,
+            0.0872,
+            0.0872,
+            0.0872,
+            0.0872,
+            0.0872,
+            0.0872,
+            0.0872
+          ],
+          "alta_potencia": [
+            0.0019,
+            0.0014,
+            0.0015,
+            0.0012,
+            0.0019,
+            0.0054,
+            0.0889,
+            0.1031,
+            0.0905,
+            0.0055,
+            0.0027,
+            0.0011,
+            0.0015,
+            0.0013,
+            0.0015,
+            0.0017,
+            0.002,
+            0.003,
+            0.037,
+            0.0546,
+            0.0572,
+            0.0566,
+            0.0054,
+            0.0032
+          ],
+          "motores": [
+            0.0032,
+            0.0024,
+            0.0026,
+            0.0021,
+            0.0033,
+            0.0091,
+            0.041,
+            0.0476,
+            0.0418,
+            0.0186,
+            0.0092,
+            0.0039,
+            0.005,
+            0.0044,
+            0.005,
+            0.0059,
+            0.0068,
+            0.0103,
+            0.0273,
+            0.0403,
+            0.0422,
+            0.0418,
+            0.0182,
+            0.0107
+          ],
+          "resto": [
+            0.0582,
+            0.0439,
+            0.0468,
+            0.0374,
+            0.0591,
+            0.1643,
+            0.2743,
+            0.3179,
+            0.2792,
+            0.1592,
+            0.0789,
+            0.0333,
+            0.0424,
+            0.0376,
+            0.0427,
+            0.0505,
+            0.0578,
+            0.088,
+            0.1039,
+            0.1532,
+            0.1607,
+            0.1589,
+            0.1559,
+            0.0919
+          ],
+          "total": [
+            0.1505,
+            0.1349,
+            0.1381,
+            0.1279,
+            0.1515,
+            0.266,
+            0.4914,
+            0.5558,
+            0.4987,
+            0.2705,
+            0.178,
+            0.1255,
+            0.1361,
+            0.1305,
+            0.1364,
+            0.1453,
+            0.1538,
+            0.1885,
+            0.2554,
+            0.3353,
+            0.3473,
+            0.3445,
+            0.2667,
+            0.193
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": false,
+        "kw_ventana": 0.3127,
+        "kw_flex": 0.0366,
+        "w_evento": {
+          "bajo": 31.27,
+          "base": 36.6,
+          "alto": 36.6
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "EPM_A_TU_PUERTA",
+          "subproducto": "RECAMBIO_EFICIENTE",
+          "nombre_display": "EPM_A_TU_PUERTA · Recambio Eficiente (Nevera A)",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "b_ratio",
+            "valor": 1.4248,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo permanente 42 % sobre la mediana de su segmento (87 W vs. 61 W)"
+          },
+          "accion": "Cambiar la nevera por una etiqueta A, financiada en la factura, y reciclar la vieja",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 18.7189,
+              "base": 18.7189,
+              "alto": 18.7189
+            },
+            "cop_mes": {
+              "bajo": 15836.0,
+              "base": 15836.0,
+              "alto": 15836.0
+            },
+            "w_20h": {
+              "bajo": 25.9984,
+              "base": 25.9984,
+              "alto": 25.9984
+            }
+          }
+        },
+        {
+          "prioridad": 2,
+          "codigo": "PREPAGO",
+          "subproducto": null,
+          "nombre_display": "PREPAGO · Energía Prepago",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "p_mora",
+            "valor": 0.7241,
+            "referencia": 0.55,
+            "unidad": "probabilidad",
+            "texto": "P(mora) de 0.72"
+          },
+          "accion": "Pagar por adelantado para controlar el gasto mes a mes; es una herramienta de control, no una vía para salir del programa CREG",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 10.705,
+              "base": 15.2929,
+              "alto": 21.4101
+            },
+            "cop_mes": {
+              "bajo": 9056.0,
+              "base": 12938.0,
+              "alto": 18113.0
+            },
+            "w_20h": {
+              "bajo": 22.4911,
+              "base": 32.1302,
+              "alto": 44.9822
+            }
+          }
+        },
+        {
+          "prioridad": 3,
+          "codigo": "EFICIENCIA",
+          "subproducto": null,
+          "nombre_display": "EFICIENCIA · Diagnóstico Energético",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "b_ratio",
+            "valor": 1.4248,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo permanente 42 % sobre la mediana de su segmento (87 W vs. 61 W)"
+          },
+          "accion": "Visita técnica para encontrar y corregir el consumo permanente y de motores",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 2.8445,
+              "base": 4.1291,
+              "alto": 5.9184
+            },
+            "cop_mes": {
+              "bajo": 2406.0,
+              "base": 3493.0,
+              "alto": 5007.0
+            },
+            "w_20h": {
+              "bajo": 5.9762,
+              "base": 8.6751,
+              "alto": 12.4344
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 99.99,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-04",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 546,
+        "conciliacion_error_mediano_pct": 4.1542,
+        "ciclos_fuera_tolerancia_n": 1,
+        "nilm_cierre_ok": true
+      }
+    },
+    {
+      "id_service": "H14",
+      "segmento": {
+        "id": "S2",
+        "nombre": "Diurno",
+        "arquetipo_dominante": "A2",
+        "prop_arquetipos": {
+          "A1": 0.0439,
+          "A2": 0.6347,
+          "A3": 0.0041,
+          "A4": 0.3173
+        },
+        "tercil_consumo": "medio",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 45.6208,
+        "ranking": 18,
+        "cb": 17.755,
+        "pf": 93.1806,
+        "mm": 2.0333,
+        "sp": 66.37,
+        "pesos_aplicados": {
+          "cb": 0.3,
+          "pf": 0.25,
+          "mm": 0.2,
+          "sp": 0.25
+        }
+      },
+      "metricas": {
+        "kwh_dia": 4.4825,
+        "kwh_mes": 134.475,
+        "w_permanente": 84.3,
+        "w_referencia_cb": 64.95,
+        "b_ratio": 1.2979,
+        "motores_rel": 1.9615,
+        "e_punta_pct": 15.5784,
+        "f_flex_pct": 24.6456,
+        "diurna_pct": 36.3235,
+        "kw_20h": 0.2615,
+        "cv_factura": 0.2274,
+        "prop_subsidio_pct": 7.4084,
+        "reactiva_cop_12m": 0.0,
+        "horas_reactiva_pct": 2.9338
+      },
+      "semaforo": {
+        "final": "rojo",
+        "meta": "rojo",
+        "pago": "rojo",
+        "motivo": "ambos"
+      },
+      "meta_creg": {
+        "aplica": true,
+        "motivo_na": null,
+        "metodo_meta": "12_ciclos",
+        "n_ciclos": 12,
+        "dias_validos": 365,
+        "meta_kwh_dia": 4.348,
+        "piso_aplicado": false,
+        "banda_90_kwh_dia": 3.9132,
+        "banda_110_kwh_dia": 4.7828,
+        "consumo_dic_ene_obs_kwh_dia": 5.0562,
+        "tendencia": 1.0267,
+        "metodo_proyeccion": "interanual",
+        "proyeccion_dic_ene_kwh_dia": 5.1912,
+        "r_proyectado": 1.1939,
+        "exceso_kwh_mes": 12.252,
+        "tarifa_ref_cop_kwh": 833.0,
+        "recargo_proyectado_cop_mes": 13268.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.3363,
+        "p_mora_base": 0.3363,
+        "p_mora_severidad": 0.1513,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 193179.0,
+        "delta_f_recargo": 0.0687,
+        "delta_f_base": 0.2687,
+        "factura_proyectada_cop_mes": 245083.0,
+        "cartera_expuesta_cop": 82421.0,
+        "en_riesgo_base": true
+      },
+      "usos": {
+        "pct": {
+          "permanente": 45.1355,
+          "alta_potencia": 4.9057,
+          "motores": 14.5544,
+          "resto": 35.4044
+        },
+        "kwh_mes": {
+          "permanente": 60.696,
+          "alta_potencia": 6.597,
+          "motores": 19.572,
+          "resto": 47.61
+        },
+        "autogeneracion_pct": 0.0,
+        "inyeccion_kwh_mes": 0.0,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.0843,
+            0.0843,
+            0.0843,
+            0.0843,
+            0.0843,
+            0.0843,
+            0.0843,
+            0.0843,
+            0.0843,
+            0.0843,
+            0.0843,
+            0.0843,
+            0.0843,
+            0.0843,
+            0.0843,
+            0.0843,
+            0.0843,
+            0.0843,
+            0.0843,
+            0.0843,
+            0.0843,
+            0.0843,
+            0.0843,
+            0.0843
+          ],
+          "alta_potencia": [
+            0.0015,
+            0.0009,
+            0.001,
+            0.0009,
+            0.0007,
+            0.0011,
+            0.0086,
+            0.0161,
+            0.0187,
+            0.0027,
+            0.0038,
+            0.0038,
+            0.005,
+            0.0057,
+            0.0051,
+            0.005,
+            0.0046,
+            0.0032,
+            0.0259,
+            0.0331,
+            0.039,
+            0.0278,
+            0.0032,
+            0.0025
+          ],
+          "motores": [
+            0.006,
+            0.0035,
+            0.0039,
+            0.0038,
+            0.003,
+            0.0044,
+            0.0094,
+            0.0177,
+            0.0205,
+            0.0218,
+            0.0302,
+            0.0307,
+            0.0406,
+            0.0459,
+            0.041,
+            0.0406,
+            0.0371,
+            0.0256,
+            0.0454,
+            0.0582,
+            0.0685,
+            0.0488,
+            0.0256,
+            0.0202
+          ],
+          "resto": [
+            0.0423,
+            0.0247,
+            0.0273,
+            0.0265,
+            0.0208,
+            0.031,
+            0.021,
+            0.0394,
+            0.0458,
+            0.0656,
+            0.0912,
+            0.0925,
+            0.1224,
+            0.1384,
+            0.1238,
+            0.1223,
+            0.1117,
+            0.0772,
+            0.0463,
+            0.0593,
+            0.0697,
+            0.0496,
+            0.0772,
+            0.061
+          ],
+          "total": [
+            0.1341,
+            0.1134,
+            0.1165,
+            0.1155,
+            0.1088,
+            0.1208,
+            0.1233,
+            0.1575,
+            0.1693,
+            0.1744,
+            0.2095,
+            0.2113,
+            0.2523,
+            0.2743,
+            0.2542,
+            0.2522,
+            0.2377,
+            0.1903,
+            0.2019,
+            0.2349,
+            0.2615,
+            0.2105,
+            0.1903,
+            0.168
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": true,
+        "kw_ventana": 0.2328,
+        "kw_flex": 0.0574,
+        "w_evento": {
+          "bajo": 23.28,
+          "base": 34.92,
+          "alto": 46.56
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "EPM_A_TU_PUERTA",
+          "subproducto": "RECAMBIO_EFICIENTE",
+          "nombre_display": "EPM_A_TU_PUERTA · Recambio Eficiente (Nevera A)",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "b_ratio",
+            "valor": 1.2979,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo permanente 30 % sobre la mediana de su segmento (84 W vs. 65 W)"
+          },
+          "accion": "Cambiar la nevera por una etiqueta A, financiada en la factura, y reciclar la vieja",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 13.9312,
+              "base": 13.9312,
+              "alto": 13.9312
+            },
+            "cop_mes": {
+              "bajo": 11605.0,
+              "base": 11605.0,
+              "alto": 11605.0
+            },
+            "w_20h": {
+              "bajo": 19.3489,
+              "base": 19.3489,
+              "alto": 19.3489
+            }
+          }
+        },
+        {
+          "prioridad": 2,
+          "codigo": "EFICIENCIA",
+          "subproducto": null,
+          "nombre_display": "EFICIENCIA · Diagnóstico Energético",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "b_ratio",
+            "valor": 1.2979,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo permanente 30 % sobre la mediana de su segmento (84 W vs. 65 W)"
+          },
+          "accion": "Visita técnica para encontrar y corregir el consumo permanente y de motores",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 2.4109,
+              "base": 3.6163,
+              "alto": 5.4245
+            },
+            "cop_mes": {
+              "bajo": 2008.0,
+              "base": 3012.0,
+              "alto": 4519.0
+            },
+            "w_20h": {
+              "bajo": 4.843,
+              "base": 7.2645,
+              "alto": 10.8968
+            }
+          }
+        },
+        {
+          "prioridad": 3,
+          "codigo": "SOLAR_COMUNITARIA",
+          "subproducto": "CENTRAL_VIRTUAL",
+          "nombre_display": "SOLAR_COMUNITARIA · Pico Cero EPM (Central Virtual)",
+          "tipo_impacto": "evento",
+          "senal": {
+            "metrica": "f_flex_pct",
+            "valor": 24.6456,
+            "referencia": 10.0,
+            "unidad": "%",
+            "texto": "25 % de su consumo de 6–9 p. m. son motores desplazables (57 W)"
+          },
+          "accion": "Inscribirse en la central virtual y mover lavadora o bombeo fuera de 6–9 p. m. en días de evento",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 0.0,
+              "base": 0.0,
+              "alto": 0.0
+            },
+            "cop_mes": {
+              "bajo": 264.0,
+              "base": 397.0,
+              "alto": 529.0
+            },
+            "w_20h": {
+              "bajo": 23.28,
+              "base": 34.92,
+              "alto": 46.56
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 99.99,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-04",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 546,
+        "conciliacion_error_mediano_pct": 5.0103,
+        "ciclos_fuera_tolerancia_n": 0,
+        "nilm_cierre_ok": true
+      }
+    },
+    {
+      "id_service": "H15",
+      "segmento": {
+        "id": "S1",
+        "nombre": "Pico matutino",
+        "arquetipo_dominante": "A1",
+        "prop_arquetipos": {
+          "A1": 0.7812,
+          "A2": 0.1254,
+          "A3": 0.0021,
+          "A4": 0.0913
+        },
+        "tercil_consumo": "medio",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 60.4916,
+        "ranking": 9,
+        "cb": 64.8321,
+        "pf": 73.9713,
+        "mm": 39.5333,
+        "sp": 58.57,
+        "pesos_aplicados": {
+          "cb": 0.3,
+          "pf": 0.25,
+          "mm": 0.2,
+          "sp": 0.25
+        }
+      },
+      "metricas": {
+        "kwh_dia": 4.4741,
+        "kwh_mes": 134.223,
+        "w_permanente": 60.9,
+        "w_referencia_cb": 61.2,
+        "b_ratio": 0.9951,
+        "motores_rel": 0.6184,
+        "e_punta_pct": 15.0019,
+        "f_flex_pct": 7.2259,
+        "diurna_pct": 22.3732,
+        "kw_20h": 0.2814,
+        "cv_factura": 0.3507,
+        "prop_subsidio_pct": 5.3345,
+        "reactiva_cop_12m": 0.0,
+        "horas_reactiva_pct": 2.9962
+      },
+      "semaforo": {
+        "final": "amarillo",
+        "meta": "amarillo",
+        "pago": "amarillo",
+        "motivo": "ambos"
+      },
+      "meta_creg": {
+        "aplica": true,
+        "motivo_na": null,
+        "metodo_meta": "12_ciclos",
+        "n_ciclos": 12,
+        "dias_validos": 365,
+        "meta_kwh_dia": 4.3399,
+        "piso_aplicado": false,
+        "banda_90_kwh_dia": 3.9059,
+        "banda_110_kwh_dia": 4.7739,
+        "consumo_dic_ene_obs_kwh_dia": 4.5609,
+        "tendencia": 1.029,
+        "metodo_proyeccion": "interanual",
+        "proyeccion_dic_ene_kwh_dia": 4.6932,
+        "r_proyectado": 1.0814,
+        "exceso_kwh_mes": 0.0,
+        "tarifa_ref_cop_kwh": 835.0,
+        "recargo_proyectado_cop_mes": 0.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.4143,
+        "p_mora_base": 0.4143,
+        "p_mora_severidad": 0.1864,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 143032.0,
+        "delta_f_recargo": 0.0,
+        "delta_f_base": 0.2,
+        "factura_proyectada_cop_mes": 171638.0,
+        "cartera_expuesta_cop": 71110.0,
+        "en_riesgo_base": false
+      },
+      "usos": {
+        "pct": {
+          "permanente": 32.668,
+          "alta_potencia": 9.4052,
+          "motores": 4.5104,
+          "resto": 53.4163
+        },
+        "kwh_mes": {
+          "permanente": 43.848,
+          "alta_potencia": 12.624,
+          "motores": 6.054,
+          "resto": 71.697
+        },
+        "autogeneracion_pct": 0.0,
+        "inyeccion_kwh_mes": 0.0,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.0609,
+            0.0609,
+            0.0609,
+            0.0609,
+            0.0609,
+            0.0609,
+            0.0609,
+            0.0609,
+            0.0609,
+            0.0609,
+            0.0609,
+            0.0609,
+            0.0609,
+            0.0609,
+            0.0609,
+            0.0609,
+            0.0609,
+            0.0609,
+            0.0609,
+            0.0609,
+            0.0609,
+            0.0609,
+            0.0609,
+            0.0609
+          ],
+          "alta_potencia": [
+            0.0014,
+            0.0013,
+            0.0009,
+            0.0012,
+            0.0017,
+            0.0041,
+            0.0714,
+            0.091,
+            0.0671,
+            0.0053,
+            0.0023,
+            0.0019,
+            0.002,
+            0.0019,
+            0.0021,
+            0.0018,
+            0.0019,
+            0.0029,
+            0.0262,
+            0.0327,
+            0.0485,
+            0.0455,
+            0.0037,
+            0.002
+          ],
+          "motores": [
+            0.0014,
+            0.0013,
+            0.0009,
+            0.0013,
+            0.0017,
+            0.0042,
+            0.0201,
+            0.0257,
+            0.0189,
+            0.0109,
+            0.0047,
+            0.0039,
+            0.0042,
+            0.0039,
+            0.0043,
+            0.0037,
+            0.004,
+            0.006,
+            0.0118,
+            0.0148,
+            0.0219,
+            0.0205,
+            0.0076,
+            0.0041
+          ],
+          "resto": [
+            0.0432,
+            0.0393,
+            0.0283,
+            0.0385,
+            0.0526,
+            0.1269,
+            0.2332,
+            0.2971,
+            0.219,
+            0.1595,
+            0.0687,
+            0.0575,
+            0.061,
+            0.0577,
+            0.0627,
+            0.0547,
+            0.0585,
+            0.0883,
+            0.0812,
+            0.1013,
+            0.1501,
+            0.1407,
+            0.1106,
+            0.0593
+          ],
+          "total": [
+            0.1069,
+            0.1028,
+            0.091,
+            0.1019,
+            0.1169,
+            0.1961,
+            0.3856,
+            0.4747,
+            0.3659,
+            0.2366,
+            0.1366,
+            0.1242,
+            0.1281,
+            0.1244,
+            0.13,
+            0.1211,
+            0.1253,
+            0.1581,
+            0.1801,
+            0.2097,
+            0.2814,
+            0.2676,
+            0.1828,
+            0.1263
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": false,
+        "kw_ventana": 0.2237,
+        "kw_flex": 0.0162,
+        "w_evento": {
+          "bajo": 16.2,
+          "base": 16.2,
+          "alto": 16.2
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "PREPAGO",
+          "subproducto": null,
+          "nombre_display": "PREPAGO · Energía Prepago",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "cv_factura",
+            "valor": 0.3507,
+            "referencia": 0.35,
+            "unidad": "CV",
+            "texto": "Facturas volátiles (CV 0.35)"
+          },
+          "accion": "Pagar por adelantado para controlar el gasto mes a mes; es una herramienta de control, no una vía para salir del programa CREG",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 9.3956,
+              "base": 13.4223,
+              "alto": 18.7912
+            },
+            "cop_mes": {
+              "bajo": 7845.0,
+              "base": 11208.0,
+              "alto": 15691.0
+            },
+            "w_20h": {
+              "bajo": 19.698,
+              "base": 28.14,
+              "alto": 39.396
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 99.99,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-04",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 546,
+        "conciliacion_error_mediano_pct": 5.9879,
+        "ciclos_fuera_tolerancia_n": 2,
+        "nilm_cierre_ok": true
+      }
+    },
+    {
+      "id_service": "H16",
+      "segmento": {
+        "id": "S2",
+        "nombre": "Diurno",
+        "arquetipo_dominante": "A2",
+        "prop_arquetipos": {
+          "A1": 0.0749,
+          "A2": 0.6988,
+          "A3": 0.1187,
+          "A4": 0.1076
+        },
+        "tercil_consumo": "bajo",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 61.7666,
+        "ranking": 8,
+        "cb": 55.3327,
+        "pf": 78.6306,
+        "mm": 73.3333,
+        "sp": 43.37,
+        "pesos_aplicados": {
+          "cb": 0.3,
+          "pf": 0.25,
+          "mm": 0.2,
+          "sp": 0.25
+        }
+      },
+      "metricas": {
+        "kwh_dia": 4.0137,
+        "kwh_mes": 120.411,
+        "w_permanente": 68.6,
+        "w_referencia_cb": 64.95,
+        "b_ratio": 1.0562,
+        "motores_rel": 2.1103,
+        "e_punta_pct": 17.6496,
+        "f_flex_pct": 26.5669,
+        "diurna_pct": 36.353,
+        "kw_20h": 0.2478,
+        "cv_factura": 0.4181,
+        "prop_subsidio_pct": 14.6635,
+        "reactiva_cop_12m": 0.0,
+        "horas_reactiva_pct": 2.0238
+      },
+      "semaforo": {
+        "final": "rojo",
+        "meta": "amarillo",
+        "pago": "rojo",
+        "motivo": "pago"
+      },
+      "meta_creg": {
+        "aplica": true,
+        "motivo_na": null,
+        "metodo_meta": "12_ciclos",
+        "n_ciclos": 12,
+        "dias_validos": 365,
+        "meta_kwh_dia": 4.3333,
+        "piso_aplicado": true,
+        "banda_90_kwh_dia": 3.9,
+        "banda_110_kwh_dia": 4.7666,
+        "consumo_dic_ene_obs_kwh_dia": 4.3238,
+        "tendencia": 0.9822,
+        "metodo_proyeccion": "interanual",
+        "proyeccion_dic_ene_kwh_dia": 4.2468,
+        "r_proyectado": 0.98,
+        "exceso_kwh_mes": 0.0,
+        "tarifa_ref_cop_kwh": 862.0,
+        "recargo_proyectado_cop_mes": 0.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.5663,
+        "p_mora_base": 0.5663,
+        "p_mora_severidad": 0.2548,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 207332.0,
+        "delta_f_recargo": 0.0,
+        "delta_f_base": 0.2,
+        "factura_proyectada_cop_mes": 248798.0,
+        "cartera_expuesta_cop": 140894.0,
+        "en_riesgo_base": false
+      },
+      "usos": {
+        "pct": {
+          "permanente": 41.0195,
+          "alta_potencia": 5.8226,
+          "motores": 15.6589,
+          "resto": 37.4991
+        },
+        "kwh_mes": {
+          "permanente": 49.392,
+          "alta_potencia": 7.011,
+          "motores": 18.855,
+          "resto": 45.153
+        },
+        "autogeneracion_pct": 0.0,
+        "inyeccion_kwh_mes": 0.0,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.0686,
+            0.0686,
+            0.0686,
+            0.0686,
+            0.0686,
+            0.0686,
+            0.0686,
+            0.0686,
+            0.0686,
+            0.0686,
+            0.0686,
+            0.0686,
+            0.0686,
+            0.0686,
+            0.0686,
+            0.0686,
+            0.0686,
+            0.0686,
+            0.0686,
+            0.0686,
+            0.0686,
+            0.0686,
+            0.0686,
+            0.0686
+          ],
+          "alta_potencia": [
+            0.0012,
+            0.0005,
+            0.0006,
+            0.0005,
+            0.0005,
+            0.001,
+            0.0139,
+            0.0162,
+            0.0153,
+            0.0027,
+            0.0032,
+            0.0043,
+            0.0052,
+            0.0049,
+            0.0046,
+            0.0046,
+            0.0036,
+            0.0028,
+            0.0322,
+            0.0389,
+            0.0394,
+            0.0322,
+            0.0035,
+            0.0019
+          ],
+          "motores": [
+            0.0048,
+            0.0019,
+            0.0023,
+            0.0021,
+            0.0019,
+            0.0039,
+            0.0148,
+            0.0172,
+            0.0163,
+            0.021,
+            0.0246,
+            0.0332,
+            0.0402,
+            0.0379,
+            0.036,
+            0.0361,
+            0.0278,
+            0.0218,
+            0.0548,
+            0.0663,
+            0.0671,
+            0.0548,
+            0.0271,
+            0.0146
+          ],
+          "resto": [
+            0.0347,
+            0.0136,
+            0.0167,
+            0.0152,
+            0.0135,
+            0.0283,
+            0.0345,
+            0.0401,
+            0.038,
+            0.0661,
+            0.0773,
+            0.1046,
+            0.1265,
+            0.1191,
+            0.1133,
+            0.1135,
+            0.0874,
+            0.0685,
+            0.0594,
+            0.0718,
+            0.0727,
+            0.0593,
+            0.0851,
+            0.0459
+          ],
+          "total": [
+            0.1093,
+            0.0846,
+            0.0882,
+            0.0864,
+            0.0845,
+            0.1018,
+            0.1318,
+            0.1421,
+            0.1382,
+            0.1584,
+            0.1737,
+            0.2107,
+            0.2405,
+            0.2305,
+            0.2225,
+            0.2228,
+            0.1874,
+            0.1617,
+            0.215,
+            0.2456,
+            0.2478,
+            0.2149,
+            0.1843,
+            0.131
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": true,
+        "kw_ventana": 0.2361,
+        "kw_flex": 0.0627,
+        "w_evento": {
+          "bajo": 23.61,
+          "base": 35.415,
+          "alto": 47.22
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "PREPAGO",
+          "subproducto": null,
+          "nombre_display": "PREPAGO · Energía Prepago",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "p_mora",
+            "valor": 0.5663,
+            "referencia": 0.55,
+            "unidad": "probabilidad",
+            "texto": "P(mora) de 0.57"
+          },
+          "accion": "Pagar por adelantado para controlar el gasto mes a mes; es una herramienta de control, no una vía para salir del programa CREG",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 8.4288,
+              "base": 12.0411,
+              "alto": 16.8575
+            },
+            "cop_mes": {
+              "bajo": 7266.0,
+              "base": 10379.0,
+              "alto": 14531.0
+            },
+            "w_20h": {
+              "bajo": 17.346,
+              "base": 24.78,
+              "alto": 34.692
+            }
+          }
+        },
+        {
+          "prioridad": 2,
+          "codigo": "EFICIENCIA",
+          "subproducto": null,
+          "nombre_display": "EFICIENCIA · Diagnóstico Energético",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "motores_rel",
+            "valor": 2.1103,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo de motores 111 % sobre la mediana de su segmento"
+          },
+          "accion": "Visita técnica para encontrar y corregir el consumo permanente y de motores",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 2.2396,
+              "base": 3.2511,
+              "alto": 4.6599
+            },
+            "cop_mes": {
+              "bajo": 1931.0,
+              "base": 2802.0,
+              "alto": 4017.0
+            },
+            "w_20h": {
+              "bajo": 4.6091,
+              "base": 6.6906,
+              "alto": 9.5899
+            }
+          }
+        },
+        {
+          "prioridad": 3,
+          "codigo": "SOLAR_COMUNITARIA",
+          "subproducto": "CENTRAL_VIRTUAL",
+          "nombre_display": "SOLAR_COMUNITARIA · Pico Cero EPM (Central Virtual)",
+          "tipo_impacto": "evento",
+          "senal": {
+            "metrica": "f_flex_pct",
+            "valor": 26.5669,
+            "referencia": 10.0,
+            "unidad": "%",
+            "texto": "27 % de su consumo de 6–9 p. m. son motores desplazables (63 W)"
+          },
+          "accion": "Inscribirse en la central virtual y mover lavadora o bombeo fuera de 6–9 p. m. en días de evento",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 0.0,
+              "base": 0.0,
+              "alto": 0.0
+            },
+            "cop_mes": {
+              "bajo": 268.0,
+              "base": 402.0,
+              "alto": 536.0
+            },
+            "w_20h": {
+              "bajo": 23.61,
+              "base": 35.415,
+              "alto": 47.22
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 99.99,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-04",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 546,
+        "conciliacion_error_mediano_pct": 3.8109,
+        "ciclos_fuera_tolerancia_n": 2,
+        "nilm_cierre_ok": true
+      }
+    },
+    {
+      "id_service": "H17",
+      "segmento": {
+        "id": "S2",
+        "nombre": "Diurno",
+        "arquetipo_dominante": "A2",
+        "prop_arquetipos": {
+          "A1": 0.12,
+          "A2": 0.5755,
+          "A3": 0.2566,
+          "A4": 0.0479
+        },
+        "tercil_consumo": "alto",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 52.1842,
+        "ranking": 14,
+        "cb": 46.0044,
+        "pf": 41.7841,
+        "mm": null,
+        "sp": 70.0,
+        "pesos_aplicados": {
+          "cb": 0.375,
+          "pf": 0.3125,
+          "mm": 0.0,
+          "sp": 0.3125
+        }
+      },
+      "metricas": {
+        "kwh_dia": 6.001,
+        "kwh_mes": 180.03,
+        "w_permanente": 72.5,
+        "w_referencia_cb": 64.95,
+        "b_ratio": 1.1162,
+        "motores_rel": 0.8123,
+        "e_punta_pct": 19.3718,
+        "f_flex_pct": 9.6946,
+        "diurna_pct": 32.7045,
+        "kw_20h": 0.4158,
+        "cv_factura": 0.2328,
+        "prop_subsidio_pct": 4.1086,
+        "reactiva_cop_12m": 0.0,
+        "horas_reactiva_pct": 2.0498
+      },
+      "semaforo": {
+        "final": "amarillo",
+        "meta": "na",
+        "pago": "amarillo",
+        "motivo": "pago"
+      },
+      "meta_creg": {
+        "aplica": false,
+        "motivo_na": "autogenerador_con_creditos",
+        "metodo_meta": null,
+        "n_ciclos": null,
+        "dias_validos": null,
+        "meta_kwh_dia": null,
+        "piso_aplicado": false,
+        "banda_90_kwh_dia": null,
+        "banda_110_kwh_dia": null,
+        "consumo_dic_ene_obs_kwh_dia": 6.3378,
+        "tendencia": 0.9658,
+        "metodo_proyeccion": "interanual",
+        "proyeccion_dic_ene_kwh_dia": 6.121,
+        "r_proyectado": null,
+        "exceso_kwh_mes": 0.0,
+        "tarifa_ref_cop_kwh": 867.0,
+        "recargo_proyectado_cop_mes": 0.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.3,
+        "p_mora_base": 0.3,
+        "p_mora_severidad": 0.135,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 132996.0,
+        "delta_f_recargo": 0.0,
+        "delta_f_base": 0.2,
+        "factura_proyectada_cop_mes": 159595.0,
+        "cartera_expuesta_cop": 47878.0,
+        "en_riesgo_base": false
+      },
+      "usos": {
+        "pct": {
+          "permanente": 28.9952,
+          "alta_potencia": 7.712,
+          "motores": 6.0273,
+          "resto": 57.2655
+        },
+        "kwh_mes": {
+          "permanente": 52.2,
+          "alta_potencia": 13.884,
+          "motores": 10.851,
+          "resto": 103.095
+        },
+        "autogeneracion_pct": 53.3228,
+        "inyeccion_kwh_mes": 95.997,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725,
+            0.0725
+          ],
+          "alta_potencia": [
+            0.0024,
+            0.0012,
+            0.0013,
+            0.0013,
+            0.0013,
+            0.0024,
+            0.0292,
+            0.0394,
+            0.0416,
+            0.0047,
+            0.0048,
+            0.0062,
+            0.0076,
+            0.0071,
+            0.0068,
+            0.0066,
+            0.0055,
+            0.0062,
+            0.056,
+            0.0763,
+            0.0755,
+            0.0696,
+            0.0064,
+            0.0034
+          ],
+          "motores": [
+            0.003,
+            0.0015,
+            0.0016,
+            0.0016,
+            0.0016,
+            0.003,
+            0.0099,
+            0.0133,
+            0.0141,
+            0.0116,
+            0.0118,
+            0.0153,
+            0.019,
+            0.0175,
+            0.0168,
+            0.0163,
+            0.0138,
+            0.0153,
+            0.0304,
+            0.0414,
+            0.0409,
+            0.0377,
+            0.0159,
+            0.0084
+          ],
+          "resto": [
+            0.0752,
+            0.0364,
+            0.0396,
+            0.04,
+            0.039,
+            0.0747,
+            0.0935,
+            0.1263,
+            0.1333,
+            0.1395,
+            0.1423,
+            0.184,
+            0.2282,
+            0.2109,
+            0.2018,
+            0.1963,
+            0.1653,
+            0.1842,
+            0.1683,
+            0.2293,
+            0.2269,
+            0.2091,
+            0.1909,
+            0.1015
+          ],
+          "total": [
+            0.1531,
+            0.1116,
+            0.115,
+            0.1154,
+            0.1144,
+            0.1526,
+            0.2051,
+            0.2515,
+            0.2615,
+            0.2283,
+            0.2314,
+            0.278,
+            0.3273,
+            0.308,
+            0.2979,
+            0.2917,
+            0.2571,
+            0.2782,
+            0.3272,
+            0.4195,
+            0.4158,
+            0.3889,
+            0.2857,
+            0.1858
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.1859,
+            0.4022,
+            0.639,
+            0.7457,
+            0.639,
+            0.4022,
+            0.1859,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": false,
+        "kw_ventana": 0.3875,
+        "kw_flex": 0.0376,
+        "w_evento": {
+          "bajo": 37.6,
+          "base": 37.6,
+          "alto": 37.6
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "EPM_A_TU_PUERTA",
+          "subproducto": "RECAMBIO_EFICIENTE",
+          "nombre_display": "EPM_A_TU_PUERTA · Recambio Eficiente (Nevera A)",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "b_ratio",
+            "valor": 1.1162,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo permanente 12 % sobre la mediana de su segmento (72 W vs. 65 W)"
+          },
+          "accion": "Cambiar la nevera por una etiqueta A, financiada en la factura, y reciclar la vieja",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 5.4342,
+              "base": 5.4342,
+              "alto": 5.4342
+            },
+            "cop_mes": {
+              "bajo": 4711.0,
+              "base": 4711.0,
+              "alto": 4711.0
+            },
+            "w_20h": {
+              "bajo": 7.5475,
+              "base": 7.5475,
+              "alto": 7.5475
+            }
+          }
+        },
+        {
+          "prioridad": 2,
+          "codigo": "EFICIENCIA",
+          "subproducto": null,
+          "nombre_display": "EFICIENCIA · Diagnóstico Energético",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "b_ratio",
+            "valor": 1.1162,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo permanente 12 % sobre la mediana de su segmento (72 W vs. 65 W)"
+          },
+          "accion": "Visita técnica para encontrar y corregir el consumo permanente y de motores",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 3.4919,
+              "base": 5.2379,
+              "alto": 7.8568
+            },
+            "cop_mes": {
+              "bajo": 3027.0,
+              "base": 4541.0,
+              "alto": 6812.0
+            },
+            "w_20h": {
+              "bajo": 8.1651,
+              "base": 12.2476,
+              "alto": 18.3714
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 99.99,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-04",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 546,
+        "conciliacion_error_mediano_pct": 3.3038,
+        "ciclos_fuera_tolerancia_n": 2,
+        "nilm_cierre_ok": true
+      }
+    },
+    {
+      "id_service": "H18",
+      "segmento": {
+        "id": "S3",
+        "nombre": "Pico nocturno",
+        "arquetipo_dominante": "A3",
+        "prop_arquetipos": {
+          "A1": 0.0156,
+          "A2": 0.1185,
+          "A3": 0.5876,
+          "A4": 0.2783
+        },
+        "tercil_consumo": "medio",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 63.2531,
+        "ranking": 7,
+        "cb": 100.0,
+        "pf": 7.2725,
+        "mm": 100.0,
+        "sp": 45.74,
+        "pesos_aplicados": {
+          "cb": 0.3,
+          "pf": 0.25,
+          "mm": 0.2,
+          "sp": 0.25
+        }
+      },
+      "metricas": {
+        "kwh_dia": 4.1912,
+        "kwh_mes": 125.736,
+        "w_permanente": 57.2,
+        "w_referencia_cb": 88.6,
+        "b_ratio": 0.6456,
+        "motores_rel": 1.7276,
+        "e_punta_pct": 23.6686,
+        "f_flex_pct": 9.6673,
+        "diurna_pct": 21.6358,
+        "kw_20h": 0.3591,
+        "cv_factura": 0.1196,
+        "prop_subsidio_pct": 12.7456,
+        "reactiva_cop_12m": 0.0,
+        "horas_reactiva_pct": 2.1755
+      },
+      "semaforo": {
+        "final": "amarillo",
+        "meta": "verde",
+        "pago": "amarillo",
+        "motivo": "pago"
+      },
+      "meta_creg": {
+        "aplica": true,
+        "motivo_na": null,
+        "metodo_meta": "ciclos_desde_oct2025",
+        "n_ciclos": 11,
+        "dias_validos": 334,
+        "meta_kwh_dia": 4.3333,
+        "piso_aplicado": true,
+        "banda_90_kwh_dia": 3.9,
+        "banda_110_kwh_dia": 4.7666,
+        "consumo_dic_ene_obs_kwh_dia": 3.2008,
+        "tendencia": 1.0668,
+        "metodo_proyeccion": "fallback_3m",
+        "proyeccion_dic_ene_kwh_dia": 3.4146,
+        "r_proyectado": 0.788,
+        "exceso_kwh_mes": 0.0,
+        "tarifa_ref_cop_kwh": 843.0,
+        "recargo_proyectado_cop_mes": 0.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.5426,
+        "p_mora_base": 0.5426,
+        "p_mora_severidad": 0.2442,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 186015.0,
+        "delta_f_recargo": 0.0,
+        "delta_f_base": 0.2,
+        "factura_proyectada_cop_mes": 223218.0,
+        "cartera_expuesta_cop": 121118.0,
+        "en_riesgo_base": false
+      },
+      "usos": {
+        "pct": {
+          "permanente": 32.7543,
+          "alta_potencia": 8.3985,
+          "motores": 5.7788,
+          "resto": 53.0683
+        },
+        "kwh_mes": {
+          "permanente": 41.184,
+          "alta_potencia": 10.56,
+          "motores": 7.266,
+          "resto": 66.726
+        },
+        "autogeneracion_pct": 0.0,
+        "inyeccion_kwh_mes": 0.0,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.0572,
+            0.0572,
+            0.0572,
+            0.0572,
+            0.0572,
+            0.0572,
+            0.0572,
+            0.0572,
+            0.0572,
+            0.0572,
+            0.0572,
+            0.0572,
+            0.0572,
+            0.0572,
+            0.0572,
+            0.0572,
+            0.0572,
+            0.0572,
+            0.0572,
+            0.0572,
+            0.0572,
+            0.0572,
+            0.0572,
+            0.0572
+          ],
+          "alta_potencia": [
+            0.0024,
+            0.0018,
+            0.0012,
+            0.0011,
+            0.0018,
+            0.0023,
+            0.0198,
+            0.0214,
+            0.0226,
+            0.0026,
+            0.0023,
+            0.0021,
+            0.002,
+            0.002,
+            0.0021,
+            0.0021,
+            0.0023,
+            0.0042,
+            0.0482,
+            0.0659,
+            0.0664,
+            0.0654,
+            0.0062,
+            0.0038
+          ],
+          "motores": [
+            0.003,
+            0.0022,
+            0.0015,
+            0.0013,
+            0.0021,
+            0.0029,
+            0.0066,
+            0.0071,
+            0.0075,
+            0.0063,
+            0.0057,
+            0.0051,
+            0.0049,
+            0.0048,
+            0.0052,
+            0.0051,
+            0.0055,
+            0.0103,
+            0.0256,
+            0.035,
+            0.0353,
+            0.0348,
+            0.0152,
+            0.0092
+          ],
+          "resto": [
+            0.0758,
+            0.0569,
+            0.0379,
+            0.0335,
+            0.0545,
+            0.0731,
+            0.0635,
+            0.0687,
+            0.0726,
+            0.0772,
+            0.0702,
+            0.0623,
+            0.0602,
+            0.0588,
+            0.0634,
+            0.062,
+            0.0678,
+            0.1259,
+            0.1453,
+            0.1985,
+            0.2002,
+            0.1971,
+            0.1861,
+            0.1127
+          ],
+          "total": [
+            0.1384,
+            0.1181,
+            0.0978,
+            0.0931,
+            0.1156,
+            0.1355,
+            0.1471,
+            0.1544,
+            0.1599,
+            0.1433,
+            0.1354,
+            0.1267,
+            0.1243,
+            0.1228,
+            0.1279,
+            0.1264,
+            0.1328,
+            0.1976,
+            0.2763,
+            0.3566,
+            0.3591,
+            0.3545,
+            0.2647,
+            0.1829
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": false,
+        "kw_ventana": 0.3307,
+        "kw_flex": 0.032,
+        "w_evento": {
+          "bajo": 32.0,
+          "base": 32.0,
+          "alto": 32.0
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "EFICIENCIA",
+          "subproducto": null,
+          "nombre_display": "EFICIENCIA · Diagnóstico Energético",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "motores_rel",
+            "valor": 1.7276,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo de motores 73 % sobre la mediana de su segmento"
+          },
+          "accion": "Visita técnica para encontrar y corregir el consumo permanente y de motores",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 2.5147,
+              "base": 3.7721,
+              "alto": 5.6581
+            },
+            "cop_mes": {
+              "bajo": 2120.0,
+              "base": 3180.0,
+              "alto": 4770.0
+            },
+            "w_20h": {
+              "bajo": 7.182,
+              "base": 10.773,
+              "alto": 16.1595
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 66.5,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-10",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 364,
+        "conciliacion_error_mediano_pct": 3.9692,
+        "ciclos_fuera_tolerancia_n": 2,
+        "nilm_cierre_ok": true
+      }
+    },
+    {
+      "id_service": "H19",
+      "segmento": {
+        "id": "S2",
+        "nombre": "Diurno",
+        "arquetipo_dominante": "A2",
+        "prop_arquetipos": {
+          "A1": 0.0722,
+          "A2": 0.5815,
+          "A3": 0.2975,
+          "A4": 0.0488
+        },
+        "tercil_consumo": "bajo",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 50.4389,
+        "ranking": 16,
+        "cb": 72.8078,
+        "pf": 35.2228,
+        "mm": 67.9667,
+        "sp": 24.79,
+        "pesos_aplicados": {
+          "cb": 0.3,
+          "pf": 0.25,
+          "mm": 0.2,
+          "sp": 0.25
+        }
+      },
+      "metricas": {
+        "kwh_dia": 4.1323,
+        "kwh_mes": 123.969,
+        "w_permanente": 61.3,
+        "w_referencia_cb": 64.95,
+        "b_ratio": 0.9438,
+        "motores_rel": 0.9892,
+        "e_punta_pct": 20.5987,
+        "f_flex_pct": 12.3003,
+        "diurna_pct": 31.912,
+        "kw_20h": 0.31,
+        "cv_factura": 0.0645,
+        "prop_subsidio_pct": 9.3641,
+        "reactiva_cop_12m": 0.0,
+        "horas_reactiva_pct": 2.3881
+      },
+      "semaforo": {
+        "final": "rojo",
+        "meta": "amarillo",
+        "pago": "rojo",
+        "motivo": "pago"
+      },
+      "meta_creg": {
+        "aplica": true,
+        "motivo_na": null,
+        "metodo_meta": "ciclos_desde_oct2025",
+        "n_ciclos": 11,
+        "dias_validos": 334,
+        "meta_kwh_dia": 4.3333,
+        "piso_aplicado": true,
+        "banda_90_kwh_dia": 3.9,
+        "banda_110_kwh_dia": 4.7666,
+        "consumo_dic_ene_obs_kwh_dia": 4.0462,
+        "tendencia": 1.0668,
+        "metodo_proyeccion": "fallback_3m",
+        "proyeccion_dic_ene_kwh_dia": 4.3165,
+        "r_proyectado": 0.9961,
+        "exceso_kwh_mes": 0.0,
+        "tarifa_ref_cop_kwh": 834.0,
+        "recargo_proyectado_cop_mes": 0.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.7521,
+        "p_mora_base": 0.7521,
+        "p_mora_severidad": 0.3384,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 143035.0,
+        "delta_f_recargo": 0.0,
+        "delta_f_base": 0.2,
+        "factura_proyectada_cop_mes": 171642.0,
+        "cartera_expuesta_cop": 129092.0,
+        "en_riesgo_base": false
+      },
+      "usos": {
+        "pct": {
+          "permanente": 35.6024,
+          "alta_potencia": 7.1413,
+          "motores": 7.3397,
+          "resto": 49.9165
+        },
+        "kwh_mes": {
+          "permanente": 44.136,
+          "alta_potencia": 8.853,
+          "motores": 9.099,
+          "resto": 61.881
+        },
+        "autogeneracion_pct": 0.0,
+        "inyeccion_kwh_mes": 0.0,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.0613,
+            0.0613,
+            0.0613,
+            0.0613,
+            0.0613,
+            0.0613,
+            0.0613,
+            0.0613,
+            0.0613,
+            0.0613,
+            0.0613,
+            0.0613,
+            0.0613,
+            0.0613,
+            0.0613,
+            0.0613,
+            0.0613,
+            0.0613,
+            0.0613,
+            0.0613,
+            0.0613,
+            0.0613,
+            0.0613,
+            0.0613
+          ],
+          "alta_potencia": [
+            0.001,
+            0.0007,
+            0.0006,
+            0.0008,
+            0.0009,
+            0.0013,
+            0.0164,
+            0.0211,
+            0.0207,
+            0.0025,
+            0.0031,
+            0.0037,
+            0.0042,
+            0.005,
+            0.0047,
+            0.0035,
+            0.0035,
+            0.004,
+            0.0396,
+            0.0525,
+            0.0547,
+            0.0443,
+            0.0039,
+            0.0024
+          ],
+          "motores": [
+            0.0016,
+            0.0012,
+            0.001,
+            0.0014,
+            0.0015,
+            0.0021,
+            0.0073,
+            0.0094,
+            0.0092,
+            0.0082,
+            0.0102,
+            0.012,
+            0.0136,
+            0.0164,
+            0.0154,
+            0.0114,
+            0.0114,
+            0.0132,
+            0.0282,
+            0.0375,
+            0.039,
+            0.0316,
+            0.0128,
+            0.0077
+          ],
+          "resto": [
+            0.03,
+            0.0224,
+            0.0185,
+            0.0256,
+            0.0274,
+            0.04,
+            0.051,
+            0.0653,
+            0.0642,
+            0.0731,
+            0.0905,
+            0.1071,
+            0.1211,
+            0.1454,
+            0.1371,
+            0.1014,
+            0.1017,
+            0.1176,
+            0.1121,
+            0.1487,
+            0.155,
+            0.1255,
+            0.1135,
+            0.0685
+          ],
+          "total": [
+            0.0939,
+            0.0856,
+            0.0814,
+            0.0891,
+            0.0911,
+            0.1047,
+            0.136,
+            0.1571,
+            0.1554,
+            0.1451,
+            0.1651,
+            0.1841,
+            0.2002,
+            0.2281,
+            0.2185,
+            0.1776,
+            0.1779,
+            0.1961,
+            0.2412,
+            0.3,
+            0.31,
+            0.2627,
+            0.1915,
+            0.1399
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": false,
+        "kw_ventana": 0.2837,
+        "kw_flex": 0.0349,
+        "w_evento": {
+          "bajo": 28.37,
+          "base": 34.9,
+          "alto": 34.9
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "PREPAGO",
+          "subproducto": null,
+          "nombre_display": "PREPAGO · Energía Prepago",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "p_mora",
+            "valor": 0.7521,
+            "referencia": 0.55,
+            "unidad": "probabilidad",
+            "texto": "P(mora) de 0.75"
+          },
+          "accion": "Pagar por adelantado para controlar el gasto mes a mes; es una herramienta de control, no una vía para salir del programa CREG",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 8.6778,
+              "base": 12.3969,
+              "alto": 17.3557
+            },
+            "cop_mes": {
+              "bajo": 7237.0,
+              "base": 10339.0,
+              "alto": 14475.0
+            },
+            "w_20h": {
+              "bajo": 21.7,
+              "base": 31.0,
+              "alto": 43.4
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 66.5,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-10",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 364,
+        "conciliacion_error_mediano_pct": 2.975,
+        "ciclos_fuera_tolerancia_n": 0,
+        "nilm_cierre_ok": true
+      }
+    },
+    {
+      "id_service": "H20",
+      "segmento": {
+        "id": "S4",
+        "nombre": "Plano",
+        "arquetipo_dominante": "A4",
+        "prop_arquetipos": {
+          "A1": 0.2633,
+          "A2": 0.1294,
+          "A3": 0.02,
+          "A4": 0.5873
+        },
+        "tercil_consumo": "bajo",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 74.1403,
+        "ranking": 2,
+        "cb": 82.4938,
+        "pf": 93.5987,
+        "mm": 87.2,
+        "sp": 34.21,
+        "pesos_aplicados": {
+          "cb": 0.3,
+          "pf": 0.25,
+          "mm": 0.2,
+          "sp": 0.25
+        }
+      },
+      "metricas": {
+        "kwh_dia": 3.7113,
+        "kwh_mes": 111.339,
+        "w_permanente": 84.4,
+        "w_referencia_cb": 95.75,
+        "b_ratio": 0.8815,
+        "motores_rel": 0.9879,
+        "e_punta_pct": 15.0082,
+        "f_flex_pct": 21.7415,
+        "diurna_pct": 26.0852,
+        "kw_20h": 0.1955,
+        "cv_factura": 0.2019,
+        "prop_subsidio_pct": 2.9317,
+        "reactiva_cop_12m": 0.0,
+        "horas_reactiva_pct": 0.3933
+      },
+      "semaforo": {
+        "final": "rojo",
+        "meta": "amarillo",
+        "pago": "rojo",
+        "motivo": "pago"
+      },
+      "meta_creg": {
+        "aplica": true,
+        "motivo_na": null,
+        "metodo_meta": "ciclos_desde_oct2025",
+        "n_ciclos": 11,
+        "dias_validos": 334,
+        "meta_kwh_dia": 4.3333,
+        "piso_aplicado": true,
+        "banda_90_kwh_dia": 3.9,
+        "banda_110_kwh_dia": 4.7666,
+        "consumo_dic_ene_obs_kwh_dia": 3.7842,
+        "tendencia": 1.0746,
+        "metodo_proyeccion": "fallback_3m",
+        "proyeccion_dic_ene_kwh_dia": 4.0665,
+        "r_proyectado": 0.9384,
+        "exceso_kwh_mes": 0.0,
+        "tarifa_ref_cop_kwh": 844.0,
+        "recargo_proyectado_cop_mes": 0.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.6579,
+        "p_mora_base": 0.6579,
+        "p_mora_severidad": 0.2961,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 178993.0,
+        "delta_f_recargo": 0.0,
+        "delta_f_base": 0.2,
+        "factura_proyectada_cop_mes": 214792.0,
+        "cartera_expuesta_cop": 141312.0,
+        "en_riesgo_base": false
+      },
+      "usos": {
+        "pct": {
+          "permanente": 54.5793,
+          "alta_potencia": 5.2273,
+          "motores": 12.1359,
+          "resto": 28.0576
+        },
+        "kwh_mes": {
+          "permanente": 60.768,
+          "alta_potencia": 5.82,
+          "motores": 13.512,
+          "resto": 31.239
+        },
+        "autogeneracion_pct": 0.0,
+        "inyeccion_kwh_mes": 0.0,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.0844,
+            0.0844,
+            0.0844,
+            0.0844,
+            0.0844,
+            0.0844,
+            0.0844,
+            0.0844,
+            0.0844,
+            0.0844,
+            0.0844,
+            0.0844,
+            0.0844,
+            0.0844,
+            0.0844,
+            0.0844,
+            0.0844,
+            0.0844,
+            0.0844,
+            0.0844,
+            0.0844,
+            0.0844,
+            0.0844,
+            0.0844
+          ],
+          "alta_potencia": [
+            0.0012,
+            0.001,
+            0.0011,
+            0.001,
+            0.0011,
+            0.0021,
+            0.0177,
+            0.0304,
+            0.0275,
+            0.0018,
+            0.0014,
+            0.0013,
+            0.0014,
+            0.0016,
+            0.0019,
+            0.0019,
+            0.0015,
+            0.0022,
+            0.017,
+            0.0254,
+            0.0244,
+            0.0236,
+            0.0027,
+            0.0028
+          ],
+          "motores": [
+            0.0048,
+            0.004,
+            0.0047,
+            0.0043,
+            0.0046,
+            0.0087,
+            0.0201,
+            0.0344,
+            0.0311,
+            0.0149,
+            0.0117,
+            0.011,
+            0.0116,
+            0.0131,
+            0.0158,
+            0.0159,
+            0.0122,
+            0.0181,
+            0.0308,
+            0.046,
+            0.0443,
+            0.0428,
+            0.0226,
+            0.0229
+          ],
+          "resto": [
+            0.0328,
+            0.0272,
+            0.0321,
+            0.029,
+            0.0311,
+            0.0588,
+            0.0428,
+            0.0733,
+            0.0664,
+            0.0432,
+            0.0339,
+            0.0317,
+            0.0337,
+            0.0378,
+            0.0458,
+            0.0459,
+            0.0352,
+            0.0522,
+            0.0295,
+            0.044,
+            0.0424,
+            0.041,
+            0.0653,
+            0.0662
+          ],
+          "total": [
+            0.1232,
+            0.1166,
+            0.1223,
+            0.1187,
+            0.1212,
+            0.154,
+            0.165,
+            0.2225,
+            0.2094,
+            0.1443,
+            0.1314,
+            0.1284,
+            0.1311,
+            0.1369,
+            0.1479,
+            0.1481,
+            0.1333,
+            0.1569,
+            0.1617,
+            0.1998,
+            0.1955,
+            0.1918,
+            0.175,
+            0.1763
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": false,
+        "kw_ventana": 0.1857,
+        "kw_flex": 0.0404,
+        "w_evento": {
+          "bajo": 18.57,
+          "base": 27.855,
+          "alto": 37.14
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "PREPAGO",
+          "subproducto": null,
+          "nombre_display": "PREPAGO · Energía Prepago",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "p_mora",
+            "valor": 0.6579,
+            "referencia": 0.55,
+            "unidad": "probabilidad",
+            "texto": "P(mora) de 0.66"
+          },
+          "accion": "Pagar por adelantado para controlar el gasto mes a mes; es una herramienta de control, no una vía para salir del programa CREG",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 7.7937,
+              "base": 11.1339,
+              "alto": 15.5875
+            },
+            "cop_mes": {
+              "bajo": 6578.0,
+              "base": 9397.0,
+              "alto": 13156.0
+            },
+            "w_20h": {
+              "bajo": 13.685,
+              "base": 19.55,
+              "alto": 27.37
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 66.5,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-10",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 364,
+        "conciliacion_error_mediano_pct": 2.218,
+        "ciclos_fuera_tolerancia_n": 2,
+        "nilm_cierre_ok": true
+      }
+    },
+    {
+      "id_service": "H21",
+      "segmento": {
+        "id": "S4",
+        "nombre": "Plano",
+        "arquetipo_dominante": "A4",
+        "prop_arquetipos": {
+          "A1": 0.2174,
+          "A2": 0.0918,
+          "A3": 0.1161,
+          "A4": 0.5747
+        },
+        "tercil_consumo": "alto",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 55.3988,
+        "ranking": 13,
+        "cb": 33.7842,
+        "pf": 83.314,
+        "mm": 58.2,
+        "sp": 51.18,
+        "pesos_aplicados": {
+          "cb": 0.3,
+          "pf": 0.25,
+          "mm": 0.2,
+          "sp": 0.25
+        }
+      },
+      "metricas": {
+        "kwh_dia": 4.7679,
+        "kwh_mes": 143.037,
+        "w_permanente": 114.4,
+        "w_referencia_cb": 95.75,
+        "b_ratio": 1.1948,
+        "motores_rel": 1.0121,
+        "e_punta_pct": 16.6929,
+        "f_flex_pct": 24.1236,
+        "diurna_pct": 25.3319,
+        "kw_20h": 0.3083,
+        "cv_factura": 0.3246,
+        "prop_subsidio_pct": 6.6825,
+        "reactiva_cop_12m": 0.0,
+        "horas_reactiva_pct": 0.8881
+      },
+      "semaforo": {
+        "final": "amarillo",
+        "meta": "amarillo",
+        "pago": "amarillo",
+        "motivo": "ambos"
+      },
+      "meta_creg": {
+        "aplica": true,
+        "motivo_na": null,
+        "metodo_meta": "ciclos_desde_oct2025",
+        "n_ciclos": 11,
+        "dias_validos": 334,
+        "meta_kwh_dia": 4.6249,
+        "piso_aplicado": false,
+        "banda_90_kwh_dia": 4.1624,
+        "banda_110_kwh_dia": 5.0874,
+        "consumo_dic_ene_obs_kwh_dia": 4.5049,
+        "tendencia": 1.0527,
+        "metodo_proyeccion": "fallback_3m",
+        "proyeccion_dic_ene_kwh_dia": 4.7423,
+        "r_proyectado": 1.0254,
+        "exceso_kwh_mes": 0.0,
+        "tarifa_ref_cop_kwh": 860.0,
+        "recargo_proyectado_cop_mes": 0.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.4882,
+        "p_mora_base": 0.4882,
+        "p_mora_severidad": 0.2197,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 142631.0,
+        "delta_f_recargo": 0.0,
+        "delta_f_base": 0.2,
+        "factura_proyectada_cop_mes": 171157.0,
+        "cartera_expuesta_cop": 83559.0,
+        "en_riesgo_base": false
+      },
+      "usos": {
+        "pct": {
+          "permanente": 57.5851,
+          "alta_potencia": 5.3294,
+          "motores": 12.4331,
+          "resto": 24.6524
+        },
+        "kwh_mes": {
+          "permanente": 82.368,
+          "alta_potencia": 7.623,
+          "motores": 17.784,
+          "resto": 35.262
+        },
+        "autogeneracion_pct": 0.0,
+        "inyeccion_kwh_mes": 0.0,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.1144,
+            0.1144,
+            0.1144,
+            0.1144,
+            0.1144,
+            0.1144,
+            0.1144,
+            0.1144,
+            0.1144,
+            0.1144,
+            0.1144,
+            0.1144,
+            0.1144,
+            0.1144,
+            0.1144,
+            0.1144,
+            0.1144,
+            0.1144,
+            0.1144,
+            0.1144,
+            0.1144,
+            0.1144,
+            0.1144,
+            0.1144
+          ],
+          "alta_potencia": [
+            0.0017,
+            0.0016,
+            0.0013,
+            0.0012,
+            0.0014,
+            0.0019,
+            0.0302,
+            0.0356,
+            0.0239,
+            0.0019,
+            0.0017,
+            0.0015,
+            0.0017,
+            0.0017,
+            0.0018,
+            0.0019,
+            0.0015,
+            0.002,
+            0.0222,
+            0.0347,
+            0.0427,
+            0.0347,
+            0.003,
+            0.0023
+          ],
+          "motores": [
+            0.0076,
+            0.0069,
+            0.0055,
+            0.0055,
+            0.0064,
+            0.0086,
+            0.0364,
+            0.0429,
+            0.0288,
+            0.0164,
+            0.0148,
+            0.0136,
+            0.0147,
+            0.0154,
+            0.0158,
+            0.0171,
+            0.0135,
+            0.0178,
+            0.0428,
+            0.067,
+            0.0822,
+            0.0669,
+            0.0261,
+            0.0201
+          ],
+          "resto": [
+            0.0477,
+            0.0433,
+            0.0349,
+            0.0345,
+            0.0404,
+            0.0543,
+            0.0707,
+            0.0834,
+            0.0559,
+            0.0437,
+            0.0394,
+            0.0362,
+            0.0392,
+            0.0409,
+            0.042,
+            0.0456,
+            0.036,
+            0.0473,
+            0.0359,
+            0.0562,
+            0.069,
+            0.0561,
+            0.0694,
+            0.0534
+          ],
+          "total": [
+            0.1714,
+            0.1662,
+            0.1561,
+            0.1556,
+            0.1626,
+            0.1792,
+            0.2517,
+            0.2763,
+            0.223,
+            0.1764,
+            0.1703,
+            0.1657,
+            0.17,
+            0.1724,
+            0.174,
+            0.179,
+            0.1654,
+            0.1815,
+            0.2153,
+            0.2723,
+            0.3083,
+            0.2721,
+            0.2129,
+            0.1902
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": true,
+        "kw_ventana": 0.2653,
+        "kw_flex": 0.064,
+        "w_evento": {
+          "bajo": 26.53,
+          "base": 39.795,
+          "alto": 53.06
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "EPM_A_TU_PUERTA",
+          "subproducto": "RECAMBIO_EFICIENTE",
+          "nombre_display": "EPM_A_TU_PUERTA · Recambio Eficiente (Nevera A)",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "b_ratio",
+            "valor": 1.1948,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo permanente 19 % sobre la mediana de su segmento (114 W vs. 96 W)"
+          },
+          "accion": "Cambiar la nevera por una etiqueta A, financiada en la factura, y reciclar la vieja",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 13.4293,
+              "base": 13.4293,
+              "alto": 13.4293
+            },
+            "cop_mes": {
+              "bajo": 11549.0,
+              "base": 11549.0,
+              "alto": 11549.0
+            },
+            "w_20h": {
+              "bajo": 18.6518,
+              "base": 18.6518,
+              "alto": 18.6518
+            }
+          }
+        },
+        {
+          "prioridad": 2,
+          "codigo": "EFICIENCIA",
+          "subproducto": null,
+          "nombre_display": "EFICIENCIA · Diagnóstico Energético",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "b_ratio",
+            "valor": 1.1948,
+            "referencia": 1.1,
+            "unidad": "× mediana del segmento",
+            "texto": "Consumo permanente 19 % sobre la mediana de su segmento (114 W vs. 96 W)"
+          },
+          "accion": "Visita técnica para encontrar y corregir el consumo permanente y de motores",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 2.5922,
+              "base": 3.8882,
+              "alto": 5.8323
+            },
+            "cop_mes": {
+              "bajo": 2229.0,
+              "base": 3344.0,
+              "alto": 5016.0
+            },
+            "w_20h": {
+              "bajo": 5.793,
+              "base": 8.6894,
+              "alto": 13.0342
+            }
+          }
+        },
+        {
+          "prioridad": 3,
+          "codigo": "SOLAR_COMUNITARIA",
+          "subproducto": "CENTRAL_VIRTUAL",
+          "nombre_display": "SOLAR_COMUNITARIA · Pico Cero EPM (Central Virtual)",
+          "tipo_impacto": "evento",
+          "senal": {
+            "metrica": "f_flex_pct",
+            "valor": 24.1236,
+            "referencia": 10.0,
+            "unidad": "%",
+            "texto": "24 % de su consumo de 6–9 p. m. son motores desplazables (64 W)"
+          },
+          "accion": "Inscribirse en la central virtual y mover lavadora o bombeo fuera de 6–9 p. m. en días de evento",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 0.0,
+              "base": 0.0,
+              "alto": 0.0
+            },
+            "cop_mes": {
+              "bajo": 301.0,
+              "base": 452.0,
+              "alto": 603.0
+            },
+            "w_20h": {
+              "bajo": 26.53,
+              "base": 39.795,
+              "alto": 53.06
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 66.5,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-10",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 364,
+        "conciliacion_error_mediano_pct": 2.0341,
+        "ciclos_fuera_tolerancia_n": 1,
+        "nilm_cierre_ok": true
+      }
+    },
+    {
+      "id_service": "H22",
+      "segmento": {
+        "id": "S4",
+        "nombre": "Plano",
+        "arquetipo_dominante": "A4",
+        "prop_arquetipos": {
+          "A1": 0.3674,
+          "A2": 0.0266,
+          "A3": 0.0258,
+          "A4": 0.5802
+        },
+        "tercil_consumo": "medio",
+        "referencia_cb": "segmento"
+      },
+      "ice": {
+        "total": 71.7788,
+        "ranking": 3,
+        "cb": 87.8576,
+        "pf": 95.4826,
+        "mm": 54.8667,
+        "sp": 42.31,
+        "pesos_aplicados": {
+          "cb": 0.3,
+          "pf": 0.25,
+          "mm": 0.2,
+          "sp": 0.25
+        }
+      },
+      "metricas": {
+        "kwh_dia": 4.3591,
+        "kwh_mes": 130.773,
+        "w_permanente": 81.1,
+        "w_referencia_cb": 95.75,
+        "b_ratio": 0.847,
+        "motores_rel": 1.0855,
+        "e_punta_pct": 14.9733,
+        "f_flex_pct": 23.1347,
+        "diurna_pct": 23.319,
+        "kw_20h": 0.2462,
+        "cv_factura": 0.2274,
+        "prop_subsidio_pct": 9.5739,
+        "reactiva_cop_12m": 0.0,
+        "horas_reactiva_pct": 1.2014
+      },
+      "semaforo": {
+        "final": "rojo",
+        "meta": "amarillo",
+        "pago": "rojo",
+        "motivo": "pago"
+      },
+      "meta_creg": {
+        "aplica": true,
+        "motivo_na": null,
+        "metodo_meta": "ciclos_desde_oct2025",
+        "n_ciclos": 11,
+        "dias_validos": 334,
+        "meta_kwh_dia": 4.3333,
+        "piso_aplicado": true,
+        "banda_90_kwh_dia": 3.9,
+        "banda_110_kwh_dia": 4.7666,
+        "consumo_dic_ene_obs_kwh_dia": 4.24,
+        "tendencia": 1.0582,
+        "metodo_proyeccion": "fallback_3m",
+        "proyeccion_dic_ene_kwh_dia": 4.4868,
+        "r_proyectado": 1.0354,
+        "exceso_kwh_mes": 0.0,
+        "tarifa_ref_cop_kwh": 870.0,
+        "recargo_proyectado_cop_mes": 0.0
+      },
+      "pago": {
+        "etiqueta_activa": "base",
+        "p_mora": 0.5769,
+        "p_mora_base": 0.5769,
+        "p_mora_severidad": 0.2596,
+        "modelo": "logistica_l2",
+        "factura_ref_cop_mes": 114341.0,
+        "delta_f_recargo": 0.0,
+        "delta_f_base": 0.2,
+        "factura_proyectada_cop_mes": 137209.0,
+        "cartera_expuesta_cop": 79156.0,
+        "en_riesgo_base": false
+      },
+      "usos": {
+        "pct": {
+          "permanente": 44.6514,
+          "alta_potencia": 6.5839,
+          "motores": 13.3353,
+          "resto": 35.4293
+        },
+        "kwh_mes": {
+          "permanente": 58.392,
+          "alta_potencia": 8.61,
+          "motores": 17.439,
+          "resto": 46.332
+        },
+        "autogeneracion_pct": 0.0,
+        "inyeccion_kwh_mes": 0.0,
+        "perfil_24h_kwh": {
+          "permanente": [
+            0.0811,
+            0.0811,
+            0.0811,
+            0.0811,
+            0.0811,
+            0.0811,
+            0.0811,
+            0.0811,
+            0.0811,
+            0.0811,
+            0.0811,
+            0.0811,
+            0.0811,
+            0.0811,
+            0.0811,
+            0.0811,
+            0.0811,
+            0.0811,
+            0.0811,
+            0.0811,
+            0.0811,
+            0.0811,
+            0.0811,
+            0.0811
+          ],
+          "alta_potencia": [
+            0.0025,
+            0.0019,
+            0.0021,
+            0.002,
+            0.0023,
+            0.0032,
+            0.0426,
+            0.042,
+            0.0379,
+            0.0029,
+            0.002,
+            0.0015,
+            0.0016,
+            0.0021,
+            0.0016,
+            0.0018,
+            0.0018,
+            0.0024,
+            0.023,
+            0.0307,
+            0.0363,
+            0.036,
+            0.0037,
+            0.0031
+          ],
+          "motores": [
+            0.0097,
+            0.0074,
+            0.0079,
+            0.0076,
+            0.0087,
+            0.0124,
+            0.0446,
+            0.044,
+            0.0397,
+            0.0219,
+            0.015,
+            0.0118,
+            0.0124,
+            0.0158,
+            0.0126,
+            0.0139,
+            0.0141,
+            0.0181,
+            0.0386,
+            0.0515,
+            0.0609,
+            0.0602,
+            0.0288,
+            0.0237
+          ],
+          "resto": [
+            0.0723,
+            0.055,
+            0.0588,
+            0.0563,
+            0.0643,
+            0.0921,
+            0.1064,
+            0.105,
+            0.0947,
+            0.0704,
+            0.0481,
+            0.038,
+            0.0398,
+            0.0506,
+            0.0405,
+            0.0445,
+            0.0454,
+            0.0582,
+            0.0431,
+            0.0574,
+            0.0679,
+            0.0672,
+            0.0924,
+            0.076
+          ],
+          "total": [
+            0.1656,
+            0.1454,
+            0.1499,
+            0.147,
+            0.1564,
+            0.1888,
+            0.2747,
+            0.2721,
+            0.2534,
+            0.1763,
+            0.1462,
+            0.1324,
+            0.1349,
+            0.1496,
+            0.1358,
+            0.1413,
+            0.1424,
+            0.1598,
+            0.1858,
+            0.2207,
+            0.2462,
+            0.2445,
+            0.206,
+            0.1839
+          ],
+          "inyeccion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vpp": {
+        "elegible": true,
+        "kw_ventana": 0.2176,
+        "kw_flex": 0.0503,
+        "w_evento": {
+          "bajo": 21.76,
+          "base": 32.64,
+          "alto": 43.52
+        }
+      },
+      "recomendaciones": [
+        {
+          "prioridad": 1,
+          "codigo": "PREPAGO",
+          "subproducto": null,
+          "nombre_display": "PREPAGO · Energía Prepago",
+          "tipo_impacto": "estructural",
+          "senal": {
+            "metrica": "p_mora",
+            "valor": 0.5769,
+            "referencia": 0.55,
+            "unidad": "probabilidad",
+            "texto": "P(mora) de 0.58"
+          },
+          "accion": "Pagar por adelantado para controlar el gasto mes a mes; es una herramienta de control, no una vía para salir del programa CREG",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 9.1541,
+              "base": 13.0773,
+              "alto": 18.3082
+            },
+            "cop_mes": {
+              "bajo": 7964.0,
+              "base": 11377.0,
+              "alto": 15928.0
+            },
+            "w_20h": {
+              "bajo": 17.234,
+              "base": 24.62,
+              "alto": 34.468
+            }
+          }
+        },
+        {
+          "prioridad": 2,
+          "codigo": "SOLAR_COMUNITARIA",
+          "subproducto": "CENTRAL_VIRTUAL",
+          "nombre_display": "SOLAR_COMUNITARIA · Pico Cero EPM (Central Virtual)",
+          "tipo_impacto": "evento",
+          "senal": {
+            "metrica": "f_flex_pct",
+            "valor": 23.1347,
+            "referencia": 10.0,
+            "unidad": "%",
+            "texto": "23 % de su consumo de 6–9 p. m. son motores desplazables (50 W)"
+          },
+          "accion": "Inscribirse en la central virtual y mover lavadora o bombeo fuera de 6–9 p. m. en días de evento",
+          "impacto": {
+            "kwh_mes": {
+              "bajo": 0.0,
+              "base": 0.0,
+              "alto": 0.0
+            },
+            "cop_mes": {
+              "bajo": 247.0,
+              "base": 371.0,
+              "alto": 494.0
+            },
+            "w_20h": {
+              "bajo": 21.76,
+              "base": 32.64,
+              "alto": 43.52
+            }
+          }
+        }
+      ],
+      "calidad": {
+        "cobertura_18m_pct": 66.5,
+        "huecos_internos_pct": 0.0,
+        "duplicados_n": 0,
+        "inicio_serie": "2025-10",
+        "fin_serie": "2026-09",
+        "dias_completos_n": 364,
+        "conciliacion_error_mediano_pct": 4.7081,
+        "ciclos_fuera_tolerancia_n": 2,
+        "nilm_cierre_ok": true
+      }
+    }
+  ]
+}
