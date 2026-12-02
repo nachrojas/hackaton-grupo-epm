@@ -1,0 +1,2 @@
+# Los artefactos se guardan byte a byte: sus sha256 están en manifest.json (validate B.10).
+artifacts/** -text
