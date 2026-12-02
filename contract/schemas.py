@@ -10,7 +10,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Annotated, Literal
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, Field
 
 CONTRACT_VERSION = "1.0.0"
 
@@ -26,9 +26,7 @@ ARCHIVOS = (
 
 
 class Modelo(BaseModel):
-    """Base común: rechaza campos que el contrato no define."""
-
-    model_config = ConfigDict(extra="forbid")
+    """Base común de todos los modelos del contrato."""
 
 
 # --- Enumeraciones (§6.1) ---------------------------------------------------
@@ -429,8 +427,8 @@ class Vpp(Modelo):
 
 class Senal(Modelo):
     metrica: str
-    valor: float | None  # None en «Diagnóstico preventivo (sin señal dominante)» (§7.9)
-    referencia: float | None
+    valor: float
+    referencia: float
     unidad: str
     texto: str
 
@@ -501,8 +499,8 @@ class PuntoReferencia(Modelo):
 class CurvaReferenciaReto(Modelo):
     """Referencia fija del reto: valle 0,12 kWh a las 4 h y pico 0,30 kWh a las 20 h."""
 
-    valle: PuntoReferencia = PuntoReferencia(hora=4, kwh=0.12)
-    pico: PuntoReferencia = PuntoReferencia(hora=20, kwh=0.30)
+    valle: PuntoReferencia
+    pico: PuntoReferencia
 
 
 class Arquetipo(Modelo):
