@@ -413,9 +413,9 @@ def _tablas_sinteticas():
     """Datos inventados con el esquema de docs/01 §6.D (no son datos de EPM).
 
     H01: 2025-12-07 22:00 a 2025-12-09 01:00 (domingo parcial, lunes festivo
-    completo, martes parcial). H02: el lunes 2025-12-08 completo. Facturas: una
-    Pagada y una Pendiente de H01 (esta en dias_mora) y una Cancelada de H02 con el
-    mismo vencimiento, que no debe cruzar.
+    completo, martes parcial). H02: el lunes 2025-12-08 completo. Facturas de H01:
+    una Pagada, una Pendiente (en dias_mora) y una Cancelada con el mismo
+    vencimiento que la Pendiente, que no debe cruzar con la mora.
     """
     return {
         "consumos.csv": _horas("H01", "2025-12-07 22:00", "2025-12-09 01:00")
@@ -425,7 +425,7 @@ def _tablas_sinteticas():
              _conceptos(ACTIVA, ALUMBRADO), repr([PAGO] * 3)],
             ["H01", "C01", "2025-11-12", "2025-11-20", "", "Pendiente", 85000,
              _conceptos(ACTIVA, REACTIVA), "[]"],
-            ["H02", "C02", "2025-11-12", "2025-11-20", "", "Cancelada", 1, _conceptos(ACTIVA), ""],
+            ["H01", "C01", "2025-11-12", "2025-11-20", "", "Cancelada", 1, _conceptos(ACTIVA), ""],
         ],
         "dias_mora.csv": [["F0001", "2025-11-20", 30]],
         "fecha_pago.csv": [["F0001", "H01"], ["F0002", "H02"]],
@@ -499,6 +499,18 @@ def test_etl_platform_payments_sin_triplicar_se_dejan(tmp_path):
     assert len(datos.pagos) == 2
 
 
+def test_etl_item_real_repetido_no_es_falso_error(tmp_path):
+    """Un ítem real repetido (6 copias = 2 ítems × 3) deduplica a 2 filas con ratio 3,0 (§7.1, punto 3)."""
+    tablas = _tablas_sinteticas()
+    tablas["facturas.csv"][0][6] = 90000  # 80.000 de activa + 2 × 5.000 de alumbrado
+    tablas["facturas.csv"][0][7] = _conceptos(ACTIVA, ALUMBRADO, ALUMBRADO)
+    datos = etl.cargar(_escribir(tmp_path, tablas))
+    m = datos.validacion["etl"]
+    assert (m["ratio_dup_concepts"], m["facturas_ratio_no_3_n"]) == (3.0, 0)
+    alumbrado = datos.conceptos[datos.conceptos["concept"] == ALUMBRADO[0]]
+    assert alumbrado["id_factura"].tolist() == [0, 0]
+
+
 def _conceptos_no_multiplo(t):
     t["facturas.csv"][0][7] = repr(
         [dict(zip(etl.CLAVE_CONCEPTO, PRIVADO))] * 2 + [dict(zip(etl.CLAVE_CONCEPTO, ACTIVA))] * 3
@@ -526,6 +538,26 @@ def _hora_duplicada(t):
     t["consumos.csv"].append(list(t["consumos.csv"][10]))
 
 
+def _estado_desconocido(t):
+    t["facturas.csv"][0][5] = "pagada"
+
+
+def _total_vacio(t):
+    t["facturas.csv"][0][7] = repr([dict(zip(etl.CLAVE_CONCEPTO, PRIVADO), total=None)] * 3)
+
+
+def _pago_sin_valor(t):
+    t["facturas.csv"][0][8] = repr([{"date": "2025-10-20", "method": "pse", "payment_value": 123457}] * 3)
+
+
+def _concepto_desconocido(t):
+    t["facturas.csv"][0][7] = _conceptos(ACTIVA, PRIVADO)
+
+
+def _hogar_sin_serie(t):
+    t["consumos.csv"] = [fila for fila in t["consumos.csv"] if fila[0] != "H01"]
+
+
 @pytest.mark.parametrize(
     "alterar, patron",
     [
@@ -535,6 +567,11 @@ def _hora_duplicada(t):
         (_mora_sin_cruce, "join_dias_mora_ok_n = 0/1"),
         (_hueco, "horas faltantes"),
         (_hora_duplicada, "horas duplicadas"),
+        (_estado_desconocido, "1 facturas con state fuera de Pagada/Pendiente/Cancelada"),
+        (_total_vacio, r"concepts\.total: 1 valores vacíos o no numéricos"),
+        (_pago_sin_valor, r"platform_payments\.payment_Value: 1 valores vacíos o no numéricos"),
+        (_concepto_desconocido, "1 ítems de concepts con un concepto fuera de docs/01"),
+        (_hogar_sin_serie, "1 hogares con facturas válidas sin serie horaria"),
     ],
 )
 def test_etl_exigencias_fallan_solo_con_agregados(tmp_path, alterar, patron):
@@ -562,7 +599,11 @@ def datos_reales():
 
 
 def test_etl_datos_reales_cumple_t12(datos_reales):
-    """Checklist de T1.2 sobre los datos reales; solo compara agregados."""
+    """Checklist de T1.2 sobre los datos reales; solo compara agregados.
+
+    Los tamaños de tabla se cuentan fuera del assert: si la prueba falla, pytest
+    muestra el número y no la tabla (regla de datos EPM).
+    """
     m = datos_reales.validacion["etl"]
     assert m["facturas_n"] == 345
     assert m["facturas_validas_n"] == 318
@@ -573,4 +614,7 @@ def test_etl_datos_reales_cumple_t12(datos_reales):
     assert m["huecos_internos_pct"] == 0.0
     assert m["duplicados_n"] == 0
     assert m["join_dias_mora_ok_n"] == 32
-    assert len(datos_reales.calidad) == 22
+    hogares_n = len(datos_reales.calidad)
+    assert hogares_n == 22
+
+

@@ -13,6 +13,10 @@ from contract.parametros import repo_root
 
 MODOS_DATOS = ("auto", "mock", "real")
 
+
+class ErrorPipeline(ValueError):
+    """Error de dominio del pipeline (datos o etapas). El mensaje solo lleva agregados."""
+
 # Valores por defecto: los mismos de `.env.example`.
 _DEFECTOS = {
     "ICE_DATA_MODE": "auto",
