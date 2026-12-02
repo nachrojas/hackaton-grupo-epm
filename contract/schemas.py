@@ -12,19 +12,6 @@ from typing import Annotated, Literal
 
 from pydantic import AwareDatetime, BaseModel, Field
 
-CONTRACT_VERSION = "1.0.0"
-
-# Los 6 archivos de artifacts/<modo>/ (§6.1).
-ARCHIVOS = (
-    "manifest.json",
-    "ice_tabla.csv",
-    "hogares.json",
-    "segmentos.json",
-    "kpis_nino.json",
-    "validacion.json",
-)
-
-
 class Modelo(BaseModel):
     """Base común de todos los modelos del contrato."""
 
@@ -318,9 +305,6 @@ class FilaIceTabla(Modelo):
     producto_1: str | None
     producto_2: str | None
     producto_3: str | None
-
-
-COLUMNAS_ICE_TABLA = tuple(FilaIceTabla.model_fields)
 
 
 # --- 6.4 hogares.json --------------------------------------------------------
