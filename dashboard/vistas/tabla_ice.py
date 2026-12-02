@@ -1,8 +1,8 @@
 """Vista 2 · Tabla del ICE (docs/03 §8.4).
 
-Desvío consciente de §8.4 (decisión de Henry, responsable visual): el semáforo se muestra
-como «● Color · motivo» con los colores de la paleta (§8.7) en lugar de los emojis 🟢🟡🔴,
-para que sea uniforme con la Ficha por cliente.
+Desvío consciente de §8.4 (decisión de Henry, responsable visual): en lugar de los emojis
+🟢🟡🔴, el semáforo es un círculo plano «●» con los colores de la paleta (§8.7), igual que en
+la Ficha por cliente, y el motivo va en la columna contigua.
 """
 import pandas as pd
 import streamlit as st
@@ -24,7 +24,8 @@ def _tabla(artefactos: Artefactos) -> pd.DataFrame:
             "id": f.id_service,
             "segmento": f"{f.segmento_id} · {f.segmento_nombre}",
             "ice": f.ice, "cb": f.cb, "pf": f.pf, "mm": f.mm, "sp": f.sp,
-            "semaforo": f"● {f.semaforo.capitalize()} · {motivo[f.id_service]}",
+            "semaforo": "●",
+            "motivo": motivo[f.id_service],
             "color": f.semaforo,
             "r": f.r_proyectado, "p_mora": f.p_mora, "delta_f": f.delta_f_base,
             "permanente": f.uso_permanente_pct, "alta_potencia": f.uso_alta_potencia_pct,
@@ -36,9 +37,9 @@ def _tabla(artefactos: Artefactos) -> pd.DataFrame:
 
 
 def _estilo(df: pd.DataFrame):
-    """Texto del semáforo en el color de la paleta y en negrita."""
+    """Círculo del semáforo en el color de la paleta."""
     def color_fila(fila: pd.Series) -> list[str]:
-        estilo = f"color: {SEMAFORO[fila['color']]}; font-weight: 600"
+        estilo = f"color: {SEMAFORO[fila['color']]}"
         return [estilo if c == "semaforo" else "" for c in fila.index]
 
     formatos = {c: f"{{:.{d}f}}" for c, d in DECIMALES.items()}
@@ -59,7 +60,8 @@ def render(artefactos: Artefactos) -> None:
             "segmento": "Segmento",
             "ice": st.column_config.ProgressColumn("ICE", min_value=0, max_value=100, format="%.1f"),
             "cb": num("CB"), "pf": num("PF"), "mm": num("MM"), "sp": num("SP"),
-            "semaforo": "Semáforo",
+            "semaforo": st.column_config.TextColumn("Semáforo", width="small"),
+            "motivo": "Motivo",
             "r": num("R"), "p_mora": num("P(mora)"), "delta_f": num("ΔF"),
             "permanente": num("Permanente %"), "alta_potencia": num("Alta potencia %"),
             "motores": num("Motores %"), "resto": num("Resto %"),
