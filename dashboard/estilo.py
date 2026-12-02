@@ -14,6 +14,26 @@ INYECCION = "#54A24B"
 SEMAFORO = {"verde": "#2E7D32", "amarillo": "#F9A825", "rojo": "#C62828"}
 REFERENCIA = "#6B7280"
 
+def numero(x: float, decimales: int | None = None) -> str:
+    """Número en formato es-CO (punto de miles, coma decimal).
+
+    Sin `decimales`: 0 si |x| ≥ 100, 2 si |x| ≥ 1 y 4 cifras significativas si es menor.
+    """
+    significativas = False
+    if decimales is None:
+        ax = abs(x)
+        significativas = 0 < ax < 1
+        decimales = 0 if ax >= 100 else 2 if ax >= 1 else (0 if ax == 0 else max(0, 3 - int(f"{ax:e}".split("e")[1])))
+    texto = f"{x:,.{decimales}f}"
+    if significativas:
+        texto = texto.rstrip("0").rstrip(".")
+    return texto.replace(",", "§").replace(".", ",").replace("§", ".")
+
+
+def cop(x: float) -> str:
+    return f"${numero(x, 0)}"
+
+
 # Una sola plantilla Plotly para todo (§8.7): base plotly_white con la paleta del proyecto.
 pio.templates["ice_meta"] = go.layout.Template(
     layout=go.Layout(colorway=[PRIMARIO, *CAPAS.values(), INYECCION, REFERENCIA])
