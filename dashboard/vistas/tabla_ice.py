@@ -4,8 +4,7 @@ import streamlit as st
 
 from contract.schemas import Artefactos
 from dashboard import carga
-
-EMOJI = {"verde": "🟢", "amarillo": "🟡", "rojo": "🔴"}
+from dashboard.estilo import EMOJI_SEMAFORO as EMOJI
 
 
 def _tabla(artefactos: Artefactos) -> pd.DataFrame:
