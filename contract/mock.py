@@ -718,7 +718,7 @@ def _csv(filas: list[FilaIceTabla]) -> bytes:
     return buf.getvalue().encode("utf-8")
 
 
-def serializar(artefactos: Artefactos) -> dict[str, bytes]:
+def _serializar(artefactos: Artefactos) -> dict[str, bytes]:
     """Bytes de los 6 archivos, en el orden de §6.1."""
     return {
         "manifest.json": _json(artefactos.manifest),
@@ -770,7 +770,7 @@ def generar_mock(seed: int = 42) -> Artefactos:
         "parametros": p.model_dump(mode="json"), "archivos": [], "advertencias": [ADVERTENCIA],
     }
     provisional = Artefactos(manifest=Manifest.model_validate(manifest), **datos)
-    contenido = serializar(provisional)
+    contenido = _serializar(provisional)
     manifest["archivos"] = [
         {"nombre": nombre, "sha256": hashlib.sha256(contenido[nombre]).hexdigest(),
          "bytes": len(contenido[nombre]), "registros": registros[nombre]}
@@ -788,7 +788,7 @@ def main() -> None:
     out = Path(args.out)
     out = out if out.is_absolute() else repo_root() / out
     out.mkdir(parents=True, exist_ok=True)
-    for nombre, contenido in serializar(generar_mock(args.seed)).items():
+    for nombre, contenido in _serializar(generar_mock(args.seed)).items():
         (out / nombre).write_bytes(contenido)
     print(f"Mock generado (semilla {args.seed}): 6 archivos en {out}")
 
