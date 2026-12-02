@@ -1,6 +1,6 @@
 """Dashboard ICE Meta (docs/03 §8). Arranque: `streamlit run dashboard/app.py` desde la raíz.
 
-Nunca importa `icemeta` ni lee `data/`: solo los artefactos de `artifacts/<modo>/`.
+Solo lee los artefactos de `artifacts/<modo>/` y usa `contract` (§2, regla de oro).
 """
 import sys
 from pathlib import Path

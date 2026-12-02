@@ -1,6 +1,6 @@
 """Carga cacheada de artefactos, modo de datos, franjas y estado de sesión (docs/03 §8.1).
 
-El dashboard solo lee los 6 archivos de `artifacts/<modo>/`; nunca `data/` ni `icemeta`.
+El dashboard solo lee los 6 archivos de `artifacts/<modo>/` (§2, regla de oro).
 """
 import os
 from pathlib import Path
