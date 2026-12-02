@@ -65,6 +65,11 @@ def cargar(modo: str) -> Artefactos:
     return art
 
 
+def carpeta(art: Artefactos) -> Path:
+    """Carpeta de la que salieron los artefactos: mock/ en modo mock; real/ en real o parcial."""
+    return configuracion()["artifacts_dir"] / ("mock" if art.manifest.modo == "mock" else "real")
+
+
 def franja(art: Artefactos) -> str | None:
     """Texto de la franja superior según `manifest.modo`; None en modo real."""
     return {"mock": FRANJA_MOCK, "parcial": FRANJA_PARCIAL}.get(art.manifest.modo)
