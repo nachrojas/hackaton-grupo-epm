@@ -26,7 +26,7 @@ from contract.parametros import repo_root
 from icemeta import ciclos as ciclos_mod
 from icemeta import config as config_mod
 from icemeta import etl, run_all
-from icemeta.config import Config, cargar_config
+from icemeta.config import Config, ErrorPipeline, cargar_config
 
 RAIZ = repo_root()
 CLAVES_ICE = ("ICE_DATA_MODE", "ICE_ARTIFACTS_DIR", "ICE_DATA_DIR", "ICE_SEED", "ICE_DEMO_HOGAR")
@@ -272,7 +272,7 @@ def test_cableado_completo_segun_firmas_de_7_0(monkeypatch, cfg, parcial, modo):
         datos, "CAPAS", "PERFILES", "LINEA_BASE", "METAS", "MORA", "INDICES", "P",
     )
     assert llamadas["export.construir_hogares"] == (
-        datos, "CAPAS", "PERFILES", "LINEA_BASE", "METAS", "MORA", "INDICES", "PLANES", "P",
+        datos, ciclos, "CAPAS", "PERFILES", "LINEA_BASE", "METAS", "MORA", "INDICES", "PLANES", "P",
     )
     assert llamadas["kpis.calcular"] == ("HOGARES", "P")
 
@@ -331,6 +331,30 @@ def test_cli_etapa_no_implementada_sale_con_codigo_1(monkeypatch, cfg, caplog):
     assert "La etapa 'etl' aún no está implementada" in caplog.text
 
 
+def test_cli_error_de_dominio_sale_con_codigo_1(monkeypatch, cfg, caplog):
+    """main() registra un ErrorPipeline y sale con 1; un ValueError ajeno no se oculta."""
+    assert issubclass(etl.ErrorETL, ErrorPipeline) and issubclass(ciclos_mod.ErrorCiclos, ErrorPipeline)
+    assert issubclass(ErrorPipeline, ValueError)
+    modulo = types.ModuleType("icemeta.etl")
+    modulo.TABLAS_INTERIM = ()
+    monkeypatch.setitem(sys.modules, "icemeta.etl", modulo)
+    monkeypatch.setattr(run_all, "cargar_config", lambda: cfg)
+
+    def falla_con(error):
+        def cargar(data_dir):
+            raise error
+
+        return cargar
+
+    modulo.cargar = falla_con(etl.ErrorETL("La ETL no cumple docs/03 §7.1: 3 horas faltantes."))
+    assert run_all.main(["--hasta", "etl"]) == 1
+    assert "3 horas faltantes" in caplog.text
+
+    modulo.cargar = falla_con(ValueError("fallo inesperado de una librería"))
+    with pytest.raises(ValueError, match="inesperado"):
+        run_all.main(["--hasta", "etl"])
+
+
 def test_hasta_etl_no_necesita_parametros_de_t05(monkeypatch, cfg):
     _instalar_etapas_falsas(monkeypatch)
     monkeypatch.delattr(contract.parametros, "parametros_por_defecto", raising=False)
@@ -338,11 +362,18 @@ def test_hasta_etl_no_necesita_parametros_de_t05(monkeypatch, cfg):
 
 
 def test_sin_parametros_de_t05_falla_claro_antes_de_correr(monkeypatch, cfg):
+    """Sin T0.5, `--hasta nilm` falla antes de correr y tocar disco; `--hasta ciclos` corre con p = None."""
     llamadas = _instalar_etapas_falsas(monkeypatch)
     monkeypatch.delattr(contract.parametros, "parametros_por_defecto", raising=False)
-    with pytest.raises(run_all.EtapaNoDisponible, match="parametros_por_defecto"):
-        run_all.ejecutar(hasta="ciclos", config=cfg)
+    with pytest.raises(run_all.EtapaNoDisponible, match=r"parametros_por_defecto.*--hasta ciclos"):
+        run_all.ejecutar(hasta="nilm", config=cfg)
     assert llamadas == {}
+    assert not cfg.interim_dir.exists()
+
+    estado = run_all.ejecutar(hasta="ciclos", config=cfg)
+    assert estado["p"] is None
+    assert llamadas["ciclos.construir"] == (DATOS_FALSOS, None)
+    assert llamadas["ciclos.conciliar"] == (CICLOS_FALSOS, DATOS_FALSOS, None)
 
 
 def test_fija_la_semilla_global(monkeypatch, cfg):
@@ -894,7 +925,7 @@ def test_run_all_hasta_ciclos_con_etapas_reales(monkeypatch, cfg, caplog):
     tablas["consumos.csv"] = _horas("H01", "2025-09-01 00:00", "2025-12-31 23:00")  # cubre el ciclo con todo L
     cfg.data_dir.mkdir()
     _escribir(cfg.data_dir, tablas)
-    monkeypatch.setattr(contract.parametros, "parametros_por_defecto", lambda: "P", raising=False)
+    monkeypatch.delattr(contract.parametros, "parametros_por_defecto", raising=False)  # corre sin T0.5
     caplog.set_level(logging.INFO, logger="icemeta.run_all")
 
     estado = run_all.ejecutar(hasta="ciclos", config=cfg)
@@ -902,6 +933,7 @@ def test_run_all_hasta_ciclos_con_etapas_reales(monkeypatch, cfg, caplog):
     assert sorted(ruta.name for ruta in cfg.interim_dir.iterdir()) == [
         "ciclos.parquet", "conceptos.parquet", "consumos.parquet", "facturas.parquet", "pagos.parquet",
     ]
+    assert estado["p"] is None
     assert estado["reporte_ciclos"].ciclos_n == 1
     assert "ETL: facturas_n=3," in caplog.text
     assert "Conciliación: desfase_L_dias=" in caplog.text

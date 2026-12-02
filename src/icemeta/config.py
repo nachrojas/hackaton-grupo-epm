@@ -9,6 +9,8 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 from contract.parametros import repo_root
 
 MODOS_DATOS = ("auto", "mock", "real")
@@ -41,10 +43,6 @@ class Config:
 
 def _cargar_dotenv() -> None:
     """Carga `repo_root()/.env` si existe; las variables ya definidas mandan."""
-    try:
-        from dotenv import load_dotenv
-    except ImportError:  # python-dotenv es opcional: sin él, entorno y valores por defecto
-        return
     load_dotenv(repo_root() / ".env", override=False)
 
 

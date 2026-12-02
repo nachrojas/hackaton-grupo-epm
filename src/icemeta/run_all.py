@@ -17,7 +17,7 @@ import sys
 import time
 from typing import Any, Callable
 
-from icemeta.config import Config, cargar_config
+from icemeta.config import Config, ErrorPipeline, cargar_config
 
 ETAPAS: tuple[str, ...] = (
     "etl",
@@ -84,14 +84,21 @@ def _atributo(modulo: str, nombre: str) -> Any:
         raise EtapaNoDisponible(f"{ruta} aún no define '{nombre}' (docs/03 §7.0).") from None
 
 
-def _parametros() -> Any:
-    """`p` de §7.0: `contract.parametros.parametros_por_defecto()` (T0.5)."""
+def _parametros(obligatorio: bool = True) -> Any:
+    """`p` de §7.0: `contract.parametros.parametros_por_defecto()` (T0.5).
+
+    Si T0.5 aún no existe, devuelve None cuando `p` no es obligatorio (ciclos no lo
+    usa) y lanza EtapaNoDisponible cuando lo es.
+    """
     try:
         from contract.parametros import parametros_por_defecto
     except ImportError as exc:
+        if not obligatorio:
+            log.info("Sin contract.parametros.parametros_por_defecto() (T0.5): ciclos corre con p = None.")
+            return None
         raise EtapaNoDisponible(
             "Falta contract.parametros.parametros_por_defecto() (T0.5, docs/03 §6.2.1); "
-            f"por ahora solo se puede correr --hasta etl. Detalle: {exc}"
+            f"sin él solo se puede correr hasta --hasta ciclos. Detalle: {exc}"
         ) from exc
     return parametros_por_defecto()
 
@@ -173,7 +180,7 @@ def _kpis(e: Estado, cfg: Config, modo: str) -> None:
     construir_hogares = _atributo("export", "construir_hogares")
     calcular = _atributo("kpis", "calcular")
     e["hogares"] = construir_hogares(
-        e["datos"], e["capas"], e["perfiles"], e["linea_base"],
+        e["datos"], e["ciclos"], e["capas"], e["perfiles"], e["linea_base"],
         e["metas"], e["mora"], e["indices"], e["planes"], e["p"],
     )
     e["kpis"] = calcular(e["hogares"], e["p"])
@@ -241,7 +248,8 @@ def ejecutar(hasta: str = "export", parcial: bool = False, config: Config | None
 
     estado: Estado = {}
     if len(etapas) > 1:
-        estado["p"] = _parametros()
+        # p solo es obligatorio más allá de ciclos, que no lo usa (§7.0).
+        estado["p"] = _parametros(obligatorio=len(etapas) > 2)
     config.interim_dir.mkdir(parents=True, exist_ok=True)
     _fijar_semilla(config.seed)
 
@@ -302,7 +310,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     try:
         ejecutar(hasta=args.hasta, parcial=args.parcial, config=config)
-    except EtapaNoDisponible as exc:
+    except (EtapaNoDisponible, ErrorPipeline) as exc:  # un ValueError ajeno sigue con su traceback
         log.error("%s", exc)
         return 1
     return 0
