@@ -7,6 +7,7 @@ from dashboard.estilo import CAPAS, INYECCION, PRIMARIO, REFERENCIA, SEMAFORO, n
 
 NOMBRES_CAPAS = {"permanente": "Permanente", "alta_potencia": "Alta potencia", "motores": "Motores", "resto": "Resto"}
 HORAS = [f"{h:02d}:00" for h in range(24)]
+AMARILLO_PUNTA = "#EAB308"  # la guía no fija el color de la franja (§8.5 c); elegido por Henry
 
 
 def _selector(artefactos: Artefactos) -> Hogar:
@@ -33,7 +34,8 @@ def _cabecera(h: Hogar, n_hogares: int) -> None:
                f"background:{color};margin-right:0.35em;vertical-align:middle'></span>")
     c1, c2, c3 = st.columns(3)
     with c1.container(border=True):
-        _recuadro("ICE", f"<span style='color:{PRIMARIO}'>{numero(h.ice.total, 1)}</span>",
+        _recuadro("ICE", f"<span style='color:{PRIMARIO}'>{numero(h.ice.total, 1)}</span>"
+                         f"<span style='font-size:1.1rem;font-weight:400;opacity:0.6'> / 100</span>",
                   f"Ranking {h.ice.ranking} de {n_hogares}")
     with c2.container(border=True):
         _recuadro("Segmento", f"{h.segmento.id} · {h.segmento.nombre}",
@@ -46,22 +48,25 @@ def _curva_24h(h: Hogar, artefactos: Artefactos) -> go.Figure:
     """c. Capas apiladas, total, inyección, referencia del reto y franja 18–21 h."""
     perfil = h.usos.perfil_24h_kwh
     fig = go.Figure()
-    for capa, nombre in NOMBRES_CAPAS.items():
+    # Orden de la leyenda (legendrank): total, usos, inyección y referencia.
+    for rango, (capa, nombre) in enumerate(NOMBRES_CAPAS.items(), start=2):
         fig.add_trace(go.Scatter(x=HORAS, y=getattr(perfil, capa), name=nombre, stackgroup="capas",
-                                 mode="lines", line={"width": 0.5, "color": CAPAS[capa]}))
+                                 mode="lines", line={"width": 0.5, "color": CAPAS[capa]}, legendrank=rango))
     fig.add_trace(go.Scatter(x=HORAS, y=perfil.total, name="Total", mode="lines",
-                             line={"color": "black", "width": 2}))
+                             line={"color": "black", "width": 2}, legendrank=1))
     if any(perfil.inyeccion):
         fig.add_trace(go.Scatter(x=HORAS, y=perfil.inyeccion, name="Inyección", mode="lines",
-                                 line={"color": INYECCION, "width": 2, "dash": "dash"}))
+                                 line={"color": INYECCION, "width": 2, "dash": "dash"}, legendrank=6))
     ref = artefactos.segmentos.curva_referencia_reto
     fig.add_trace(go.Scatter(x=[HORAS[ref.valle.hora], HORAS[ref.pico.hora]], y=[ref.valle.kwh, ref.pico.kwh],
                              name="Referencia del reto (hogar típico)", mode="markers",
-                             marker={"color": REFERENCIA, "size": 15, "symbol": "diamond"}))
-    # Franja de punta 18–21 h (horas 18, 19 y 20) en el amarillo de la paleta, muy transparente.
-    fig.add_vrect(x0=17.5, x1=20.5, fillcolor=SEMAFORO["amarillo"], opacity=0.18, line_width=0, layer="below")
-    fig.update_layout(xaxis_title="Hora del día", yaxis_title="kWh promedio", hovermode="x unified",
-                      legend={"orientation": "h", "y": -0.25}, margin={"t": 30})
+                             marker={"color": REFERENCIA, "size": 13, "symbol": "diamond"}, legendrank=7))
+    # Franja de punta: horas 18, 19 y 20 (de 18:00 a 21:00).
+    fig.add_vrect(x0=17.5, x1=20.5, fillcolor=AMARILLO_PUNTA, opacity=0.18, line_width=0, layer="below",
+                  annotation_text="Horario punta · 18:00–21:00", annotation_position="top",
+                  annotation_font={"size": 12, "color": REFERENCIA})
+    fig.update_layout(xaxis_title="Hora del día", yaxis_title="kWh promedio", hovermode="x unified", height=380,
+                      legend={"orientation": "h", "y": -0.3, "traceorder": "normal"}, margin={"t": 30})
     fig.update_xaxes(type="category", tickvals=HORAS[::2])
     return fig
 
