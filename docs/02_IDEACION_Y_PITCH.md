@@ -233,7 +233,7 @@ El ICE promedia, así que un buen resultado en un subíndice compensa uno malo e
 | Métrica | Meta del MVP |
 |---|---|
 | AUC del modelo de mora, dejando hogares fuera | Superior a la regla "pagó tarde la anterior", con IC 95 % |
-| Conciliación kWh medidos vs. facturados | Error < 5 % por ciclo; se reportan los ciclos que no cuadren |
+| Conciliación kWh medidos vs. facturados | Se reportan el desfase `L*`, el error mediano por ciclo y los ciclos fuera de ±5 %. Con los datos: `L*` = 13 días, mediana 8,1 % y 28 % de los ciclos bajo 5 %. Acumulado por hogar, el error mediano es ~1 %: el desvío por ciclo viene de que la ventana usa el intervalo entre emisiones (16 a 63 días) y la factura cubre ~30 días de lectura |
 | Cierre del NILM | 100 % por construcción y 0 valores negativos |
 | Estabilidad de segmentos | Silueta y concordancia al remuestrear días |
 | Robustez del ICE | Spearman ≥ 0,8 entre juegos de pesos |

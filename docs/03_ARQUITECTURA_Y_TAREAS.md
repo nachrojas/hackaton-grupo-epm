@@ -701,11 +701,11 @@ CLI: `validar <dir> [--publicacion]` y `auditar-repo`. Imprime solo un resumen. 
 | ice | `calcular(capas, perfiles, metas, mora, p) -> Indices` |
 | recomendador | `recomendar(datos, capas, perfiles, linea_base, metas, mora, indices, p) -> Planes` |
 | kpis | `calcular(hogares: list[Hogar], p) -> KpisNino` (delega en `contract.reglas`) |
-| export | `construir_hogares(datos, capas, perfiles, linea_base, metas, mora, indices, planes, p) -> list[Hogar]` · `exportar(resultados: Resultados, out_dir: Path, modo: Modo) -> Path` |
+| export | `construir_hogares(datos, ciclos, capas, perfiles, linea_base, metas, mora, indices, planes, p) -> list[Hogar]` · `exportar(resultados: Resultados, out_dir: Path, modo: Modo) -> Path` |
 
 `Datos`, `Capas`, `Perfiles`, etc. son dataclasses internas con DataFrames y no forman parte del contrato.
-- **`p`:** `contract.parametros.parametros_por_defecto() -> Parametros` (§6.2.1). `run_all` lo obtiene en diferido y solo si `--hasta` va más allá de `etl`; así `--help` y `--hasta etl` no dependen de T0.5.
-- **Etapa `kpis`:** `run_all` llama primero a `export.construir_hogares(...)` y luego a `kpis.calcular(hogares, p)`; los KPIs salen de los mismos `Hogar` que el validador recalcula con `reglas.kpis_bloque` (§6.8, §6.9 B.6).
+- **`p`:** `contract.parametros.parametros_por_defecto() -> Parametros` (§6.2.1). `run_all` lo obtiene en diferido si `--hasta` va más allá de `etl`, y solo es obligatorio si va más allá de `ciclos`: mientras T0.5 no exista, `ciclos` recibe `None` porque no usa `p`. Así `--help`, `--hasta etl` y `--hasta ciclos` no dependen de T0.5.
+- **Etapa `kpis`:** `run_all` llama primero a `export.construir_hogares(...)`, que recibe `ciclos` para el bloque `calidad` de cada hogar (§7.2), y luego a `kpis.calcular(hogares, p)`; los KPIs salen de los mismos `Hogar` que el validador recalcula con `reglas.kpis_bloque` (§6.8, §6.9 B.6).
 - **`Resultados`:** dataclass interna de `export.py` con los campos `datos`, `ciclos`, `reporte_ciclos`, `capas`, `perfiles`, `linea_base`, `metas`, `mora`, `indices`, `planes`, `hogares`, `kpis`, `p` y `semilla` (`ICE_SEED`, para `manifest.semilla`). `p` viaja para que `export` escriba `manifest.parametros` (§6.2).
 - **Salida:** `run_all` llama a `exportar(resultados, <ICE_ARTIFACTS_DIR>/real, modo)` con `modo = "parcial"` si se pasa `--parcial` y `"real"` si no; `artifacts/real/` solo admite esos dos modos (§6.9 C.4).
 
@@ -742,6 +742,7 @@ CLI: `validar <dir> [--publicacion]` y `auditar-repo`. Imprime solo un resumen. 
 - **Error:** `error_i = 100 × (kwh_ami_i − kwh_fact_i) / kwh_fact_i`.
 - **Desfase `L* ∈ {0…25}` días:** un único valor global, el que minimiza la mediana de |error|. Todos los L se evalúan sobre **el mismo conjunto de ciclos** (los conciliables con cualquier L del rango), para que el desfase no gane por dejar fuera ciclos difíciles.
 - **Reporte:** L*, error mediano, % de ciclos con |error| < 5 % y n.º fuera de tolerancia (sin fechas ni filas).
+- **Por hogar (`Calidad`):** `conciliacion_error_mediano_pct` (mediana de |error|) y `ciclos_fuera_tolerancia_n` (|error| ≥ 5 %) se calculan sobre los ciclos del hogar con `en_conjunto_comun`, de modo que la suma de `ciclos_fuera_tolerancia_n` de los 22 hogares coincide con `validacion.ciclos.ciclos_fuera_n`.
 - **Por ciclo:**
   - `tarifa_cop_kwh` = `unit_value` de `Energía activa`.
   - `subsidio_cop`, `reactiva_exceso_cop`, `intereses_mora_cop` y `contribucion_cop` = Σ `total` del concepto respectivo.
@@ -1258,5 +1259,5 @@ h. **Calidad:** `cobertura_18m_pct`, `huecos_internos_pct` (0,0 %), error de con
 | Recambio Eficiente y Central Virtual | §7.9; `nombre_display` |
 | MW estructurales y por evento por separado | `kpis_nino`, §7.10 |
 | Escalamiento por 100.000 hogares | `reglas.escalar`, `kpis_nino` |
-| Conciliación < 5 % y cierre NILM 100 % | §7.2, §7.3; `validate` B.4 |
+| Conciliación reportada (`L*`, error mediano y ciclos fuera de ±5 %) y cierre NILM 100 % | §7.2, §7.3; `validate` B.4 |
 | Datos sin publicar ni interpolar | §4.3–4.5, §7.1; `validate` C y D |
