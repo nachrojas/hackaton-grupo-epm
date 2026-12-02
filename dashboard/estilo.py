@@ -37,6 +37,7 @@ def cop(x: float) -> str:
 
 # Una sola plantilla Plotly para todo (§8.7): base plotly_white con la paleta del proyecto.
 pio.templates["ice_meta"] = go.layout.Template(
-    layout=go.Layout(colorway=[PRIMARIO, *CAPAS.values(), INYECCION, REFERENCIA])
+    # separators: coma decimal y punto de miles (es-CO), igual que estilo.numero().
+    layout=go.Layout(colorway=[PRIMARIO, *CAPAS.values(), INYECCION, REFERENCIA], separators=",.")
 )
 pio.templates.default = "plotly_white+ice_meta"

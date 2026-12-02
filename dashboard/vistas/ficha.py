@@ -63,11 +63,13 @@ def _curva_24h(h: Hogar, artefactos: Artefactos) -> go.Figure:
                              marker={"color": REFERENCIA, "size": 13, "symbol": "diamond"}, legendrank=7))
     # Franja de punta: horas 18, 19 y 20 (de 18:00 a 21:00).
     fig.add_vrect(x0=17.5, x1=20.5, fillcolor=AMARILLO_PUNTA, opacity=0.18, line_width=0, layer="below",
-                  annotation_text="Horario punta · 18:00–21:00", annotation_position="top",
-                  annotation_font={"size": 12, "color": REFERENCIA})
+                  annotation_text="<b>Horario punta · 18:00–21:00</b>", annotation_position="top",
+                  annotation_font={"size": 12, "color": "black"}, annotation_bgcolor="#FEFCE8",
+                  annotation_bordercolor=AMARILLO_PUNTA, annotation_borderwidth=1.5, annotation_borderpad=4)
     fig.update_layout(xaxis_title="Hora del día", yaxis_title="kWh promedio", hovermode="x unified", height=380,
                       legend={"orientation": "h", "y": -0.3, "traceorder": "normal"}, margin={"t": 30})
     fig.update_xaxes(type="category", tickvals=HORAS[::2])
+    fig.update_yaxes(dtick=0.1)  # marcas cada 0,1 para leer la referencia (0,12 y 0,30)
     return fig
 
 
