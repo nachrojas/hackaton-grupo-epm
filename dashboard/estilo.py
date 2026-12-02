@@ -12,7 +12,6 @@ CAPAS = {
 }
 INYECCION = "#54A24B"
 SEMAFORO = {"verde": "#2E7D32", "amarillo": "#F9A825", "rojo": "#C62828"}
-EMOJI_SEMAFORO = {"verde": "🟢", "amarillo": "🟡", "rojo": "🔴"}  # §8.4
 REFERENCIA = "#6B7280"
 
 def numero(x: float, decimales: int | None = None) -> str:
