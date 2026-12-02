@@ -1,0 +1,793 @@
+{
+  "ventana_nino": {
+    "inicio": "2026-12",
+    "fin": "2027-04",
+    "meses": 5
+  },
+  "escala_principal": "por_100k",
+  "kpis": {
+    "muestra_22": {
+      "bajo": {
+        "gwh_ahorrados": 8.4e-05,
+        "mw_estructurales": 6.7e-05,
+        "mw_evento_vpp": 8e-06,
+        "mwh_evento_vpp": 2.5e-05,
+        "valor_evento_vpp_cop": 24.0,
+        "cartera_expuesta_cop": 1854059.0,
+        "clientes_en_riesgo_n": 2,
+        "clientes_en_riesgo_pct": 9.0909,
+        "equivalencias": {
+          "horas_demanda_nacional": 0.0,
+          "dias_termica": 0.0
+        }
+      },
+      "base": {
+        "gwh_ahorrados": 0.000198,
+        "mw_estructurales": 0.000146,
+        "mw_evento_vpp": 2.5e-05,
+        "mwh_evento_vpp": 7.6e-05,
+        "valor_evento_vpp_cop": 72.0,
+        "cartera_expuesta_cop": 1854059.0,
+        "clientes_en_riesgo_n": 2,
+        "clientes_en_riesgo_pct": 9.0909,
+        "equivalencias": {
+          "horas_demanda_nacional": 0.0,
+          "dias_termica": 0.0
+        }
+      },
+      "alto": {
+        "gwh_ahorrados": 0.000471,
+        "mw_estructurales": 0.000324,
+        "mw_evento_vpp": 6.8e-05,
+        "mwh_evento_vpp": 0.000203,
+        "valor_evento_vpp_cop": 192.0,
+        "cartera_expuesta_cop": 1854059.0,
+        "clientes_en_riesgo_n": 2,
+        "clientes_en_riesgo_pct": 9.0909,
+        "equivalencias": {
+          "horas_demanda_nacional": 0.0,
+          "dias_termica": 0.0
+        }
+      }
+    },
+    "por_100k": {
+      "bajo": {
+        "gwh_ahorrados": 0.38292,
+        "mw_estructurales": 0.303185,
+        "mw_evento_vpp": 0.038489,
+        "mwh_evento_vpp": 0.115466,
+        "valor_evento_vpp_cop": 109300.0,
+        "cartera_expuesta_cop": 8427542319.0,
+        "clientes_en_riesgo_n": 9091,
+        "clientes_en_riesgo_pct": 9.0909,
+        "equivalencias": {
+          "horas_demanda_nacional": 0.0351,
+          "dias_termica": 0.0038
+        }
+      },
+      "base": {
+        "gwh_ahorrados": 0.900605,
+        "mw_estructurales": 0.663221,
+        "mw_evento_vpp": 0.115466,
+        "mwh_evento_vpp": 0.346398,
+        "valor_evento_vpp_cop": 327900.0,
+        "cartera_expuesta_cop": 8427542319.0,
+        "clientes_en_riesgo_n": 9091,
+        "clientes_en_riesgo_pct": 9.0909,
+        "equivalencias": {
+          "horas_demanda_nacional": 0.0825,
+          "dias_termica": 0.009
+        }
+      },
+      "alto": {
+        "gwh_ahorrados": 2.140043,
+        "mw_estructurales": 1.474061,
+        "mw_evento_vpp": 0.307909,
+        "mwh_evento_vpp": 0.923727,
+        "valor_evento_vpp_cop": 874400.0,
+        "cartera_expuesta_cop": 8427542319.0,
+        "clientes_en_riesgo_n": 9091,
+        "clientes_en_riesgo_pct": 9.0909,
+        "equivalencias": {
+          "horas_demanda_nacional": 0.196,
+          "dias_termica": 0.0214
+        }
+      }
+    },
+    "universo_epm": {
+      "bajo": {
+        "gwh_ahorrados": 10.032516,
+        "mw_estructurales": 7.943455,
+        "mw_evento_vpp": 1.008402,
+        "mwh_evento_vpp": 3.025207,
+        "valor_evento_vpp_cop": 2863661.0,
+        "cartera_expuesta_cop": 220801608751.0,
+        "clientes_en_riesgo_n": 238182,
+        "clientes_en_riesgo_pct": 9.0909,
+        "equivalencias": {
+          "horas_demanda_nacional": 0.919,
+          "dias_termica": 0.1003
+        }
+      },
+      "base": {
+        "gwh_ahorrados": 23.595857,
+        "mw_estructurales": 17.376403,
+        "mw_evento_vpp": 3.025207,
+        "mwh_evento_vpp": 9.07562,
+        "valor_evento_vpp_cop": 8590982.0,
+        "cartera_expuesta_cop": 220801608751.0,
+        "clientes_en_riesgo_n": 238182,
+        "clientes_en_riesgo_pct": 9.0909,
+        "equivalencias": {
+          "horas_demanda_nacional": 2.1615,
+          "dias_termica": 0.236
+        }
+      },
+      "alto": {
+        "gwh_ahorrados": 56.069119,
+        "mw_estructurales": 38.620408,
+        "mw_evento_vpp": 8.067218,
+        "mwh_evento_vpp": 24.201655,
+        "valor_evento_vpp_cop": 22909286.0,
+        "cartera_expuesta_cop": 220801608751.0,
+        "clientes_en_riesgo_n": 238182,
+        "clientes_en_riesgo_pct": 9.0909,
+        "equivalencias": {
+          "horas_demanda_nacional": 5.1361,
+          "dias_termica": 0.5607
+        }
+      }
+    }
+  },
+  "sensibilidad_alza": [
+    {
+      "alza_pct": 0.0,
+      "clientes_en_riesgo_n": 0,
+      "clientes_en_riesgo_pct": 0.0,
+      "cartera_expuesta_cop": 1547594.0
+    },
+    {
+      "alza_pct": 2.5,
+      "clientes_en_riesgo_n": 0,
+      "clientes_en_riesgo_pct": 0.0,
+      "cartera_expuesta_cop": 1585902.0
+    },
+    {
+      "alza_pct": 5.0,
+      "clientes_en_riesgo_n": 0,
+      "clientes_en_riesgo_pct": 0.0,
+      "cartera_expuesta_cop": 1624210.0
+    },
+    {
+      "alza_pct": 7.5,
+      "clientes_en_riesgo_n": 0,
+      "clientes_en_riesgo_pct": 0.0,
+      "cartera_expuesta_cop": 1662518.0
+    },
+    {
+      "alza_pct": 10.0,
+      "clientes_en_riesgo_n": 0,
+      "clientes_en_riesgo_pct": 0.0,
+      "cartera_expuesta_cop": 1700827.0
+    },
+    {
+      "alza_pct": 12.5,
+      "clientes_en_riesgo_n": 0,
+      "clientes_en_riesgo_pct": 0.0,
+      "cartera_expuesta_cop": 1739135.0
+    },
+    {
+      "alza_pct": 15.0,
+      "clientes_en_riesgo_n": 0,
+      "clientes_en_riesgo_pct": 0.0,
+      "cartera_expuesta_cop": 1777443.0
+    },
+    {
+      "alza_pct": 17.5,
+      "clientes_en_riesgo_n": 0,
+      "clientes_en_riesgo_pct": 0.0,
+      "cartera_expuesta_cop": 1815751.0
+    },
+    {
+      "alza_pct": 20.0,
+      "clientes_en_riesgo_n": 2,
+      "clientes_en_riesgo_pct": 9.0909,
+      "cartera_expuesta_cop": 1854059.0
+    },
+    {
+      "alza_pct": 22.5,
+      "clientes_en_riesgo_n": 3,
+      "clientes_en_riesgo_pct": 13.6364,
+      "cartera_expuesta_cop": 1892368.0
+    },
+    {
+      "alza_pct": 25.0,
+      "clientes_en_riesgo_n": 17,
+      "clientes_en_riesgo_pct": 77.2727,
+      "cartera_expuesta_cop": 1930676.0
+    },
+    {
+      "alza_pct": 27.5,
+      "clientes_en_riesgo_n": 17,
+      "clientes_en_riesgo_pct": 77.2727,
+      "cartera_expuesta_cop": 1968984.0
+    },
+    {
+      "alza_pct": 30.0,
+      "clientes_en_riesgo_n": 17,
+      "clientes_en_riesgo_pct": 77.2727,
+      "cartera_expuesta_cop": 2007292.0
+    },
+    {
+      "alza_pct": 32.5,
+      "clientes_en_riesgo_n": 17,
+      "clientes_en_riesgo_pct": 77.2727,
+      "cartera_expuesta_cop": 2045600.0
+    },
+    {
+      "alza_pct": 35.0,
+      "clientes_en_riesgo_n": 17,
+      "clientes_en_riesgo_pct": 77.2727,
+      "cartera_expuesta_cop": 2083908.0
+    },
+    {
+      "alza_pct": 37.5,
+      "clientes_en_riesgo_n": 17,
+      "clientes_en_riesgo_pct": 77.2727,
+      "cartera_expuesta_cop": 2122217.0
+    },
+    {
+      "alza_pct": 40.0,
+      "clientes_en_riesgo_n": 17,
+      "clientes_en_riesgo_pct": 77.2727,
+      "cartera_expuesta_cop": 2160525.0
+    }
+  ],
+  "sensibilidad_vpp": [
+    {
+      "participacion_pct": 0,
+      "respuesta": "bajo",
+      "mw_evento_muestra": 0.0,
+      "mw_evento_por_100k": 0.0,
+      "valor_evento_cop_por_100k": 0.0
+    },
+    {
+      "participacion_pct": 5,
+      "respuesta": "bajo",
+      "mw_evento_muestra": 8e-06,
+      "mw_evento_por_100k": 0.038489,
+      "valor_evento_cop_por_100k": 109300.0
+    },
+    {
+      "participacion_pct": 10,
+      "respuesta": "bajo",
+      "mw_evento_muestra": 1.7e-05,
+      "mw_evento_por_100k": 0.076977,
+      "valor_evento_cop_por_100k": 218600.0
+    },
+    {
+      "participacion_pct": 15,
+      "respuesta": "bajo",
+      "mw_evento_muestra": 2.5e-05,
+      "mw_evento_por_100k": 0.115466,
+      "valor_evento_cop_por_100k": 327900.0
+    },
+    {
+      "participacion_pct": 20,
+      "respuesta": "bajo",
+      "mw_evento_muestra": 3.4e-05,
+      "mw_evento_por_100k": 0.153955,
+      "valor_evento_cop_por_100k": 437200.0
+    },
+    {
+      "participacion_pct": 25,
+      "respuesta": "bajo",
+      "mw_evento_muestra": 4.2e-05,
+      "mw_evento_por_100k": 0.192443,
+      "valor_evento_cop_por_100k": 546500.0
+    },
+    {
+      "participacion_pct": 30,
+      "respuesta": "bajo",
+      "mw_evento_muestra": 5.1e-05,
+      "mw_evento_por_100k": 0.230932,
+      "valor_evento_cop_por_100k": 655800.0
+    },
+    {
+      "participacion_pct": 35,
+      "respuesta": "bajo",
+      "mw_evento_muestra": 5.9e-05,
+      "mw_evento_por_100k": 0.26942,
+      "valor_evento_cop_por_100k": 765100.0
+    },
+    {
+      "participacion_pct": 40,
+      "respuesta": "bajo",
+      "mw_evento_muestra": 6.8e-05,
+      "mw_evento_por_100k": 0.307909,
+      "valor_evento_cop_por_100k": 874400.0
+    },
+    {
+      "participacion_pct": 45,
+      "respuesta": "bajo",
+      "mw_evento_muestra": 7.6e-05,
+      "mw_evento_por_100k": 0.346398,
+      "valor_evento_cop_por_100k": 983700.0
+    },
+    {
+      "participacion_pct": 50,
+      "respuesta": "bajo",
+      "mw_evento_muestra": 8.5e-05,
+      "mw_evento_por_100k": 0.384886,
+      "valor_evento_cop_por_100k": 1093000.0
+    },
+    {
+      "participacion_pct": 55,
+      "respuesta": "bajo",
+      "mw_evento_muestra": 9.3e-05,
+      "mw_evento_por_100k": 0.423375,
+      "valor_evento_cop_por_100k": 1202300.0
+    },
+    {
+      "participacion_pct": 60,
+      "respuesta": "bajo",
+      "mw_evento_muestra": 0.000102,
+      "mw_evento_por_100k": 0.461864,
+      "valor_evento_cop_por_100k": 1311600.0
+    },
+    {
+      "participacion_pct": 65,
+      "respuesta": "bajo",
+      "mw_evento_muestra": 0.00011,
+      "mw_evento_por_100k": 0.500352,
+      "valor_evento_cop_por_100k": 1420900.0
+    },
+    {
+      "participacion_pct": 70,
+      "respuesta": "bajo",
+      "mw_evento_muestra": 0.000119,
+      "mw_evento_por_100k": 0.538841,
+      "valor_evento_cop_por_100k": 1530200.0
+    },
+    {
+      "participacion_pct": 75,
+      "respuesta": "bajo",
+      "mw_evento_muestra": 0.000127,
+      "mw_evento_por_100k": 0.57733,
+      "valor_evento_cop_por_100k": 1639500.0
+    },
+    {
+      "participacion_pct": 80,
+      "respuesta": "bajo",
+      "mw_evento_muestra": 0.000135,
+      "mw_evento_por_100k": 0.615818,
+      "valor_evento_cop_por_100k": 1748800.0
+    },
+    {
+      "participacion_pct": 85,
+      "respuesta": "bajo",
+      "mw_evento_muestra": 0.000144,
+      "mw_evento_por_100k": 0.654307,
+      "valor_evento_cop_por_100k": 1858101.0
+    },
+    {
+      "participacion_pct": 90,
+      "respuesta": "bajo",
+      "mw_evento_muestra": 0.000152,
+      "mw_evento_por_100k": 0.692795,
+      "valor_evento_cop_por_100k": 1967401.0
+    },
+    {
+      "participacion_pct": 95,
+      "respuesta": "bajo",
+      "mw_evento_muestra": 0.000161,
+      "mw_evento_por_100k": 0.731284,
+      "valor_evento_cop_por_100k": 2076701.0
+    },
+    {
+      "participacion_pct": 100,
+      "respuesta": "bajo",
+      "mw_evento_muestra": 0.000169,
+      "mw_evento_por_100k": 0.769773,
+      "valor_evento_cop_por_100k": 2186001.0
+    },
+    {
+      "participacion_pct": 0,
+      "respuesta": "base",
+      "mw_evento_muestra": 0.0,
+      "mw_evento_por_100k": 0.0,
+      "valor_evento_cop_por_100k": 0.0
+    },
+    {
+      "participacion_pct": 5,
+      "respuesta": "base",
+      "mw_evento_muestra": 1.3e-05,
+      "mw_evento_por_100k": 0.057733,
+      "valor_evento_cop_por_100k": 163950.0
+    },
+    {
+      "participacion_pct": 10,
+      "respuesta": "base",
+      "mw_evento_muestra": 2.5e-05,
+      "mw_evento_por_100k": 0.115466,
+      "valor_evento_cop_por_100k": 327900.0
+    },
+    {
+      "participacion_pct": 15,
+      "respuesta": "base",
+      "mw_evento_muestra": 3.8e-05,
+      "mw_evento_por_100k": 0.173199,
+      "valor_evento_cop_por_100k": 491850.0
+    },
+    {
+      "participacion_pct": 20,
+      "respuesta": "base",
+      "mw_evento_muestra": 5.1e-05,
+      "mw_evento_por_100k": 0.230932,
+      "valor_evento_cop_por_100k": 655800.0
+    },
+    {
+      "participacion_pct": 25,
+      "respuesta": "base",
+      "mw_evento_muestra": 6.4e-05,
+      "mw_evento_por_100k": 0.288665,
+      "valor_evento_cop_por_100k": 819750.0
+    },
+    {
+      "participacion_pct": 30,
+      "respuesta": "base",
+      "mw_evento_muestra": 7.6e-05,
+      "mw_evento_por_100k": 0.346398,
+      "valor_evento_cop_por_100k": 983700.0
+    },
+    {
+      "participacion_pct": 35,
+      "respuesta": "base",
+      "mw_evento_muestra": 8.9e-05,
+      "mw_evento_por_100k": 0.404131,
+      "valor_evento_cop_por_100k": 1147650.0
+    },
+    {
+      "participacion_pct": 40,
+      "respuesta": "base",
+      "mw_evento_muestra": 0.000102,
+      "mw_evento_por_100k": 0.461864,
+      "valor_evento_cop_por_100k": 1311600.0
+    },
+    {
+      "participacion_pct": 45,
+      "respuesta": "base",
+      "mw_evento_muestra": 0.000114,
+      "mw_evento_por_100k": 0.519597,
+      "valor_evento_cop_por_100k": 1475550.0
+    },
+    {
+      "participacion_pct": 50,
+      "respuesta": "base",
+      "mw_evento_muestra": 0.000127,
+      "mw_evento_por_100k": 0.57733,
+      "valor_evento_cop_por_100k": 1639500.0
+    },
+    {
+      "participacion_pct": 55,
+      "respuesta": "base",
+      "mw_evento_muestra": 0.00014,
+      "mw_evento_por_100k": 0.635063,
+      "valor_evento_cop_por_100k": 1803450.0
+    },
+    {
+      "participacion_pct": 60,
+      "respuesta": "base",
+      "mw_evento_muestra": 0.000152,
+      "mw_evento_por_100k": 0.692795,
+      "valor_evento_cop_por_100k": 1967401.0
+    },
+    {
+      "participacion_pct": 65,
+      "respuesta": "base",
+      "mw_evento_muestra": 0.000165,
+      "mw_evento_por_100k": 0.750528,
+      "valor_evento_cop_por_100k": 2131351.0
+    },
+    {
+      "participacion_pct": 70,
+      "respuesta": "base",
+      "mw_evento_muestra": 0.000178,
+      "mw_evento_por_100k": 0.808261,
+      "valor_evento_cop_por_100k": 2295301.0
+    },
+    {
+      "participacion_pct": 75,
+      "respuesta": "base",
+      "mw_evento_muestra": 0.000191,
+      "mw_evento_por_100k": 0.865994,
+      "valor_evento_cop_por_100k": 2459251.0
+    },
+    {
+      "participacion_pct": 80,
+      "respuesta": "base",
+      "mw_evento_muestra": 0.000203,
+      "mw_evento_por_100k": 0.923727,
+      "valor_evento_cop_por_100k": 2623201.0
+    },
+    {
+      "participacion_pct": 85,
+      "respuesta": "base",
+      "mw_evento_muestra": 0.000216,
+      "mw_evento_por_100k": 0.98146,
+      "valor_evento_cop_por_100k": 2787151.0
+    },
+    {
+      "participacion_pct": 90,
+      "respuesta": "base",
+      "mw_evento_muestra": 0.000229,
+      "mw_evento_por_100k": 1.039193,
+      "valor_evento_cop_por_100k": 2951101.0
+    },
+    {
+      "participacion_pct": 95,
+      "respuesta": "base",
+      "mw_evento_muestra": 0.000241,
+      "mw_evento_por_100k": 1.096926,
+      "valor_evento_cop_por_100k": 3115051.0
+    },
+    {
+      "participacion_pct": 100,
+      "respuesta": "base",
+      "mw_evento_muestra": 0.000254,
+      "mw_evento_por_100k": 1.154659,
+      "valor_evento_cop_por_100k": 3279001.0
+    },
+    {
+      "participacion_pct": 0,
+      "respuesta": "alto",
+      "mw_evento_muestra": 0.0,
+      "mw_evento_por_100k": 0.0,
+      "valor_evento_cop_por_100k": 0.0
+    },
+    {
+      "participacion_pct": 5,
+      "respuesta": "alto",
+      "mw_evento_muestra": 1.7e-05,
+      "mw_evento_por_100k": 0.076977,
+      "valor_evento_cop_por_100k": 218600.0
+    },
+    {
+      "participacion_pct": 10,
+      "respuesta": "alto",
+      "mw_evento_muestra": 3.4e-05,
+      "mw_evento_por_100k": 0.153955,
+      "valor_evento_cop_por_100k": 437200.0
+    },
+    {
+      "participacion_pct": 15,
+      "respuesta": "alto",
+      "mw_evento_muestra": 5.1e-05,
+      "mw_evento_por_100k": 0.230932,
+      "valor_evento_cop_por_100k": 655800.0
+    },
+    {
+      "participacion_pct": 20,
+      "respuesta": "alto",
+      "mw_evento_muestra": 6.8e-05,
+      "mw_evento_por_100k": 0.307909,
+      "valor_evento_cop_por_100k": 874400.0
+    },
+    {
+      "participacion_pct": 25,
+      "respuesta": "alto",
+      "mw_evento_muestra": 8.5e-05,
+      "mw_evento_por_100k": 0.384886,
+      "valor_evento_cop_por_100k": 1093000.0
+    },
+    {
+      "participacion_pct": 30,
+      "respuesta": "alto",
+      "mw_evento_muestra": 0.000102,
+      "mw_evento_por_100k": 0.461864,
+      "valor_evento_cop_por_100k": 1311600.0
+    },
+    {
+      "participacion_pct": 35,
+      "respuesta": "alto",
+      "mw_evento_muestra": 0.000119,
+      "mw_evento_por_100k": 0.538841,
+      "valor_evento_cop_por_100k": 1530200.0
+    },
+    {
+      "participacion_pct": 40,
+      "respuesta": "alto",
+      "mw_evento_muestra": 0.000135,
+      "mw_evento_por_100k": 0.615818,
+      "valor_evento_cop_por_100k": 1748800.0
+    },
+    {
+      "participacion_pct": 45,
+      "respuesta": "alto",
+      "mw_evento_muestra": 0.000152,
+      "mw_evento_por_100k": 0.692795,
+      "valor_evento_cop_por_100k": 1967401.0
+    },
+    {
+      "participacion_pct": 50,
+      "respuesta": "alto",
+      "mw_evento_muestra": 0.000169,
+      "mw_evento_por_100k": 0.769773,
+      "valor_evento_cop_por_100k": 2186001.0
+    },
+    {
+      "participacion_pct": 55,
+      "respuesta": "alto",
+      "mw_evento_muestra": 0.000186,
+      "mw_evento_por_100k": 0.84675,
+      "valor_evento_cop_por_100k": 2404601.0
+    },
+    {
+      "participacion_pct": 60,
+      "respuesta": "alto",
+      "mw_evento_muestra": 0.000203,
+      "mw_evento_por_100k": 0.923727,
+      "valor_evento_cop_por_100k": 2623201.0
+    },
+    {
+      "participacion_pct": 65,
+      "respuesta": "alto",
+      "mw_evento_muestra": 0.00022,
+      "mw_evento_por_100k": 1.000705,
+      "valor_evento_cop_por_100k": 2841801.0
+    },
+    {
+      "participacion_pct": 70,
+      "respuesta": "alto",
+      "mw_evento_muestra": 0.000237,
+      "mw_evento_por_100k": 1.077682,
+      "valor_evento_cop_por_100k": 3060401.0
+    },
+    {
+      "participacion_pct": 75,
+      "respuesta": "alto",
+      "mw_evento_muestra": 0.000254,
+      "mw_evento_por_100k": 1.154659,
+      "valor_evento_cop_por_100k": 3279001.0
+    },
+    {
+      "participacion_pct": 80,
+      "respuesta": "alto",
+      "mw_evento_muestra": 0.000271,
+      "mw_evento_por_100k": 1.231636,
+      "valor_evento_cop_por_100k": 3497601.0
+    },
+    {
+      "participacion_pct": 85,
+      "respuesta": "alto",
+      "mw_evento_muestra": 0.000288,
+      "mw_evento_por_100k": 1.308614,
+      "valor_evento_cop_por_100k": 3716201.0
+    },
+    {
+      "participacion_pct": 90,
+      "respuesta": "alto",
+      "mw_evento_muestra": 0.000305,
+      "mw_evento_por_100k": 1.385591,
+      "valor_evento_cop_por_100k": 3934801.0
+    },
+    {
+      "participacion_pct": 95,
+      "respuesta": "alto",
+      "mw_evento_muestra": 0.000322,
+      "mw_evento_por_100k": 1.462568,
+      "valor_evento_cop_por_100k": 4153401.0
+    },
+    {
+      "participacion_pct": 100,
+      "respuesta": "alto",
+      "mw_evento_muestra": 0.000339,
+      "mw_evento_por_100k": 1.539545,
+      "valor_evento_cop_por_100k": 4372001.0
+    }
+  ],
+  "aporte_por_producto": [
+    {
+      "codigo": "EFICIENCIA",
+      "subproducto": null,
+      "nombre_display": "EFICIENCIA · Diagnóstico Energético",
+      "tipo_impacto": "estructural",
+      "hogares_objetivo_n": 14,
+      "gwh_por_100k": {
+        "bajo": 0.043471,
+        "base": 0.129199,
+        "alto": 0.384261
+      },
+      "mw_por_100k": {
+        "bajo": 0.018157,
+        "base": 0.054002,
+        "alto": 0.160556
+      }
+    },
+    {
+      "codigo": "EPM_A_TU_PUERTA",
+      "subproducto": "RECAMBIO_EFICIENTE",
+      "nombre_display": "EPM_A_TU_PUERTA · Recambio Eficiente (Nevera A)",
+      "tipo_impacto": "estructural",
+      "hogares_objetivo_n": 9,
+      "gwh_por_100k": {
+        "bajo": 0.173857,
+        "base": 0.360969,
+        "alto": 0.723567
+      },
+      "mw_por_100k": {
+        "bajo": 0.048294,
+        "base": 0.100269,
+        "alto": 0.200991
+      }
+    },
+    {
+      "codigo": "EPM_A_TU_PUERTA",
+      "subproducto": "MANTENIMIENTO_REACTIVA",
+      "nombre_display": "EPM_A_TU_PUERTA · Corrección Reactiva",
+      "tipo_impacto": "estructural",
+      "hogares_objetivo_n": 2,
+      "gwh_por_100k": {
+        "bajo": 0.0,
+        "base": 0.0,
+        "alto": 0.0
+      },
+      "mw_por_100k": {
+        "bajo": 0.0,
+        "base": 0.0,
+        "alto": 0.0
+      }
+    },
+    {
+      "codigo": "SOLAR_COMUNITARIA",
+      "subproducto": "CENTRAL_VIRTUAL",
+      "nombre_display": "SOLAR_COMUNITARIA · Pico Cero EPM (Central Virtual)",
+      "tipo_impacto": "evento",
+      "hogares_objetivo_n": 7,
+      "gwh_por_100k": {
+        "bajo": 0.0,
+        "base": 0.0,
+        "alto": 0.0
+      },
+      "mw_por_100k": {
+        "bajo": 0.038489,
+        "base": 0.115466,
+        "alto": 0.307909
+      }
+    },
+    {
+      "codigo": "SOLAR_BATERIAS",
+      "subproducto": null,
+      "nombre_display": "SOLAR_BATERIAS · Paneles + Baterías",
+      "tipo_impacto": "estructural",
+      "hogares_objetivo_n": 1,
+      "gwh_por_100k": {
+        "bajo": 0.073132,
+        "base": 0.146263,
+        "alto": 0.292527
+      },
+      "mw_por_100k": {
+        "bajo": 0.195341,
+        "base": 0.390682,
+        "alto": 0.781364
+      }
+    },
+    {
+      "codigo": "PREPAGO",
+      "subproducto": null,
+      "nombre_display": "PREPAGO · Energía Prepago",
+      "tipo_impacto": "estructural",
+      "hogares_objetivo_n": 9,
+      "gwh_por_100k": {
+        "bajo": 0.092461,
+        "base": 0.264174,
+        "alto": 0.739688
+      },
+      "mw_por_100k": {
+        "bajo": 0.041394,
+        "base": 0.118268,
+        "alto": 0.331151
+      }
+    }
+  ]
+}
