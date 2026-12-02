@@ -3,10 +3,10 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from contract.schemas import Artefactos, Hogar
-from dashboard.estilo import CAPAS, EMOJI_SEMAFORO, INYECCION, REFERENCIA, numero
+from dashboard.estilo import CAPAS, INYECCION, PRIMARIO, REFERENCIA, SEMAFORO, numero
 
 NOMBRES_CAPAS = {"permanente": "Permanente", "alta_potencia": "Alta potencia", "motores": "Motores", "resto": "Resto"}
-HORAS = list(range(24))
+HORAS = [f"{h:02d}:00" for h in range(24)]
 
 
 def _selector(artefactos: Artefactos) -> Hogar:
@@ -17,18 +17,29 @@ def _selector(artefactos: Artefactos) -> Hogar:
     return hogares[st.session_state["hogar"]]
 
 
+def _recuadro(titulo: str, valor_html: str, nota: str) -> None:
+    st.markdown(
+        f"<div style='font-size:0.875rem;opacity:0.7'>{titulo}</div>"
+        f"<div style='font-size:2.1rem;font-weight:600;line-height:1.3'>{valor_html}</div>",
+        unsafe_allow_html=True,
+    )
+    st.caption(nota)
+
+
 def _cabecera(h: Hogar, n_hogares: int) -> None:
     """b. ICE y ranking, segmento y tercil, y semáforo final con su motivo."""
+    color = SEMAFORO[h.semaforo.final]
+    circulo = (f"<span style='display:inline-block;width:0.8em;height:0.8em;border-radius:50%;"
+               f"background:{color};margin-right:0.35em;vertical-align:middle'></span>")
     c1, c2, c3 = st.columns(3)
     with c1.container(border=True):
-        st.metric("ICE", numero(h.ice.total, 1))
-        st.caption(f"Ranking {h.ice.ranking} de {n_hogares}")
+        _recuadro("ICE", f"<span style='color:{PRIMARIO}'>{numero(h.ice.total, 1)}</span>",
+                  f"Ranking {h.ice.ranking} de {n_hogares}")
     with c2.container(border=True):
-        st.metric("Segmento", f"{h.segmento.id} · {h.segmento.nombre}")
-        st.caption(f"Tercil de consumo: {h.segmento.tercil_consumo}")
+        _recuadro("Segmento", f"{h.segmento.id} · {h.segmento.nombre}",
+                  f"Tercil de consumo: {h.segmento.tercil_consumo}")
     with c3.container(border=True):
-        st.metric("Semáforo", f"{EMOJI_SEMAFORO[h.semaforo.final]} {h.semaforo.final}")
-        st.caption(f"Motivo: {h.semaforo.motivo}")
+        _recuadro("Semáforo", f"{circulo}{h.semaforo.final.capitalize()}", f"Motivo: {h.semaforo.motivo}")
 
 
 def _curva_24h(h: Hogar, artefactos: Artefactos) -> go.Figure:
@@ -44,13 +55,14 @@ def _curva_24h(h: Hogar, artefactos: Artefactos) -> go.Figure:
         fig.add_trace(go.Scatter(x=HORAS, y=perfil.inyeccion, name="Inyección", mode="lines",
                                  line={"color": INYECCION, "width": 2, "dash": "dash"}))
     ref = artefactos.segmentos.curva_referencia_reto
-    fig.add_trace(go.Scatter(x=[ref.valle.hora, ref.pico.hora], y=[ref.valle.kwh, ref.pico.kwh],
-                             name="Referencia del reto", mode="markers",
-                             marker={"color": REFERENCIA, "size": 11, "symbol": "diamond"}))
-    fig.add_vrect(x0=18, x1=21, fillcolor=REFERENCIA, opacity=0.12, line_width=0)
+    fig.add_trace(go.Scatter(x=[HORAS[ref.valle.hora], HORAS[ref.pico.hora]], y=[ref.valle.kwh, ref.pico.kwh],
+                             name="Referencia del reto (hogar típico)", mode="markers",
+                             marker={"color": REFERENCIA, "size": 15, "symbol": "diamond"}))
+    # Franja de punta 18–21 h (horas 18, 19 y 20) en el amarillo de la paleta, muy transparente.
+    fig.add_vrect(x0=17.5, x1=20.5, fillcolor=SEMAFORO["amarillo"], opacity=0.18, line_width=0, layer="below")
     fig.update_layout(xaxis_title="Hora del día", yaxis_title="kWh promedio", hovermode="x unified",
-                      legend={"orientation": "h", "y": -0.2}, margin={"t": 30})
-    fig.update_xaxes(dtick=2, range=[-0.5, 23.5])
+                      legend={"orientation": "h", "y": -0.25}, margin={"t": 30})
+    fig.update_xaxes(type="category", tickvals=HORAS[::2])
     return fig
 
 
