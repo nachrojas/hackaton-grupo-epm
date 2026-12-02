@@ -1156,14 +1156,14 @@ h. **Calidad:** `cobertura_18m_pct`, `huecos_internos_pct` (0,0 %), error de con
   - `__init__.py` vacíos en `contract/`, `src/icemeta/`, `dashboard/`, `dashboard/vistas/` y `entrega/`, y `contract/parametros.py` solo con `repo_root()` (§4.2), para que T1.1 lo use desde el inicio; Henry lo completa en T0.5;
   - `.gitkeep` en `artifacts/mock/` y `artifacts/real/`, y la carpeta `tests/`;
   - docs/02 con el parche y docs/03.
-- [ ] **T0.2 [Henry]** Revisar y aprobar el PR de T0.1 (≤ 15 min).
+- [x] **T0.2 [Henry]** Revisar y aprobar el PR de T0.1 (≤ 15 min).
 - [x] **T0.3 [Ignacio]** Mergear T0.1 en `dev` y actualizar `main` (`dev → main`, cerrando también PR #1 para que Claude Project sincronice `docs/02` y `docs/03` desde hoy); crear `feat/pipeline-ice` desde `dev`; instalar el entorno (§4.1); confirmar con `git status` que `data/` no aparece.
-- [ ] **T0.4 [Henry]** Crear `feat/dashboard` desde `dev`; instalar el entorno; verificar `python -c "import icemeta, contract, entrega"`.
-- [ ] **T0.5 [Henry]** Completar `contract/parametros.py` sobre el archivo existente de T0.1, conservando `repo_root()`, con §6.2.1 y la tabla de §6.1; y crear `contract/schemas.py` (§6.2–6.7).
-- [ ] **T0.6 [Henry]** `contract/reglas.py` (§6.8) + `tests/test_reglas.py`, con casos borde: τ exacto, `mm` nulo, empates en umbrales y combinaciones inválidas.
-- [ ] **T0.7 [Henry]** `contract/mock.py` (§6.10); generar y commitear `artifacts/mock/`.
-- [ ] **T0.8 [Henry]** `contract/validate.py` (§6.9) + `tests/test_contract.py`: el mock pasa A + B y un mock alterado falla B.2, B.4 y C.2.
-- [ ] **T0.9 [Henry]** PR `feat/dashboard → dev`: `feat(contract): contrato v1.0.0, reglas y mocks`.
+- [x] **T0.4 [Henry]** Crear `feat/dashboard` desde `dev`; instalar el entorno; verificar `python -c "import icemeta, contract, entrega"`.
+- [x] **T0.5 [Henry]** Completar `contract/parametros.py` sobre el archivo existente de T0.1, conservando `repo_root()`, con §6.2.1 y la tabla de §6.1; y crear `contract/schemas.py` (§6.2–6.7).
+- [x] **T0.6 [Henry]** `contract/reglas.py` (§6.8) + `tests/test_reglas.py`, con casos borde: τ exacto, `mm` nulo, empates en umbrales y combinaciones inválidas.
+- [x] **T0.7 [Henry]** `contract/mock.py` (§6.10); generar y commitear `artifacts/mock/`.
+- [x] **T0.8 [Henry]** `contract/validate.py` (§6.9) + `tests/test_contract.py`: el mock pasa A + B y un mock alterado falla B.2, B.4 y C.2.
+- [x] **T0.9 [Henry]** PR `feat/dashboard → dev`: `feat(contract): contrato v1.0.0, reglas y mocks`.
 - [ ] **T0.10 [Ignacio]** Revisar y mergear T0.9; `git merge dev` en `feat/pipeline-ice`.
 
 ### Bloque 1 · v0.2.0 (mar 1 dic · meta 23:00 / 21:00)
