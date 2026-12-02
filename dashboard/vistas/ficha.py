@@ -65,12 +65,14 @@ def _curva_24h(h: Hogar, artefactos: Artefactos) -> go.Figure:
     punta = artefactos.manifest.parametros.ventanas.punta
     inicio, fin = min(punta), max(punta) + 1
     fig.add_vrect(x0=min(punta) - 0.5, x1=max(punta) + 0.5, fillcolor=AMARILLO_PUNTA, opacity=0.18, line_width=0,
-                  layer="below", annotation_text=f"<b>Horario punta · {inicio:02d}:00–{fin:02d}:00</b>",
-                  annotation_position="top",
-                  annotation_font={"size": 12, "color": "black"}, annotation_bgcolor="#FEFCE8",
-                  annotation_bordercolor=AMARILLO_PUNTA, annotation_borderwidth=1.5, annotation_borderpad=4)
+                  layer="below")
+    # Rótulo fuera del área de datos (encima del borde superior): nunca tapa el total ni la referencia.
+    fig.add_annotation(x=(min(punta) + max(punta)) / 2, xref="x", y=1, yref="paper", yanchor="bottom",
+                       text=f"<b>Horario punta · {inicio:02d}:00–{fin:02d}:00</b>", showarrow=False,
+                       font={"size": 12, "color": "black"}, bgcolor="#FEFCE8",
+                       bordercolor=AMARILLO_PUNTA, borderwidth=1.5, borderpad=4)
     fig.update_layout(xaxis_title="Hora del día", yaxis_title="kWh promedio", hovermode="x unified", height=380,
-                      legend={"orientation": "h", "y": -0.3, "traceorder": "normal"}, margin={"t": 30})
+                      legend={"orientation": "h", "y": -0.3, "traceorder": "normal"}, margin={"t": 40})
     fig.update_xaxes(type="category", tickvals=HORAS[::2])
     fig.update_yaxes(dtick=0.1)  # marcas cada 0,1 para leer la referencia (0,12 y 0,30)
     return fig
