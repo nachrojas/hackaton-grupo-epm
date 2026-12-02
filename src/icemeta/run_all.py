@@ -8,6 +8,7 @@ tiempos y métricas agregadas, nunca datos crudos ni secretos (§4.5).
 """
 
 import argparse
+import dataclasses
 import importlib
 import importlib.util
 import logging
@@ -104,21 +105,24 @@ def _fijar_semilla(seed: int) -> None:
     np.random.seed(seed)
 
 
+def _guardar_interim(cfg: Config, nombre: str, tabla: Any) -> None:
+    """Las etapas son puras: el orquestador guarda sus tablas en artifacts/interim/ (§7.0)."""
+    tabla.to_parquet(cfg.interim_dir / f"{nombre}.parquet", index=False)
+
+
+def _resumen(metricas: dict[str, Any]) -> str:
+    return ", ".join(f"{k}={round(v, 4) if isinstance(v, float) else v}" for k, v in metricas.items())
+
+
 # ------------------------------------------------------------ etapas (firmas de §7.0)
 
 
 def _etl(e: Estado, cfg: Config, modo: str) -> None:
     datos = _atributo("etl", "cargar")(cfg.data_dir)
     e["datos"] = datos
-    # La etapa es pura: el orquestador guarda sus tablas intermedias (§7.1, punto 13).
-    for nombre in _atributo("etl", "TABLAS_INTERIM"):
-        getattr(datos, nombre).to_parquet(cfg.interim_dir / f"{nombre}.parquet", index=False)
-    metricas = getattr(datos, "validacion", {}).get("etl", {})
-    if metricas:
-        log.info(
-            "ETL: %s",
-            ", ".join(f"{k}={round(v, 4) if isinstance(v, float) else v}" for k, v in metricas.items()),
-        )
+    for nombre in _atributo("etl", "TABLAS_INTERIM"):  # §7.1, punto 13
+        _guardar_interim(cfg, nombre, getattr(datos, nombre))
+    log.info("ETL: %s", _resumen(datos.validacion["etl"]))
 
 
 def _ciclos(e: Estado, cfg: Config, modo: str) -> None:
@@ -126,6 +130,9 @@ def _ciclos(e: Estado, cfg: Config, modo: str) -> None:
     conciliar = _atributo("ciclos", "conciliar")
     e["ciclos"] = construir(e["datos"], e["p"])
     e["reporte_ciclos"] = conciliar(e["ciclos"], e["datos"], e["p"])
+    _guardar_interim(cfg, "ciclos", e["ciclos"].tabla)
+    # §7.2: L* y conciliación, solo agregados.
+    log.info("Conciliación: %s", _resumen(dataclasses.asdict(e["reporte_ciclos"])))
 
 
 def _nilm(e: Estado, cfg: Config, modo: str) -> None:

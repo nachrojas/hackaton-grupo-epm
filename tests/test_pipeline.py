@@ -1,24 +1,29 @@
-"""Pruebas del pipeline: configuración y orquestador (T1.1, docs/03 §4.2 y §7.0) y ETL (T1.2, §7.1).
+"""Pruebas del pipeline: configuración y orquestador (T1.1, docs/03 §4.2 y §7.0),
+ETL (T1.2, §7.1) y ciclos (T1.3, §7.2).
 
 Todas las escrituras van a carpetas temporales. Las pruebas del orquestador
-simulan las etapas con módulos falsos y las de la ETL usan datos sintéticos
-inventados. Solo `test_etl_datos_reales_cumple_t12` lee data/ y únicamente
-compara agregados; se omite si los CSV no están (solo existen en el equipo de Ignacio).
+simulan las etapas con módulos falsos y las de ETL y ciclos usan datos
+sintéticos inventados. Solo las pruebas con el fixture `datos_reales` leen
+data/ y únicamente comparan agregados; se omiten si los CSV no están (solo
+existen en el equipo de Ignacio).
 """
 
 import csv
+import logging
 import os
 import random
 import subprocess
 import sys
 import types
-from dataclasses import FrozenInstanceError
+from dataclasses import FrozenInstanceError, asdict, dataclass, fields
 
+import numpy as np
 import pandas as pd
 import pytest
 
 import contract.parametros
 from contract.parametros import repo_root
+from icemeta import ciclos as ciclos_mod
 from icemeta import config as config_mod
 from icemeta import etl, run_all
 from icemeta.config import Config, cargar_config
@@ -166,6 +171,30 @@ LLAMADAS_HASTA = {
 }
 
 
+@dataclass
+class _ReporteFalso:
+    """Doble de ReporteCiclos: run_all lo registra con dataclasses.asdict."""
+
+    desfase_L_dias: int = 2
+    error_mediano_pct: float = 3.14159
+
+
+class _TablaFalsa:
+    """Doble de DataFrame: anota dónde lo guardaría run_all."""
+
+    def __init__(self):
+        self.guardada = []
+
+    def to_parquet(self, ruta, index=True):
+        self.guardada.append((ruta, index))
+
+
+# Lo que run_all lee de las etapas etl y ciclos; el resto de etapas devuelve textos.
+DATOS_FALSOS = types.SimpleNamespace(validacion={"etl": {"horas_n": 1}})
+CICLOS_FALSOS = types.SimpleNamespace(tabla=types.SimpleNamespace(to_parquet=lambda ruta, index=True: None))
+REPORTE_FALSO = _ReporteFalso()
+
+
 def _instalar_etapas_falsas(monkeypatch) -> dict[str, tuple]:
     """Registra módulos `icemeta.<etapa>` falsos que anotan sus argumentos en orden."""
     llamadas: dict[str, tuple] = {}
@@ -178,10 +207,10 @@ def _instalar_etapas_falsas(monkeypatch) -> dict[str, tuple]:
         return funcion
 
     modulos = {
-        "etl": {"cargar": falsa("etl.cargar", "DATOS"), "TABLAS_INTERIM": ()},
+        "etl": {"cargar": falsa("etl.cargar", DATOS_FALSOS), "TABLAS_INTERIM": ()},
         "ciclos": {
-            "construir": falsa("ciclos.construir", "CICLOS"),
-            "conciliar": falsa("ciclos.conciliar", "REPORTE"),
+            "construir": falsa("ciclos.construir", CICLOS_FALSOS),
+            "conciliar": falsa("ciclos.conciliar", REPORTE_FALSO),
         },
         "nilm": {"descomponer": falsa("nilm.descomponer", "CAPAS")},
         "perfiles": {"segmentar": falsa("perfiles.segmentar", "PERFILES")},
@@ -228,21 +257,22 @@ def test_cableado_completo_segun_firmas_de_7_0(monkeypatch, cfg, parcial, modo):
     llamadas = _instalar_etapas_falsas(monkeypatch)
     estado = run_all.ejecutar(hasta="export", parcial=parcial, config=cfg)
 
+    datos, ciclos = DATOS_FALSOS, CICLOS_FALSOS
     assert tuple(llamadas) == ORDEN_LLAMADAS
     assert llamadas["etl.cargar"] == (cfg.data_dir,)
-    assert llamadas["ciclos.construir"] == ("DATOS", "P")
-    assert llamadas["ciclos.conciliar"] == ("CICLOS", "DATOS", "P")
-    assert llamadas["nilm.descomponer"] == ("DATOS", "P")
-    assert llamadas["perfiles.segmentar"] == ("DATOS", "CAPAS", "P")
-    assert llamadas["linea_base.calcular"] == ("DATOS", "CAPAS", "P")
-    assert llamadas["meta_creg.calcular"] == ("DATOS", "CICLOS", "P")
-    assert llamadas["mora.modelar"] == ("DATOS", "P")
+    assert llamadas["ciclos.construir"] == (datos, "P")
+    assert llamadas["ciclos.conciliar"] == (ciclos, datos, "P")
+    assert llamadas["nilm.descomponer"] == (datos, "P")
+    assert llamadas["perfiles.segmentar"] == (datos, "CAPAS", "P")
+    assert llamadas["linea_base.calcular"] == (datos, "CAPAS", "P")
+    assert llamadas["meta_creg.calcular"] == (datos, ciclos, "P")
+    assert llamadas["mora.modelar"] == (datos, "P")
     assert llamadas["ice.calcular"] == ("CAPAS", "PERFILES", "METAS", "MORA", "P")
     assert llamadas["recomendador.recomendar"] == (
-        "DATOS", "CAPAS", "PERFILES", "LINEA_BASE", "METAS", "MORA", "INDICES", "P",
+        datos, "CAPAS", "PERFILES", "LINEA_BASE", "METAS", "MORA", "INDICES", "P",
     )
     assert llamadas["export.construir_hogares"] == (
-        "DATOS", "CAPAS", "PERFILES", "LINEA_BASE", "METAS", "MORA", "INDICES", "PLANES", "P",
+        datos, "CAPAS", "PERFILES", "LINEA_BASE", "METAS", "MORA", "INDICES", "PLANES", "P",
     )
     assert llamadas["kpis.calcular"] == ("HOGARES", "P")
 
@@ -250,9 +280,9 @@ def test_cableado_completo_segun_firmas_de_7_0(monkeypatch, cfg, parcial, modo):
     assert out_dir == cfg.real_dir
     assert modo_recibido == modo
     assert resultados == {
-        "datos": "DATOS",
-        "ciclos": "CICLOS",
-        "reporte_ciclos": "REPORTE",
+        "datos": datos,
+        "ciclos": ciclos,
+        "reporte_ciclos": REPORTE_FALSO,
         "capas": "CAPAS",
         "perfiles": "PERFILES",
         "linea_base": "LINEA_BASE",
@@ -304,7 +334,7 @@ def test_cli_etapa_no_implementada_sale_con_codigo_1(monkeypatch, cfg, caplog):
 def test_hasta_etl_no_necesita_parametros_de_t05(monkeypatch, cfg):
     _instalar_etapas_falsas(monkeypatch)
     monkeypatch.delattr(contract.parametros, "parametros_por_defecto", raising=False)
-    assert run_all.ejecutar(hasta="etl", config=cfg) == {"datos": "DATOS"}
+    assert run_all.ejecutar(hasta="etl", config=cfg) == {"datos": DATOS_FALSOS}
 
 
 def test_sin_parametros_de_t05_falla_claro_antes_de_correr(monkeypatch, cfg):
@@ -316,7 +346,6 @@ def test_sin_parametros_de_t05_falla_claro_antes_de_correr(monkeypatch, cfg):
 
 
 def test_fija_la_semilla_global(monkeypatch, cfg):
-    np = pytest.importorskip("numpy")
     _instalar_etapas_falsas(monkeypatch)
     run_all.ejecutar(hasta="etl", config=cfg)
     assert random.random() == random.Random(123).random()
@@ -618,3 +647,274 @@ def test_etl_datos_reales_cumple_t12(datos_reales):
     assert hogares_n == 22
 
 
+# ------------------------------------------------------------------------- ciclos.py
+
+INICIO = pd.Timestamp("2025-01-01")
+
+
+def _serie_diaria(semilla, dias=160, inicio=INICIO):
+    """kWh por día inventados (no son datos de EPM)."""
+    valores = np.random.default_rng(semilla).uniform(5.0, 15.0, dias)
+    return pd.Series(valores, index=pd.date_range(inicio, periods=dias, freq="D"))
+
+
+def _horario(id_service, diaria):
+    """Consumo horario con las columnas que deja la ETL: cada día repartido en 24 horas."""
+    horas = pd.date_range(diaria.index[0], periods=24 * len(diaria), freq="h")
+    consumos = pd.DataFrame(
+        {"id_service": id_service, "date": horas, "cons": np.repeat(diaria.to_numpy() / 24.0, 24)}
+    )
+    consumos["fecha"] = consumos["date"].dt.normalize()
+    consumos["dia_completo"] = True
+    return consumos
+
+
+def _kwh_ventana(diaria, previa, fecha, L):
+    """Σ kWh de los días en (previa − L, fecha − L]."""
+    desde = pd.Timestamp(previa) - pd.Timedelta(days=L - 1)
+    hasta = pd.Timestamp(fecha) - pd.Timedelta(days=L)
+    return float(diaria.loc[desde:hasta].sum())
+
+
+class _Facturacion:
+    """Facturas y conceptos sintéticos con las columnas que deja la ETL."""
+
+    def __init__(self):
+        self.facturas, self.conceptos = [], []
+
+    def factura(self, id_service, fecha, kwh=None, valida=True):
+        id_factura = len(self.facturas)
+        self.facturas.append(
+            {"id_factura": id_factura, "id_service": id_service, "date": pd.Timestamp(fecha), "valida": valida}
+        )
+        if kwh is not None:
+            self.item(id_factura, id_service, "Energía activa", kwh, 800.0, kwh * 800.0)
+        return id_factura
+
+    def item(self, id_factura, id_service, concepto, quantity, unit_value, total):
+        self.conceptos.append(
+            {"id_factura": id_factura, "id_service": id_service, "concept": concepto,
+             "quantity": quantity, "unit_value": unit_value, "total": total}
+        )
+
+    def datos(self, *consumos):
+        return etl.Datos(
+            consumos=pd.concat(consumos, ignore_index=True),
+            facturas=pd.DataFrame(self.facturas),
+            conceptos=pd.DataFrame(self.conceptos),
+            pagos=pd.DataFrame(),
+            calidad=pd.DataFrame(),
+            validacion={},
+        )
+
+
+def _escenario_ciclos():
+    """H01: serie completa y facturas cada 30 días que cuadran con la AMI en L = 3.
+
+    H02: serie desde el 2025-02-24; su primer ciclo nunca está cubierto y el segundo
+    solo con L ≤ 6, así que queda fuera del conjunto común aunque se cubra en L*.
+    """
+    h01 = _serie_diaria(1)
+    h02 = _serie_diaria(2, dias=106, inicio=pd.Timestamp("2025-02-24"))
+    f = _Facturacion()
+    fechas = ["2025-02-15", "2025-03-17", "2025-04-16", "2025-05-16"]  # ids 0–3
+    f.factura("H01", fechas[0], kwh=300.0)
+    for previa, fecha in zip(fechas, fechas[1:]):
+        f.factura("H01", fecha, kwh=_kwh_ventana(h01, previa, fecha, 3))
+    f.factura("H01", "2025-04-01", kwh=999.0, valida=False)  # id 4, Cancelada: no forma ciclo
+    for concepto, total in [
+        ("Ajuste energía activa", 40000.0),  # no suma kWh facturados
+        ("Subsidios", -10000.0),
+        ("Intereses mora", 1500.0),
+        ("Contribución", 2000.0),
+        ("Energía reactiva en exceso", 300.0),
+        ("Energía reactiva en exceso", 200.0),
+    ]:
+        f.item(1, "H01", concepto, 50.0, total / 50.0, total)
+
+    fechas = ["2025-02-10", "2025-03-01", "2025-03-31", "2025-04-30"]  # ids 5–8
+    f.factura("H02", fechas[0], kwh=300.0)
+    f.factura("H02", fechas[1], kwh=300.0)
+    for previa, fecha in zip(fechas[1:], fechas[2:]):
+        f.factura("H02", fecha, kwh=_kwh_ventana(h02, previa, fecha, 3))
+    return f.datos(_horario("H01", h01), _horario("H02", h02)), h01
+
+
+def test_ciclos_elige_L_y_concilia_sobre_el_conjunto_comun():
+    datos, _ = _escenario_ciclos()
+    resultado = ciclos_mod.construir(datos, None)
+    t = resultado.tabla
+    assert resultado.desfase_L_dias == 3
+    assert t["id_factura"].tolist() == [1, 2, 3, 6, 7, 8]
+    assert t["dias_ciclo"].tolist() == [30, 30, 30, 19, 30, 30]
+    assert t["en_conjunto_comun"].tolist() == [True, True, True, False, False, True]
+    assert t["fuera_de_cobertura"].tolist() == [False, False, False, True, False, False]
+    assert t["error_pct"].isna().tolist() == [False, False, False, True, False, False]
+    assert t["error_pct"].abs().max() < 1e-9
+    assert (t.loc[0, "inicio_ventana"], t.loc[0, "fin_ventana"]) == (
+        pd.Timestamp("2025-02-12"),
+        pd.Timestamp("2025-03-14"),
+    )
+    assert asdict(ciclos_mod.conciliar(resultado, datos, None)) == {
+        "desfase_L_dias": 3,
+        "ciclos_n": 4,
+        "error_mediano_pct": pytest.approx(0.0, abs=1e-9),
+        "pct_ciclos_bajo_5": 100.0,
+        "ciclos_fuera_n": 0,
+    }
+
+
+def test_ciclos_campos_por_ciclo():
+    datos, h01 = _escenario_ciclos()
+    fila = ciclos_mod.construir(datos, None).tabla.iloc[0]
+    kwh = _kwh_ventana(h01, "2025-02-15", "2025-03-17", 3)
+    assert fila["kwh_fact"] == pytest.approx(kwh)  # sin los 50 kWh del ajuste
+    assert fila["tarifa_cop_kwh"] == pytest.approx(800.0)
+    assert fila["subsidio_cop"] == -10000.0
+    assert fila["reactiva_exceso_cop"] == 500.0
+    assert fila["intereses_mora_cop"] == 1500.0
+    assert fila["contribucion_cop"] == 2000.0
+    assert fila["prop_subsidio"] == pytest.approx(10000.0 / (kwh * 800.0))
+
+
+def test_ciclos_empate_elige_el_menor_L_y_sin_energia_activa_no_concilia():
+    diaria = pd.Series(12.0, index=pd.date_range(INICIO, periods=160, freq="D"))  # 0,5 kWh/h exactos
+    f = _Facturacion()
+    for fecha in ["2025-02-15", "2025-03-17", "2025-04-16"]:
+        f.factura("H01", fecha, kwh=360.0)
+    f.factura("H01", "2025-05-16")  # sin Energía activa: kwh_fact = 0
+    resultado = ciclos_mod.construir(f.datos(_horario("H01", diaria)), None)
+    assert resultado.desfase_L_dias == 0
+    assert resultado.tabla["kwh_fact"].tolist() == [360.0, 360.0, 0.0]
+    assert resultado.tabla["en_conjunto_comun"].tolist() == [True, True, False]
+    assert ciclos_mod.conciliar(resultado, None, None).ciclos_n == 2
+
+
+def test_ciclos_sin_ciclos_conciliables_falla_con_mensaje_claro():
+    diaria = pd.Series(12.0, index=pd.date_range(INICIO, periods=10, freq="D"))
+    f = _Facturacion()
+    f.factura("H01", "2025-03-01", kwh=360.0)
+    f.factura("H01", "2025-03-31", kwh=360.0)
+    patron = r"Ningún ciclo.*ciclos: 1; con kwh_fact > 0: 1; con serie AMI completa en algún L: 0"
+    with pytest.raises(ciclos_mod.ErrorCiclos, match=patron):
+        ciclos_mod.construir(f.datos(_horario("H01", diaria)), None)
+
+
+def test_ciclos_L_se_elige_sobre_el_conjunto_comun():
+    """§7.2: cuatro ciclos difíciles (error −67 %) que solo se concilian con L ≤ 6 no
+    arrastran la elección de L. Con un conjunto distinto por L se elegiría un L > 6."""
+    h01 = _serie_diaria(1)
+    f = _Facturacion()
+    fechas = ["2025-02-15", "2025-03-17", "2025-04-16", "2025-05-16"]
+    f.factura("H01", fechas[0], kwh=300.0)
+    for previa, fecha in zip(fechas, fechas[1:]):
+        f.factura("H01", fecha, kwh=_kwh_ventana(h01, previa, fecha, 3))
+    consumos = [_horario("H01", h01)]
+    for semilla, hogar in enumerate(["H02", "H03", "H04", "H05"], start=2):
+        diaria = _serie_diaria(semilla, inicio=pd.Timestamp("2025-03-01"))
+        f.factura(hogar, "2025-03-06", kwh=300.0)  # ventana (03-06 − L, 04-05 − L]: cubierta si L ≤ 6
+        f.factura(hogar, "2025-04-05", kwh=3 * _kwh_ventana(diaria, "2025-03-06", "2025-04-05", 3))
+        consumos.append(_horario(hogar, diaria))
+    resultado = ciclos_mod.construir(f.datos(*consumos), None)
+    assert resultado.desfase_L_dias == 3
+    assert resultado.tabla["en_conjunto_comun"].tolist() == [True] * 3 + [False] * 4
+
+
+def test_ciclos_dia_incompleto_en_la_ventana_queda_fuera_de_cobertura():
+    """Un día sin sus 24 horas dentro de la ventana deja el ciclo sin conciliar (§7.1.11, §7.2)."""
+    diaria = pd.Series(12.0, index=pd.date_range(INICIO, periods=160, freq="D"))
+    dia = pd.Timestamp("2025-03-19")  # dentro de la ventana del 2.º ciclo con todo L ∈ {0…25}
+    consumos = _horario("H01", diaria)
+    consumos = consumos[consumos["date"] != dia + pd.Timedelta(hours=5)]  # le falta una hora
+    consumos.loc[consumos["fecha"] == dia, "dia_completo"] = False
+    f = _Facturacion()
+    for fecha in ["2025-02-15", "2025-03-17", "2025-04-16", "2025-05-16"]:
+        f.factura("H01", fecha, kwh=360.0)
+    tabla = ciclos_mod.construir(f.datos(consumos), None).tabla
+    assert tabla["fuera_de_cobertura"].tolist() == [False, True, False]
+    assert tabla["en_conjunto_comun"].tolist() == [True, False, True]
+
+
+def test_conceptos_de_ciclos_estan_en_el_vocabulario_del_etl():
+    """Los nombres que busca ciclos existen en el vocabulario de concepts que exige la ETL."""
+    assert {ciclos_mod.ENERGIA_ACTIVA, *ciclos_mod.CONCEPTOS_COP.values()} <= etl.CONCEPTOS_CONOCIDOS
+
+
+def test_repr_de_datos_y_ciclos_no_muestra_filas():
+    """Un assert de pytest o una celda del notebook que muestre Datos o Ciclos solo ve formas."""
+    datos, _ = _escenario_ciclos()
+    ciclos = ciclos_mod.construir(datos, None)
+    assert "consumos=(6384, 5)" in repr(datos)
+    assert repr(ciclos) == f"Ciclos(desfase_L_dias=3, tabla=(6, {len(ciclos_mod.COLUMNAS)}))"
+    for texto in (repr(datos), repr(ciclos)):
+        assert "H01" not in texto and "2025" not in texto
+
+
+def test_reporte_ciclos_tiene_los_campos_de_validacion():
+    assert [c.name for c in fields(ciclos_mod.ReporteCiclos)] == [
+        "desfase_L_dias",
+        "ciclos_n",
+        "error_mediano_pct",
+        "pct_ciclos_bajo_5",
+        "ciclos_fuera_n",
+    ]
+
+
+def test_run_all_guarda_ciclos_y_reporta_la_conciliacion(monkeypatch, cfg, caplog):
+    _instalar_etapas_falsas(monkeypatch)
+    tabla = _TablaFalsa()
+    modulo = sys.modules["icemeta.ciclos"]
+    modulo.construir = lambda datos, p: types.SimpleNamespace(tabla=tabla)
+    modulo.conciliar = lambda ciclos, datos, p: _ReporteFalso()
+    caplog.set_level(logging.INFO, logger="icemeta.run_all")
+    run_all.ejecutar(hasta="ciclos", config=cfg)
+    assert tabla.guardada == [(cfg.interim_dir / "ciclos.parquet", False)]
+    assert "Conciliación: desfase_L_dias=2, error_mediano_pct=3.1416" in caplog.text
+
+
+@pytest.mark.parametrize(
+    "construir, conciliar, error",
+    [
+        (lambda datos, p: types.SimpleNamespace(), lambda c, d, p: _ReporteFalso(), AttributeError),
+        (lambda datos, p: CICLOS_FALSOS, lambda c, d, p: {"desfase_L_dias": 2}, TypeError),
+    ],
+)
+def test_run_all_falla_si_ciclos_no_entrega_tabla_o_reporte(monkeypatch, cfg, construir, conciliar, error):
+    """Sin tabla o sin ReporteCiclos, run_all falla en vez de omitir el parquet o el log."""
+    _instalar_etapas_falsas(monkeypatch)
+    modulo = sys.modules["icemeta.ciclos"]
+    modulo.construir, modulo.conciliar = construir, conciliar
+    with pytest.raises(error):
+        run_all.ejecutar(hasta="ciclos", config=cfg)
+
+
+def test_run_all_hasta_ciclos_con_etapas_reales(monkeypatch, cfg, caplog):
+    """T1.1 + T1.2 + T1.3 de punta a punta con run_all, etl y ciclos reales y datos inventados."""
+    tablas = _tablas_sinteticas()
+    tablas["consumos.csv"] = _horas("H01", "2025-09-01 00:00", "2025-12-31 23:00")  # cubre el ciclo con todo L
+    cfg.data_dir.mkdir()
+    _escribir(cfg.data_dir, tablas)
+    monkeypatch.setattr(contract.parametros, "parametros_por_defecto", lambda: "P", raising=False)
+    caplog.set_level(logging.INFO, logger="icemeta.run_all")
+
+    estado = run_all.ejecutar(hasta="ciclos", config=cfg)
+
+    assert sorted(ruta.name for ruta in cfg.interim_dir.iterdir()) == [
+        "ciclos.parquet", "conceptos.parquet", "consumos.parquet", "facturas.parquet", "pagos.parquet",
+    ]
+    assert estado["reporte_ciclos"].ciclos_n == 1
+    assert "ETL: facturas_n=3," in caplog.text
+    assert "Conciliación: desfase_L_dias=" in caplog.text
+
+
+def test_ciclos_datos_reales(datos_reales):
+    """Conciliación con los datos reales: fija los agregados verificados (solo agregados).
+
+    El tamaño de la tabla se cuenta fuera del assert: si falla, pytest no imprime filas.
+    """
+    resultado = ciclos_mod.construir(datos_reales, None)
+    reporte = ciclos_mod.conciliar(resultado, datos_reales, None)
+    ciclos_n = len(resultado.tabla)
+    assert ciclos_n == 296  # 318 facturas válidas − la primera de cada hogar
+    assert (reporte.desfase_L_dias, reporte.ciclos_n, reporte.ciclos_fuera_n) == (13, 295, 212)
+    assert reporte.error_mediano_pct == pytest.approx(8.0665, abs=1e-3)
