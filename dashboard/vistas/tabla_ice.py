@@ -19,8 +19,8 @@ def _celda_semaforo(color: str, motivo: str) -> str:
     """Imagen SVG (data URI) con el círculo de la paleta y el texto «Color · motivo»."""
     svg = (
         "<svg xmlns='http://www.w3.org/2000/svg' width='170' height='28'>"
-        f"<circle cx='12' cy='14' r='8' fill='{SEMAFORO[color]}'/>"
-        "<text x='28' y='19' font-family='Source Sans Pro, Segoe UI, sans-serif' font-size='14' fill='#31333F'>"
+        f"<circle cx='11' cy='14' r='6.5' fill='{SEMAFORO[color]}'/>"
+        "<text x='25' y='19' font-family='Source Sans Pro, Segoe UI, sans-serif' font-size='14' fill='#31333F'>"
         f"{color.capitalize()} · {motivo}</text></svg>"
     )
     return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
@@ -47,8 +47,10 @@ def _tabla(artefactos: Artefactos) -> pd.DataFrame:
 def render(artefactos: Artefactos) -> None:
     st.header("Tabla del ICE")
     num = st.column_config.NumberColumn
+    # ICE en negrita para que sea lo que más destaque de la fila.
+    tabla = _tabla(artefactos).style.set_properties(subset=["ice"], **{"font-weight": "bold"})
     st.dataframe(
-        _tabla(artefactos),
+        tabla,
         hide_index=True,
         width="stretch",
         column_config={
@@ -68,8 +70,9 @@ def render(artefactos: Artefactos) -> None:
         },
     )
     st.download_button(
-        "Descargar ice_tabla.csv (escenario base)",
+        "Descargar CSV",
         data=(carga.carpeta(artefactos) / "ice_tabla.csv").read_bytes(),
         file_name="ice_tabla.csv",
         mime="text/csv",
+        icon=":material/download:",
     )

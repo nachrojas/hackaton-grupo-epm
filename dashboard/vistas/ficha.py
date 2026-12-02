@@ -7,7 +7,7 @@ from dashboard.estilo import CAPAS, INYECCION, PRIMARIO, REFERENCIA, SEMAFORO, n
 
 NOMBRES_CAPAS = {"permanente": "Permanente", "alta_potencia": "Alta potencia", "motores": "Motores", "resto": "Resto"}
 HORAS = [f"{h:02d}:00" for h in range(24)]
-AMARILLO_PUNTA = "#EAB308"  # la guía no fija el color de la franja (§8.5 c); elegido por Henry
+AMARILLO_PUNTA = SEMAFORO["amarillo"]  # mismo amarillo del semáforo (elegido por Henry)
 
 
 def _selector(artefactos: Artefactos) -> Hogar:

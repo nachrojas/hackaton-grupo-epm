@@ -11,7 +11,8 @@ CAPAS = {
     "resto": "#72B7B2",
 }
 INYECCION = "#54A24B"
-SEMAFORO = {"verde": "#2E7D32", "amarillo": "#F9A825", "rojo": "#C62828"}
+# Amarillo #EAB308 en vez del #F9A825 de §8.7 (decisión de Henry, responsable visual: menos naranja).
+SEMAFORO = {"verde": "#2E7D32", "amarillo": "#EAB308", "rojo": "#C62828"}
 REFERENCIA = "#6B7280"
 
 def numero(x: float, decimales: int | None = None) -> str:
