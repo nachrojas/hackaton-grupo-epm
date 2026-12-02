@@ -1157,7 +1157,7 @@ h. **Calidad:** `cobertura_18m_pct`, `huecos_internos_pct` (0,0 %), error de con
   - `.gitkeep` en `artifacts/mock/` y `artifacts/real/`, y la carpeta `tests/`;
   - docs/02 con el parche y docs/03.
 - [ ] **T0.2 [Henry]** Revisar y aprobar el PR de T0.1 (≤ 15 min).
-- [ ] **T0.3 [Ignacio]** Mergear T0.1 en `dev` y actualizar `main` (`dev → main`, cerrando también PR #1 para que Claude Project sincronice `docs/02` y `docs/03` desde hoy); crear `feat/pipeline-ice` desde `dev`; instalar el entorno (§4.1); confirmar con `git status` que `data/` no aparece.
+- [x] **T0.3 [Ignacio]** Mergear T0.1 en `dev` y actualizar `main` (`dev → main`, cerrando también PR #1 para que Claude Project sincronice `docs/02` y `docs/03` desde hoy); crear `feat/pipeline-ice` desde `dev`; instalar el entorno (§4.1); confirmar con `git status` que `data/` no aparece.
 - [ ] **T0.4 [Henry]** Crear `feat/dashboard` desde `dev`; instalar el entorno; verificar `python -c "import icemeta, contract, entrega"`.
 - [ ] **T0.5 [Henry]** Completar `contract/parametros.py` sobre el archivo existente de T0.1, conservando `repo_root()`, con §6.2.1 y la tabla de §6.1; y crear `contract/schemas.py` (§6.2–6.7).
 - [ ] **T0.6 [Henry]** `contract/reglas.py` (§6.8) + `tests/test_reglas.py`, con casos borde: τ exacto, `mm` nulo, empates en umbrales y combinaciones inválidas.
@@ -1167,9 +1167,9 @@ h. **Calidad:** `cobertura_18m_pct`, `huecos_internos_pct` (0,0 %), error de con
 - [ ] **T0.10 [Ignacio]** Revisar y mergear T0.9; `git merge dev` en `feat/pipeline-ice`.
 
 ### Bloque 1 · v0.2.0 (mar 1 dic · meta 23:00 / 21:00)
-- [ ] **T1.1 [Ignacio]** `config.py` y `run_all.py` con `--hasta` y `--parcial` (§7.0). Puede empezar tras T0.3, en paralelo con la Fase 0.
-- [ ] **T1.2 [Ignacio]** `etl.py` (§7.1) + `tests/test_pipeline.py`: ratio exacto 3,0 en las 345 facturas (`facturas_ratio_no_3_n == 0`), `pct_facturas_suma_ok >= 70.0`, 0 huecos y 0 duplicados, 32/32 en `dias_mora`. Recalcular el máximo de reactiva por factura (§7.1, punto 14).
-- [ ] **T1.3 [Ignacio]** `ciclos.py` (§7.2): L* y conciliación.
+- [x] **T1.1 [Ignacio]** `config.py` y `run_all.py` con `--hasta` y `--parcial` (§7.0). Puede empezar tras T0.3, en paralelo con la Fase 0.
+- [x] **T1.2 [Ignacio]** `etl.py` (§7.1) + `tests/test_pipeline.py`: ratio exacto 3,0 en las 345 facturas (`facturas_ratio_no_3_n == 0`), `pct_facturas_suma_ok >= 70.0`, 0 huecos y 0 duplicados, 32/32 en `dias_mora`. Recalcular el máximo de reactiva por factura (§7.1, punto 14).
+- [x] **T1.3 [Ignacio]** `ciclos.py` (§7.2): L* y conciliación.
 - [ ] **T1.4 [Henry]** Esqueleto del dashboard (§8.1, §8.2, §8.7): `app.py`, `carga.py`, `estilo.py`, `.streamlit/config.toml`, las 4 vistas en la navegación, franjas y barra lateral.
 - [ ] **T1.5 [Henry]** Vista 1 básica: tiles por escala y escenario (§8.3 a).
 - [ ] **T1.6 [Henry]** Vista 2 básica: tabla, semáforo y descarga (§8.4 a).
