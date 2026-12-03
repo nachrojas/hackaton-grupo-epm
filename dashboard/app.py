@@ -56,16 +56,10 @@ def _aviso(advertencia: str) -> str:
     """Advertencia compacta del panel de supuestos. Si el texto trae «TÍTULO — detalle» (p. ej. la del mock:
     «DATOS SINTÉTICOS — generados por…»), el título va arriba en semibold y el detalle debajo; si no, va entera."""
     titulo, _, detalle = advertencia.partition(" — ")
-    if not detalle:
-        titulo, detalle = "", advertencia
-    icono = estilo.svg("alerta", "#A16207", 16)
-    cabecera = f"<div class='ice-sup-aviso-t'>{icono}{titulo.strip().capitalize()}</div>" if titulo else ""
+    if not detalle:  # sin título: el ícono acompaña al texto completo
+        return estilo.aviso(advertencia)
     cuerpo = detalle.strip()
-    cuerpo = cuerpo[:1].upper() + cuerpo[1:]
-    if not titulo:  # sin título: el ícono acompaña al texto completo
-        return (f"<div class='ice-sup-aviso' style='display:flex;gap:.4rem;align-items:flex-start'>{icono}"
-                f"<div>{cuerpo}</div></div>")
-    return f"<div class='ice-sup-aviso'>{cabecera}<div>{cuerpo}</div></div>"
+    return estilo.aviso(cuerpo[:1].upper() + cuerpo[1:], titulo.strip().capitalize())
 
 
 def _barra_lateral(art, paginas, actual) -> None:
@@ -127,8 +121,8 @@ def main() -> None:
             st.session_state[clave] = st.session_state[clave]
     carga.iniciar_estado(art, config["demo_hogar"])
     texto = carga.franja(art)
-    if art.manifest.modo == "mock":
-        st.warning(texto)
+    if art.manifest.modo == "mock":  # misma condición y texto íntegro; advertencia compacta (punto 05)
+        st.markdown(estilo.aviso(texto), unsafe_allow_html=True)
     elif texto:
         st.info(texto)
     paginas = [st.Page(_pagina(vista, titulo, art), title=titulo, url_path=ruta, icon=icono)
