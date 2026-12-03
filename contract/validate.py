@@ -90,7 +90,9 @@ def _leer_ice_tabla(ruta: Path) -> list[FilaIceTabla]:
     return [FilaIceTabla.model_validate(fila) for fila in df.to_dict("records")]
 
 
-def _bloque_a(directorio: Path) -> tuple[Artefactos | None, Fallas]:
+def validar_esquema(directorio: Path) -> tuple[Artefactos | None, Fallas]:
+    """Bloque A: lee los 6 archivos y los parsea con su modelo. Devuelve (artefactos o None, fallas)."""
+    directorio = Path(directorio)
     fallas: Fallas = {"A": []}
     faltan = [n for n in ARCHIVOS if not (directorio / n).is_file()]
     if faltan:
@@ -340,7 +342,7 @@ def _bloque_c(art: Artefactos | None, directorio: Path) -> Fallas:
 def validar(directorio: Path, publicacion: bool = False) -> Fallas:
     """Valida A + B (y C con `publicacion` o en modo parcial). Devuelve las fallas por regla."""
     directorio = Path(directorio)
-    art, fallas = _bloque_a(directorio)
+    art, fallas = validar_esquema(directorio)
     if art is not None:
         fallas |= _bloque_b(art, directorio)
     if publicacion or (art is not None and art.manifest.modo == "parcial"):

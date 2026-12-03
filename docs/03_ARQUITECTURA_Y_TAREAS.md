@@ -1170,12 +1170,12 @@ h. **Calidad:** `cobertura_18m_pct`, `huecos_internos_pct` (0,0 %), error de con
 - [x] **T1.1 [Ignacio]** `config.py` y `run_all.py` con `--hasta` y `--parcial` (§7.0). Puede empezar tras T0.3, en paralelo con la Fase 0.
 - [x] **T1.2 [Ignacio]** `etl.py` (§7.1) + `tests/test_pipeline.py`: ratio exacto 3,0 en las 345 facturas (`facturas_ratio_no_3_n == 0`), `pct_facturas_suma_ok >= 70.0`, 0 huecos y 0 duplicados, 32/32 en `dias_mora`. Recalcular el máximo de reactiva por factura (§7.1, punto 14).
 - [x] **T1.3 [Ignacio]** `ciclos.py` (§7.2): L* y conciliación.
-- [ ] **T1.4 [Henry]** Esqueleto del dashboard (§8.1, §8.2, §8.7): `app.py`, `carga.py`, `estilo.py`, `.streamlit/config.toml`, las 4 vistas en la navegación, franjas y barra lateral.
-- [ ] **T1.5 [Henry]** Vista 1 básica: tiles por escala y escenario (§8.3 a).
-- [ ] **T1.6 [Henry]** Vista 2 básica: tabla, semáforo y descarga (§8.4 a).
-- [ ] **T1.7 [Henry]** Vista 3 básica: selector, cabecera y curva de 24 h (§8.5 a–c).
-- [ ] **T1.8 [Henry]** `tests/test_dashboard_smoke.py` (§8.8).
-- [ ] **T1.9 [Henry]** PR `feat/dashboard → dev`.
+- [x] **T1.4 [Henry]** Esqueleto del dashboard (§8.1, §8.2, §8.7): `app.py`, `carga.py`, `estilo.py`, `.streamlit/config.toml`, las 4 vistas en la navegación, franjas y barra lateral.
+- [x] **T1.5 [Henry]** Vista 1 básica: tiles por escala y escenario (§8.3 a).
+- [x] **T1.6 [Henry]** Vista 2 básica: tabla, semáforo y descarga (§8.4 a).
+- [x] **T1.7 [Henry]** Vista 3 básica: selector, cabecera y curva de 24 h (§8.5 a–c).
+- [x] **T1.8 [Henry]** `tests/test_dashboard_smoke.py` (§8.8).
+- [x] **T1.9 [Henry]** PR `feat/dashboard → dev`.
 - [ ] **T1.10 [Ignacio]** PR `feat/pipeline-ice → dev` (ETL y ciclos).
 - [ ] **T1.11 [Ignacio]** Release **v0.2.0** (PR `dev → main` + tag). Criterio:
   - `pytest` en verde;
