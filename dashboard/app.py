@@ -28,6 +28,7 @@ NOTAS = [
     "**Universo EPM:** total de clientes en Antioquia (~2,62–2,90 M); se reemplaza por la cifra residencial "
     "si el foro la confirma.",
 ]
+ESTADO_ENTRE_PAGINAS = ("alza_pct", "hogar", "vpp_participacion", "vpp_respuesta")
 VISTAS = [
     (impacto, "1 Impacto El Niño", "impacto"),
     (tabla_ice, "2 Tabla del ICE", "tabla"),
@@ -70,6 +71,11 @@ def main() -> None:
         st.error(str(e))
         st.stop()
 
+    # Streamlit borra el valor de un control al cambiar a una página donde no existe. Reasignarlo al inicio
+    # de cada ejecución lo conserva entre páginas: el alza elegida en la Vista 1 llega a la tabla y a la ficha.
+    for clave in ESTADO_ENTRE_PAGINAS:
+        if clave in st.session_state:
+            st.session_state[clave] = st.session_state[clave]
     carga.iniciar_estado(art, config["demo_hogar"])
     texto = carga.franja(art)
     if art.manifest.modo == "mock":
@@ -80,6 +86,8 @@ def main() -> None:
 
     paginas = [st.Page(_pagina(vista, titulo, art), title=titulo, url_path=ruta)
                for vista, titulo, ruta in VISTAS]
+    # La tabla abre la Ficha al seleccionar una fila (§8.4 c): necesita la referencia a esa página.
+    st.session_state["pagina_ficha"] = next(p for p, (_, _, ruta) in zip(paginas, VISTAS) if ruta == "ficha")
     st.navigation(paginas).run()
 
 
