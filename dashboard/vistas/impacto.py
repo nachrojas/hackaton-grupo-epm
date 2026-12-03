@@ -71,6 +71,13 @@ def _extremos(minimo: float, maximo: float) -> None:
     )
 
 
+def _sin_escala(artefactos: Artefactos) -> str:
+    """Insignia para las secciones que la guía fija por 100.000 hogares (no cambian con la escala, §8.3 b y d)."""
+    por = numero(artefactos.manifest.parametros.escalas.por_100k, 0)
+    return (f"<span class='ice-badge' title='Esta sección no cambia con el selector de escala' "
+            f"style='margin-left:.4rem'>Siempre por cada {por} hogares</span>")
+
+
 def _info(texto: str) -> str:
     """Ícono de información con tooltip."""
     return (f"<span title='{html.escape(texto, quote=True)}' style='cursor:help'>"
@@ -158,10 +165,14 @@ def _simulador(artefactos: Artefactos) -> None:
     evento = next((a for a in artefactos.kpis_nino.aporte_por_producto if a.tipo_impacto == "evento"), None)
     nombre = _nombre_corto(evento.nombre_display) if evento else "Central Virtual"
     escenario = st.session_state["escenario"]
-    # Inicial (§8.3 b): participación = adopción del escenario de la sesión.
-    st.session_state.setdefault("vpp_participacion", int(round(getattr(p.escenarios.adopcion, escenario) * 100)))
-    st.session_state.setdefault("vpp_respuesta", escenario)
-    seccion(2, f"Simulador {nombre}", "Escenarios de participación en la central virtual", "rayo")
+    # Inicial (§8.3 b): participación = adopción del escenario de la sesión. Además, si el escenario de la
+    # barra lateral cambia, el simulador se ajusta a ese escenario; los cambios manuales se respetan hasta entonces.
+    if st.session_state.get("vpp_escenario") != escenario:
+        st.session_state["vpp_escenario"] = escenario
+        st.session_state["vpp_participacion"] = int(round(getattr(p.escenarios.adopcion, escenario) * 100))
+        st.session_state["vpp_respuesta"] = escenario
+    seccion(2, f"Simulador {nombre}", "Escenarios de participación en la central virtual "
+            + _sin_escala(artefactos), "rayo")
 
     with st.container(border=True):
         c1, c2 = st.columns([1, 1], gap="large")
@@ -297,10 +308,8 @@ def _punto(color: str, texto: str) -> str:
 
 
 def _aporte(artefactos: Artefactos) -> None:
-    p = artefactos.manifest.parametros
     escenario = st.session_state["escenario"]
-    por = f"por cada {numero(p.escalas.por_100k, 0)} hogares"
-    seccion(4, "Aporte por producto", f"Escenario {escenario}, {por}", "barras")
+    seccion(4, "Aporte por producto", f"Escenario {escenario} " + _sin_escala(artefactos), "barras")
     aportes = artefactos.kpis_nino.aporte_por_producto
 
     def filas(campo: str) -> list[tuple[str, str, float, str]]:
