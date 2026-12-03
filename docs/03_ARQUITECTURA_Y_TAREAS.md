@@ -1194,12 +1194,12 @@ h. **Calidad:** `cobertura_18m_pct`, `huecos_internos_pct` (0,0 %), error de con
 - [ ] **T2.10 [Ignacio]** `kpis.py` (§7.10).
 - [ ] **T2.4 [Ignacio]** *(Opcional; requiere T2.5, T2.6, la regla base de T2.7 y T2.8–T2.10)* Export preliminar `--parcial` (§7.11, punto 3) con `regla_base` sobre los 22 hogares, para verificar rangos antes de cerrar el modelo logístico.
 - [ ] **T2.11 [Ignacio]** Export real completo + `validar artifacts/real --publicacion` + PR: `feat(export): artefactos reales v1`.
-- [ ] **T2.12 [Henry]** Vista 1 completa (§8.3).
-- [ ] **T2.13 [Henry]** Vista 2 completa (§8.4).
-- [ ] **T2.14 [Henry]** Vista 3 completa (§8.5).
-- [ ] **T2.15 [Henry]** Pulido visual de ejes, etiquetas y casos borde en Vistas 1–3 sobre `artifacts/mock/` (y corte preliminar de T2.4 si existe).
+- [x] **T2.12 [Henry]** Vista 1 completa (§8.3).
+- [x] **T2.13 [Henry]** Vista 2 completa (§8.4).
+- [x] **T2.14 [Henry]** Vista 3 completa (§8.5).
+- [] **T2.15 [Henry]** Pulido visual de ejes, etiquetas y casos borde en Vistas 1–3 sobre `artifacts/mock/` (y corte preliminar de T2.4 si existe).
 - [ ] **T2.16 [Henry]** Vista 4 (§8.6), recortable según §10.
-- [ ] **T2.17 [Henry]** `entrega/build_entrega.py` (§9.1), probado con mocks.
+- [x] **T2.17 [Henry]** `entrega/build_entrega.py` (§9.1), probado con mocks.
 - [ ] **T2.18 [Henry]** Si el foro cambió un parámetro (T2.1), actualizar `contract/parametros.py` por PR.
 - [ ] **T2.19 [Henry]** Integrar los artefactos reales de T2.11; smoke test en modo real.
 - [ ] **T2.20 [Ignacio]** Release **v0.3.0**. Criterio:
