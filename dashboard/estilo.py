@@ -147,6 +147,86 @@ def svg(nombre: str, color: str = PRIMARIO, tam: int = 22) -> str:
     return f"<img src='{src}' width='{tam}' height='{tam}' style='vertical-align:middle'/>"
 
 
+# Barra lateral (punto 03 de la guía visual local). Los selectores usan claves propias (st-key-…) o los
+# data-testid oficiales de Streamlit; el fondo #F8FAFB va en .streamlit/config.toml ([theme.sidebar]).
+TEXTO = "#172B3A"
+TEXTO_SECUNDARIO = "#64748B"
+PRIMARIO_SUAVE = "#E3F0EE"
+CSS_SIDEBAR = f"""
+<style>
+[data-testid="stSidebar"] {{border-right: 1px solid {BORDE_NEUTRO}; box-shadow: none;}}
+/* Espaciado (ajuste del punto 03): sin separación automática entre bloques de la barra lateral; cada bloque
+   fija su propio margen. El interior de «Supuestos y parámetros» (punto 04) conserva el de Streamlit (1 rem).
+   Encabezado de 3,75 rem + 1 rem de margen → 2,5 rem sin margen (el botón de plegar cabe entero). */
+[data-testid="stSidebarHeader"] {{height: 2.5rem; margin-bottom: 0; padding-bottom: 0;}}
+[data-testid="stSidebarUserContent"] {{padding-top: 0; padding-bottom: 1.5rem;}}
+[data-testid="stSidebarUserContent"] [data-testid="stVerticalBlock"] {{gap: 0;}}
+[data-testid="stSidebarUserContent"] [data-testid="stExpanderDetails"] [data-testid="stVerticalBlock"] {{gap: 1rem;}}
+/* El bloque que solo trae estos estilos no ocupa espacio (la etiqueta <style> sigue aplicando). */
+[data-testid="stSidebarUserContent"] [data-testid="stElementContainer"]:has(style) {{display: none;}}
+.ice-sb-marca {{font-size: 26px; font-weight: 700; color: {PRIMARIO}; line-height: 1.1;}}
+.ice-sb-sub {{font-size: 13px; color: {TEXTO_SECUNDARIO}; margin-top: .15rem;}}
+.ice-sb-linea {{width: 45px; height: 3px; background: {PRIMARIO}; border-radius: 2px; margin: .45rem 0 0;}}
+.ice-sb-titulo {{font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: {TEXTO_SECUNDARIO}; margin: 0;}}
+/* Márgenes con el prefijo de la barra lateral: el markdown de Streamlit da a <hr> y a sus bloques márgenes propios. */
+[data-testid="stSidebarUserContent"] .ice-sb-titulo-nav {{margin: 0; padding: 16px 0 8px;}} /* 16 px; + 3 px = 11 px */
+[data-testid="stSidebarUserContent"] .ice-sb-titulo-config {{margin: 0; padding: 0 0 12px;}} /* 12 px a «Modo de datos» */
+[data-testid="stSidebarUserContent"] hr.ice-sb-sep {{border: 0; border-top: 1px solid {BORDE_NEUTRO}; height: 0;
+  margin: 18px 0; padding: 0;}}                                                    /* divisor central */
+[data-testid="stSidebarUserContent"] hr.ice-sb-sep-pie {{margin: 14px 0 10px;}}    /* divisor inferior */
+.ice-sb-modo {{display: flex; justify-content: space-between; align-items: center; font-size: .9rem; color: {TEXTO};
+  margin-bottom: 16px;}}                          /* 16 px hasta «Escala» */
+.ice-sb-insignia {{padding: .1rem .55rem; border-radius: 999px; font-size: .72rem; font-weight: 700;}}
+.ice-sb-pie {{font-size: 12px; color: {TEXTO_SECUNDARIO}; line-height: 1.5;}}
+/* Selectores: la misma separación de 1 rem que tenían con el espaciado de Streamlit. */
+.st-key-escenario, .st-key-sb_supuestos {{margin-top: 1rem;}}
+/* Navegación: enlaces oficiales (st.page_link) dentro de contenedores con clave nav_…; 3 px entre opciones. */
+[class*="st-key-nav_"] {{margin-top: 3px;}}
+/* Streamlit sube cada st.page_link con un margen negativo; sin la separación automática, la primera opción se
+   montaba sobre «NAVEGACIÓN». Se anula solo dentro de la navegación. */
+[class*="st-key-nav_"] [data-testid="stElementContainer"] {{margin-top: 0 !important; margin-bottom: 0 !important;}}
+[class*="st-key-nav_"] [data-testid="stPageLink-NavLink"] {{border-radius: .45rem; border-left: 3px solid transparent;
+  padding: .2rem .6rem; background: transparent;}}
+[class*="st-key-nav_"] [data-testid="stPageLink-NavLink"] p {{color: {TEXTO};}}
+[class*="st-key-nav_"] [data-testid="stPageLink-NavLink"] [data-testid="stIconMaterial"] {{color: {TEXTO_SECUNDARIO};}}
+[class*="st-key-nav_"] [data-testid="stPageLink-NavLink"]:hover {{background: #EEF4F3;}}
+[class*="st-key-nav_activo_"] [data-testid="stPageLink-NavLink"] {{background: {PRIMARIO_SUAVE};
+  border-left-color: {PRIMARIO};}}
+[class*="st-key-nav_activo_"] [data-testid="stPageLink-NavLink"] p,
+[class*="st-key-nav_activo_"] [data-testid="stPageLink-NavLink"] [data-testid="stIconMaterial"] {{color: {PRIMARIO};
+  font-weight: 600;}}
+/* Escenario: control segmentado (misma clave «escenario»). */
+.st-key-escenario button {{background: {SUPERFICIE}; border-color: {BORDE_NEUTRO}; color: {TEXTO};}}
+.st-key-escenario button[data-testid="stBaseButton-segmented_controlActive"] {{background: {PRIMARIO_SUAVE};
+  color: {PRIMARIO}; border-color: {PRIMARIO};}}
+/* Supuestos y parámetros (punto 04). Todo acotado a la clave sb_supuestos: no afecta a otros desplegables. */
+.st-key-sb_supuestos details {{border-color: {BORDE_NEUTRO}; background: {SUPERFICIE}; border-radius: .5rem;
+  box-shadow: none;}}
+[data-testid="stSidebarUserContent"] .st-key-sb_supuestos > details > [data-testid="stExpanderDetails"] {{
+  padding: .25rem 15px 15px;}}
+[data-testid="stSidebarUserContent"] .st-key-sb_supuestos [data-testid="stExpanderDetails"]
+  [data-testid="stVerticalBlock"] {{gap: 12px;}}
+.ice-sup-t {{font-size: 14px; font-weight: 600; color: {PRIMARIO}; margin-bottom: .3rem;}}
+.ice-sup-x {{font-size: 13.5px; color: #475569; line-height: 1.55;}}
+.st-key-sb_supuestos hr.ice-sup-sep {{border: 0; border-top: 1px solid {BORDE_NEUTRO}; height: 0; margin: 14px 0;
+  padding: 0;}}
+/* Advertencia compacta (mismo ícono Lucide «alerta» del dashboard). */
+.ice-sup-aviso {{margin-top: 16px; background: #FFF8E6; border: 1px solid #F2E1AD; border-radius: .5rem; padding: 11px 12px;
+  color: #92400E; font-size: 13px; line-height: 1.5;}}
+.ice-sup-aviso-t {{display: flex; align-items: center; gap: .4rem; font-weight: 600; font-size: 14px;
+  margin-bottom: .2rem;}}
+.ice-sup-aviso img {{flex-shrink: 0;}}
+/* Parámetros técnicos (JSON): desplegable anidado con encabezado neutro. */
+.st-key-sb_supuestos .st-key-sb_json details {{background: {FONDO_NEUTRO}; border-color: {BORDE_NEUTRO};}}
+.st-key-sb_supuestos .st-key-sb_json summary p {{font-size: 13px; font-weight: 600; color: {TEXTO};}}
+.st-key-sb_supuestos .st-key-sb_json summary [data-testid="stIconMaterial"] {{color: {TEXTO_SECUNDARIO};}}
+.st-key-sb_supuestos .st-key-sb_json [data-testid="stExpanderDetails"] {{background: {SUPERFICIE};
+  overflow-x: auto;}}
+</style>
+"""
+
+
 def tarjeta(clave: str, contenedor=None):
     """Contenedor con borde de Streamlit con estilo de tarjeta (blanco, borde y sombra sutil de CSS_APP)."""
     return (contenedor or st).container(border=True, key=f"tarjeta_{clave}")
