@@ -11,11 +11,12 @@ import streamlit as st
 
 from contract import reglas
 from contract.schemas import Artefactos
-from dashboard.estilo import CSS, PRIMARIO, REFERENCIA, SEMAFORO, barra, caja_icono, cop, numero, seccion, svg
+from dashboard.estilo import (CSS, PRIMARIO, REFERENCIA, SEMAFORO, TEXTO, barra, caja_icono, con_unidad, cop,
+                              encabezado, numero, seccion, svg, tarjeta)
 
 ESCENARIOS = ("bajo", "base", "alto")
 NOMBRE_RESPUESTA = {"bajo": "Baja", "base": "Base", "alto": "Alta"}  # «la respuesta» del hogar
-NEUTRO = "#1F2937"
+NEUTRO = TEXTO  # texto principal #172B3A (punto 01)
 ROJO = SEMAFORO["rojo"]
 SECUNDARIO = "#5EAAA3"  # tono claro del primario: reducción por evento
 # Fórmula de §7.10: Σ sobre TODOS los hogares de P(mora) × factura proyectada (no solo los que están en riesgo).
@@ -119,7 +120,7 @@ def _tarjeta(icono: str, titulo: str, valor: str, descripcion: str, detalle: str
     return (
         "<div class='ice-card ice-comp'>"
         f"<div class='ice-estado' style='font-size:1rem;color:{NEUTRO}'>{svg(icono, color_icono)}{titulo}</div>"
-        f"<div class='ice-val' style='color:{color};font-size:2.05rem;margin-top:.5rem'>{valor}</div>"
+        f"<div class='ice-val ice-val-p' style='color:{color}'>{valor}</div>"
         f"<div class='ice-lbl' style='font-size:.9rem'>{descripcion}</div>{extra}"
         f"<hr class='ice-sep'>{detalle}</div>"
     )
@@ -133,21 +134,22 @@ def _tiles(artefactos: Artefactos) -> None:
     evento = next((a for a in artefactos.kpis_nino.aporte_por_producto if a.tipo_impacto == "evento"), None)
     seccion(1, "Indicadores ante El Niño", _contexto(artefactos, escala, escenario), "hoja")
     tarjetas = (
-        _tarjeta("hoja", "Ahorro energético", f"{_principal(k.gwh_ahorrados)} GWh",
+        _tarjeta("hoja", "Ahorro energético", con_unidad(_principal(k.gwh_ahorrados), "GWh"),
                  "Ahorro estimado durante El Niño",
                  f"<div>Equivalente a {_detalle(k.gwh_ahorrados * 1000)} MWh · ≈ "
                  f"{_duracion(k.equivalencias.horas_demanda_nacional)} de demanda nacional</div>"
                  f"<div class='ice-uni'>{_mes(v.inicio)} – {_mes(v.fin)}</div>")
-        + _tarjeta("baja", "Reducción estructural en punta", f"{_principal(k.mw_estructurales)} MW",
+        + _tarjeta("baja", "Reducción estructural en punta", con_unidad(_principal(k.mw_estructurales), "MW"),
                    f"Reducción estimada a las {p.ventanas.hora_mw:02d}:00",
                    f"<div>Equivalente a {_detalle(k.mw_estructurales * 1000)} kW</div>")
-        + _tarjeta("rayo", "Central virtual", f"{_principal(k.mw_evento_vpp)} MW", "Potencia liberada por evento",
+        + _tarjeta("rayo", "Central virtual", con_unidad(_principal(k.mw_evento_vpp), "MW"),
+                   "Potencia liberada por evento",
                    f"<div>Eventos de {numero(p.vpp.duracion_h, 0)} horas</div>"
                    + (f"<div class='ice-uni'>{_nombre_corto(evento.nombre_display)}</div>" if evento else ""))
         + _tarjeta("personas", "Clientes en riesgo", numero(k.clientes_en_riesgo_n, 0),
                    f"{numero(k.clientes_en_riesgo_pct, 1)} % de los hogares",
                    f"<div class='ice-lbl'>Cartera expuesta {_info(TEXTO_CARTERA)}</div>"
-                   f"<div class='ice-val' style='font-size:1.25rem'>{_cop_corto(k.cartera_expuesta_cop)}</div>"
+                   f"<div class='ice-val'>{_cop_corto(k.cartera_expuesta_cop)}</div>"
                    f"<div class='ice-uni'>COP · Alza tarifaria base del {numero(100 * p.escenarios.alza_base, 0)} %</div>",
                    color=ROJO, color_icono=ROJO, extra=barra(k.clientes_en_riesgo_pct, ROJO))
     )
@@ -174,7 +176,7 @@ def _simulador(artefactos: Artefactos) -> None:
     seccion(2, f"Simulador {nombre}", "Escenarios de participación en la central virtual "
             + _sin_escala(artefactos), "rayo")
 
-    with st.container(border=True):
+    with tarjeta("impacto_simulador"):
         c1, c2 = st.columns([1, 1], gap="large")
         opciones = list(range(0, 101, 5))
         with c1:
@@ -194,9 +196,9 @@ def _simulador(artefactos: Artefactos) -> None:
             "<hr class='ice-sep' style='margin:.2rem 0 .6rem'>"
             "<div class='ice-h'>Impacto proyectado por evento</div><div class='ice-kpis'>"
             + f"<div><div class='ice-lbl'>Potencia liberada</div><div class='ice-val' style='color:{PRIMARIO}'>"
-            f"{_principal(fila.mw_evento_por_100k)} MW</div></div>"
+            f"{con_unidad(_principal(fila.mw_evento_por_100k), 'MW')}</div></div>"
             + f"<div><div class='ice-lbl'>Energía desplazada</div><div class='ice-val' style='color:{PRIMARIO}'>"
-            f"{_principal(fila.mw_evento_por_100k * horas)} MWh</div></div>"
+            f"{con_unidad(_principal(fila.mw_evento_por_100k * horas), 'MWh')}</div></div>"
             + f"<div><div class='ice-lbl'>Valor económico</div><div class='ice-val' style='color:{PRIMARIO}'>"
             f"{_cop_corto(fila.valor_evento_cop_por_100k)}</div><div class='ice-uni'>COP/evento</div></div></div>"
             f"<div class='ice-uni' style='margin-top:.4rem'>Proyección por cada {numero(p.escalas.por_100k, 0)} "
@@ -215,8 +217,9 @@ def _simulador(artefactos: Artefactos) -> None:
                 f"{cop(mw_m * horas * 1000 * precio)} por evento.")
         base = int(round(p.escenarios.adopcion.base * 100))
         with der:
-            st.button("Restablecer escenario base", icon=":material/restart_alt:", type="tertiary",
-                      on_click=_restablecer, args=(base,), width="stretch")
+            # Misma acción; la clave solo permite darle el acabado secundario del punto 08.
+            st.button("Restablecer escenario base", icon=":material/restart_alt:", type="secondary",
+                      on_click=_restablecer, args=(base,), key="vpp_restablecer")
 
 
 # --- c. Riesgo tarifario --------------------------------------------------------------------------
@@ -251,7 +254,7 @@ def _riesgo(artefactos: Artefactos) -> None:
     escala = st.session_state["escala"]
     seccion(3, "Simulador de riesgo tarifario",
             "Escenario editable de estrés tarifario (supuesto de simulación, no cifra oficial)", "personas")
-    with st.container(border=True):
+    with tarjeta("impacto_riesgo"):
         st.select_slider("Alza tarifaria seleccionada", options=p.escenarios.alza_pct, key="alza_pct",
                          format_func=lambda x: f"{numero(x, 1)} %")
         alza = st.session_state["alza_pct"]
@@ -265,6 +268,7 @@ def _riesgo(artefactos: Artefactos) -> None:
         graf, res = st.columns([2, 1], gap="medium")
         graf.plotly_chart(_grafico_riesgo(puntos, elegido, color, 100 * u.tau), width="stretch")
         res.markdown(
+            "<div class='ice-panel'>"
             f"<div class='ice-lbl'>Clientes en riesgo</div><div class='ice-val' style='color:{color}'>"
             f"{numero(clientes, 0)}</div><div class='ice-uni'>{_unidad_escala(artefactos, escala)}</div>"
             "<hr class='ice-sep'>"
@@ -273,12 +277,12 @@ def _riesgo(artefactos: Artefactos) -> None:
             "<hr class='ice-sep'>"
             f"<div class='ice-lbl'>Cartera expuesta {_info(TEXTO_CARTERA)}</div>"
             f"<div class='ice-val'>{_cop_corto(cartera)}</div>"
-            f"<div class='ice-uni'>COP · Alza del {numero(alza, 1)} %</div>",
+            f"<div class='ice-uni'>COP · Alza del {numero(alza, 1)} %</div></div>",
             unsafe_allow_html=True,
         )
         st.markdown(
             "<div class='ice-neutro'>"
-            f"<div class='ice-estado' style='margin-bottom:.2rem'>{svg('info', '#4B5563', 18)}Cómo interpretar el gráfico</div>"
+            f"<div class='ice-estado' style='margin-bottom:.2rem'>{svg('info', '#4B5563', 16)}Cómo interpretar el gráfico</div>"
             f"<div>La clasificación de riesgo requiere una probabilidad de mora ≥ {numero(100 * u.p_amarillo, 0)} % "
             f"y un aumento de factura ≥ {numero(100 * u.tau, 0)} %. Como el aumento de factura es el recargo CREG más "
             f"el alza, desde un alza del {numero(100 * u.tau, 0)} % todos los hogares con mora alta cumplen la segunda "
@@ -294,11 +298,12 @@ def _barras_html(titulo: str, subtitulo: str, filas: list[tuple[str, str, float,
     maximo = max((v for _, _, v, _ in filas), default=0) or 1
     cuerpo = "".join(
         f"<div title='{html.escape(completo, quote=True)}' style='margin:.45rem 0'>"
-        f"<div style='display:flex;justify-content:space-between;font-size:.9rem'><span>{html.escape(corto)}</span>"
-        f"<b>{numero(v, 1) if v else '0'}</b></div>{barra(100 * v / maximo, color)}</div>"
+        f"<div style='display:flex;justify-content:space-between;font-size:.9rem;color:{TEXTO}'>"
+        f"<span>{html.escape(corto)}</span><b>{numero(v, 1) if v else '0'}</b></div>{barra(100 * v / maximo, color)}</div>"
         for corto, completo, v, color in filas
     )
-    return (f"<div class='ice-card ice-comp'><div class='ice-h' style='font-size:1.05rem'>{titulo}</div>"
+    # Sin tarjeta propia: los dos gráficos comparten la superficie de la sección (punto 09).
+    return (f"<div><div class='ice-h' style='font-size:1.05rem'>{titulo}</div>"
             f"<div class='ice-uni'>{subtitulo}</div>{cuerpo}{leyenda}</div>")
 
 
@@ -322,22 +327,23 @@ def _aporte(artefactos: Artefactos) -> None:
     hay_evento = any(a.tipo_impacto == "evento" for a in aportes)
     leyenda = (f"<div class='ice-uni' style='margin-top:.6rem'>{_punto(PRIMARIO, 'Reducción estructural')}"
                f"{_punto(SECUNDARIO, 'Reducción por evento (no se suma a la estructural)')}</div>" if hay_evento else "")
+    # Una sola superficie blanca para los dos gráficos y, dentro, la nota metodológica sobre fondo neutro.
     st.markdown(
-        "<div class='ice-grid'>"
+        "<div class='ice-card'><div class='ice-grid ice-aporte'>"
         + _barras_html("Ahorro energético por producto", f"MWh estimados · Escenario {escenario}",
                        filas("gwh_por_100k"))
         + _barras_html("Reducción de potencia en punta", f"kW estimados · Escenario {escenario}",
                        filas("mw_por_100k"), leyenda)
-        + "</div>",
+        + "</div><div class='ice-neutro ice-nota'>" + svg("info", "#4B5563", 16)
+        + "<span>La longitud de cada barra se escala respecto al mayor valor de su gráfico; una barra completa no "
+        "representa el 100 % del aporte total.</span></div></div>",
         unsafe_allow_html=True,
     )
-    st.caption("La longitud de cada barra se escala respecto al mayor valor de su gráfico; una barra completa no "
-               "representa el 100 % del aporte total.")
 
 
 def render(artefactos: Artefactos) -> None:
     st.markdown(CSS, unsafe_allow_html=True)
-    st.header("Impacto El Niño")
+    encabezado("Impacto El Niño", "Análisis del impacto energético y financiero ante El Niño.")
     _tiles(artefactos)
     _simulador(artefactos)
     _riesgo(artefactos)

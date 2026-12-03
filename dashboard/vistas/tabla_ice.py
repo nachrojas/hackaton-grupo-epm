@@ -17,7 +17,7 @@ import streamlit as st
 from contract import reglas
 from contract.schemas import Artefactos
 from dashboard import carga
-from dashboard.estilo import CSS, SEMAFORO, numero
+from dashboard.estilo import CSS, SEMAFORO, encabezado, nombre_producto, numero, svg, tarjeta
 
 COLORES = ("verde", "amarillo", "rojo")
 
@@ -26,8 +26,8 @@ def _celda_semaforo(color: str, motivo: str) -> str:
     """Imagen SVG (data URI) con el círculo de la paleta y el texto «Color · motivo»."""
     svg = (
         "<svg xmlns='http://www.w3.org/2000/svg' width='170' height='28'>"
-        f"<circle cx='11' cy='14' r='6.5' fill='{SEMAFORO[color]}'/>"
-        "<text x='25' y='19' font-family='Source Sans Pro, Segoe UI, sans-serif' font-size='14' fill='#31333F'>"
+        f"<circle cx='10' cy='14' r='5' fill='{SEMAFORO[color]}'/>"  # círculo de 10 px (punto 10)
+        "<text x='22' y='19' font-family='Source Sans Pro, Segoe UI, sans-serif' font-size='14' fill='#31333F'>"
         f"{color.capitalize()} · {motivo}</text></svg>"
     )
     return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
@@ -68,7 +68,8 @@ def _tabla(artefactos: Artefactos, alza: float) -> pd.DataFrame:
 def _filtros(df: pd.DataFrame) -> pd.DataFrame:
     """c. Filtros por segmento, color y producto (vacío = sin filtrar)."""
     productos = sorted({p for lista in df["productos"] for p in lista}, key=_nombre_corto)
-    c1, c2, c3 = st.columns(3)
+    # Contenedor propio para los filtros, separado de la tabla (punto 10); mismos filtros y orden.
+    c1, c2, c3 = tarjeta("tabla_filtros").columns(3)
     segmentos = c1.multiselect("Segmento", sorted(df["segmento"].unique()), placeholder="Todos")
     colores = c2.multiselect("Semáforo", [c for c in COLORES if c in set(df["color"])], placeholder="Todos",
                              format_func=str.capitalize)
@@ -84,7 +85,7 @@ def _filtros(df: pd.DataFrame) -> pd.DataFrame:
 
 def render(artefactos: Artefactos) -> None:
     st.markdown(CSS, unsafe_allow_html=True)
-    st.header("Tabla del ICE")
+    encabezado("Tabla del ICE", "Consulta y comparación del comportamiento energético de los hogares.")
     alza_pct = st.session_state["alza_pct"]
     alza_base_pct = 100 * artefactos.manifest.parametros.escenarios.alza_base
     # Qué mueve esta tabla: el alza de la sesión, no la escala ni el escenario (§8.4).
@@ -99,7 +100,15 @@ def render(artefactos: Artefactos) -> None:
         st.info(f"Semáforo recalculado para un alza de {numero(alza_pct, 1)} %", icon=":material/info:")
 
     df = _filtros(_tabla(artefactos, alza_pct / 100.0))
-    st.caption(f"{len(df)} de {len(artefactos.ice_tabla)} hogares · Selecciona una fila para abrir su ficha.")
+    # Solo para mostrar: código del producto en lenguaje claro (el filtro ya se aplicó con el valor original).
+    df["productos"] = df["productos"].apply(lambda lista: [nombre_producto(p) for p in lista])
+    # Ancho de «Productos» según las etiquetas: la fila con más texto (≈ 5,8 px por carácter, medido en pantalla,
+    # más 40 px de relleno y separación por etiqueta). Dinámico con los datos; la tabla sigue con scroll.
+    ancho_productos = max([200] + [int(sum(5.8 * len(p) + 40 for p in lista)) + 16 for lista in df["productos"]])
+    # Mismo texto de antes: el contador en texto secundario y la indicación en un cuadro informativo.
+    st.markdown(f"<div class='ice-contador'>{len(df)} de {len(artefactos.ice_tabla)} hogares</div>"
+                f"<div class='ice-neutro ice-nota ice-nota-tabla'>{svg('info', '#4B5563', 16)}"
+                "<span>Selecciona una fila para abrir su ficha.</span></div>", unsafe_allow_html=True)
     num = st.column_config.NumberColumn
     # ICE en negrita para que sea lo que más destaque de la fila.
     tabla = df.style.set_properties(subset=["ice"], **{"font-weight": "bold"})
@@ -126,7 +135,7 @@ def render(artefactos: Artefactos) -> None:
             "alta_potencia": num("Alta potencia %", format="%.1f"),
             "motores": num("Motores %", format="%.1f"), "resto": num("Resto %", format="%.1f"),
             "kw_flex": num("kW flexibles", format="%.3f"),
-            "productos": st.column_config.ListColumn("Productos"),
+            "productos": st.column_config.ListColumn("Productos", width=ancho_productos),
         },
     )
     filas = evento.selection.rows if evento else []

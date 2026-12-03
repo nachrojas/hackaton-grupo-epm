@@ -2,8 +2,9 @@
 import streamlit as st
 
 from contract.schemas import Artefactos
+from dashboard.estilo import encabezado
 
 
 def render(artefactos: Artefactos) -> None:
-    st.header("Segmentos y rigor")
+    encabezado("Segmentos y rigor", "Perfiles de consumo y validación metodológica de los modelos.")
     st.info("Vista en construcción (T2.16).")

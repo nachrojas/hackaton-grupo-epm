@@ -11,23 +11,20 @@ import streamlit as st
 
 from contract import reglas
 from contract.schemas import Artefactos, Hogar, Recomendacion
-from dashboard.estilo import CAPAS, CSS, INYECCION, PRIMARIO, REFERENCIA, SEMAFORO, cop, numero
+from dashboard.estilo import (CAPAS, CSS, INYECCION, NOMBRE_CODIGO, PRIMARIO, REFERENCIA, SEMAFORO, TEXTO,
+                              con_unidad, cop, encabezado, numero)
 from dashboard.estilo import barra as _barra
 from dashboard.estilo import caja_icono as _caja_icono
 from dashboard.estilo import estado as _estado
 from dashboard.estilo import kpi as _kpi
 from dashboard.estilo import seccion as _seccion
 from dashboard.estilo import svg as _svg
+from dashboard.estilo import tarjeta
 
 NOMBRES_CAPAS = {"permanente": "Permanente", "alta_potencia": "Alta potencia", "motores": "Motores", "resto": "Resto"}
 HORAS = [f"{h:02d}:00" for h in range(24)]
 AMARILLO_PUNTA = SEMAFORO["amarillo"]  # mismo amarillo del semáforo (elegido por Henry)
 OBSERVADO = CAPAS["permanente"]  # azul de la paleta: contrasta con la barra y las bandas
-# Nombre legible del código oficial de §6.1 (solo presentación; el código sigue en los datos).
-NOMBRE_CODIGO = {
-    "EFICIENCIA": "Eficiencia", "EPM_A_TU_PUERTA": "EPM a tu puerta", "SOLAR": "Solar",
-    "SOLAR_COMUNITARIA": "Solar comunitaria", "SOLAR_BATERIAS": "Solar + baterías", "PREPAGO": "Prepago",
-}
 ICONO_PRODUCTO = {
     ("EFICIENCIA", None): "diagnostico",
     ("EPM_A_TU_PUERTA", "RECAMBIO_EFICIENTE"): "nevera",
@@ -55,7 +52,7 @@ def _selector(artefactos: Artefactos) -> Hogar:
 def _recuadro(titulo: str, valor_html: str, nota: str) -> None:
     st.markdown(
         f"<div style='font-size:0.875rem;opacity:0.7'>{titulo}</div>"
-        f"<div style='font-size:2.1rem;font-weight:600;line-height:1.3'>{valor_html}</div>",
+        f"<div style='font-size:31px;font-weight:600;line-height:1.3'>{valor_html}</div>",
         unsafe_allow_html=True,
     )
     st.caption(nota)
@@ -67,14 +64,14 @@ def _cabecera(h: Hogar, n_hogares: int) -> None:
     circulo = (f"<span style='display:inline-block;width:0.8em;height:0.8em;border-radius:50%;"
                f"background:{color};margin-right:0.35em;vertical-align:middle'></span>")
     c1, c2, c3 = st.columns(3)
-    with c1.container(border=True):
+    with tarjeta("ficha_ice", c1):
         _recuadro("ICE", f"<span style='color:{PRIMARIO}'>{numero(h.ice.total, 1)}</span>"
-                         f"<span style='font-size:1.1rem;font-weight:400;opacity:0.6'> / 100</span>",
+                         "<span class='ice-u' style='font-size:15px'>/ 100</span>",
                   f"Ranking {h.ice.ranking} de {n_hogares}")
-    with c2.container(border=True):
+    with tarjeta("ficha_segmento", c2):
         _recuadro("Segmento", f"{h.segmento.id} · {h.segmento.nombre}",
                   f"Tercil de consumo: {h.segmento.tercil_consumo}")
-    with c3.container(border=True):
+    with tarjeta("ficha_semaforo", c3):
         _recuadro("Semáforo", f"{circulo}{h.semaforo.final.capitalize()}", f"Motivo: {h.semaforo.motivo}")
 
 
@@ -145,7 +142,7 @@ def _meta(h: Hogar) -> None:
     """d. Cumplimiento de la meta CREG: meta, proyección, desviación, gráfico de bala y alerta."""
     m = h.meta_creg
     _seccion(3, "Meta energética CREG", "Identificación del problema frente a El Niño", "meta")
-    with st.container(border=True):
+    with tarjeta("ficha_meta"):
         if not m.aplica:
             texto = ("N/A meta (autogenerador con créditos de energía)" if m.motivo_na == "autogenerador_con_creditos"
                      else "N/A meta (menos de 180 días válidos)")
@@ -232,7 +229,7 @@ def _senal_legible(r: Recomendacion, h: Hogar, artefactos: Artefactos) -> str:
     return html.escape(s.texto)
 
 
-def _clave(texto: str, color: str = "#1F2937") -> str:
+def _clave(texto: str, color: str = TEXTO) -> str:
     """Resalta el indicador clave del motivo (negrita neutra; color solo con niveles del modelo)."""
     return f"<b style='color:{color}'>{texto}</b>"
 
@@ -247,7 +244,7 @@ def _motivo(r: Recomendacion, h: Hogar, artefactos: Artefactos, compartida_por: 
                 f"recomendaciones {', '.join(numeros[:-1])} y {numeros[-1]}.</div>")
     return (
         f"<div class='ice-neutro' style='margin-top:.5rem'>"
-        f"<div class='ice-estado' style='margin-bottom:.3rem'>{_svg('info', '#4B5563', 18)}{titulo}</div>"
+        f"<div class='ice-estado' style='margin-bottom:.3rem'>{_svg('info', '#4B5563', 16)}{titulo}</div>"
         f"<div>{_senal_legible(r, h, artefactos)}</div>{_comparacion(r, h)}{nota}</div>"
     )
 
@@ -284,9 +281,9 @@ def _tarjeta(r: Recomendacion, h: Hogar, artefactos: Artefactos, con_motivo: boo
                      "del valor para el hogar.")
         filas = (
             _fila("Ahorro energético", numero(i.kwh_mes.base), "kWh/mes",
-                  numero(i.kwh_mes.bajo), numero(i.kwh_mes.alto), "#1F2937")
+                  numero(i.kwh_mes.bajo), numero(i.kwh_mes.alto), TEXTO)
             + _fila("Remuneración estimada", cop(i.cop_mes.base), "COP/mes",
-                    cop(i.cop_mes.bajo), cop(i.cop_mes.alto), "#1F2937", supuestos)
+                    cop(i.cop_mes.bajo), cop(i.cop_mes.alto), TEXTO, supuestos)
             + _fila("Reducción en punta", numero(i.w_20h.base), "W por evento",
                     numero(i.w_20h.bajo), numero(i.w_20h.alto), PRIMARIO)
         )
@@ -300,7 +297,7 @@ def _tarjeta(r: Recomendacion, h: Hogar, artefactos: Artefactos, con_motivo: boo
                     cop(i.cop_mes.bajo), cop(i.cop_mes.alto), PRIMARIO)
             + _fila("Reducción en punta", numero(i.w_20h.base),
                     f"W a las {artefactos.manifest.parametros.ventanas.hora_mw:02d}:00",
-                    numero(i.w_20h.bajo), numero(i.w_20h.alto), "#1F2937")
+                    numero(i.w_20h.bajo), numero(i.w_20h.alto), TEXTO)
         )
     return (
         "<div class='ice-card ice-comp'>"
@@ -344,11 +341,11 @@ def _tarjeta_riesgo(h: Hogar, artefactos: Artefactos) -> str:
     condiciones = [
         (f"Probabilidad de mora ≥ {numero(100 * u.p_amarillo, 0)} %", p.p_mora >= u.p_amarillo,
          f"{numero(100 * p.p_mora, 0)} %", SEMAFORO[nivel]),
-        (f"Aumento de factura ≥ {numero(100 * u.tau, 0)} %", df >= u.tau, f"{numero(100 * df, 1)} %", "#1F2937"),
+        (f"Aumento de factura ≥ {numero(100 * u.tau, 0)} %", df >= u.tau, f"{numero(100 * df, 1)} %", TEXTO),
     ]
     filas = "".join(
         f"<div style='display:flex;align-items:center;gap:.5rem;margin:.2rem 0'>"
-        f"<span style='color:#6B7280;width:1rem'>{'✓' if ok else '✗'}</span><span style='flex:1'>{texto}</span>"
+        f"<span style='color:#64748B;width:1rem'>{'✓' if ok else '✗'}</span><span style='flex:1'>{texto}</span>"
         f"<b style='color:{color}'>{valor}</b></div>"
         for texto, ok, valor, color in condiciones
     )
@@ -357,11 +354,11 @@ def _tarjeta_riesgo(h: Hogar, artefactos: Artefactos) -> str:
     return (
         "<div class='ice-card ice-comp'>"
         f"<div class='ice-estado' style='font-size:1rem'>{_svg('billetera')}Riesgo de pago</div>"
-        f"<div class='ice-lbl' style='margin-top:.5rem'>Probabilidad de mora</div>"
+        f"<div class='ice-lbl' style='margin-top:12px'>Probabilidad de mora</div>"
         f"<div class='ice-val' style='color:{SEMAFORO[nivel]}'>{numero(100 * p.p_mora, 0)} %</div>"
         f"{_barra(100 * p.p_mora, SEMAFORO[nivel])}"
         f"<div class='ice-rng'>Alternativa ({alternativa[0]}): {numero(100 * alternativa[1], 0)} %</div>"
-        "<hr class='ice-sep'><div style='display:grid;grid-template-columns:1fr 1fr;gap:.75rem'>"
+        "<hr class='ice-sep'><div class='ice-par'>"
         + _kpi("Aumento de la factura", f"+{numero(100 * df, 1)} %")
         + _kpi("Recargo CREG proyectado", cop(h.meta_creg.recargo_proyectado_cop_mes), "COP/mes")
         + "</div><hr class='ice-sep'>"
@@ -387,15 +384,16 @@ def _tarjeta_central_virtual(h: Hogar) -> str:
         # Columna flexible: el bloque «Aporte ante El Niño» queda al fondo y las tarjetas igualan su altura.
         "<div class='ice-card ice-comp' style='display:flex;flex-direction:column'>"
         f"<div class='ice-estado' style='font-size:1rem'>{_svg('rayo')}Central virtual</div>"
-        "<div style='display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.5rem'>"
-        + _kpi("Consumo en la ventana de punta", f"{numero(v.kw_ventana, 3)} kW")
-        + _kpi("Potencia flexible", f"{numero(v.kw_flex, 3)} kW", f"≈ {numero(1000 * v.kw_flex, 0)} W", color=PRIMARIO)
+        "<div class='ice-par' style='margin-top:12px'>"
+        + _kpi("Consumo en la ventana de punta", con_unidad(numero(v.kw_ventana, 3), "kW"))
+        + _kpi("Potencia flexible", con_unidad(numero(v.kw_flex, 3), "kW"), f"≈ {numero(1000 * v.kw_flex, 0)} W",
+               color=PRIMARIO)
         + "</div>"
         # Barra con f_flex_pct (§7.8): % del consumo de 18:00–21:00 que son motores desplazables.
         + f"<div class='ice-lbl' style='margin-top:.5rem'>Parte flexible del consumo en punta: "
         f"<b>{numero(h.metricas.f_flex_pct, 1)} %</b></div>{_barra(h.metricas.f_flex_pct, PRIMARIO)}"
         + "<hr class='ice-sep'>"
-        + _kpi("Reducción por evento", f"{numero(v.w_evento.base, 1)} W", "escenario base")
+        + _kpi("Reducción por evento", con_unidad(numero(v.w_evento.base, 1), "W"), "escenario base")
         + f"<div style='margin-top:auto;padding-top:.6rem'><div class='ice-neutro'>"
         f"<div class='ice-estado' style='margin:.15rem 0 .3rem'>{_svg('hoja', PRIMARIO, 20)}Aporte ante El Niño</div>"
         f"<div>{aporte}</div></div></div>"
@@ -426,12 +424,13 @@ def _validacion(h: Hogar) -> None:
 
 def render(artefactos: Artefactos) -> None:
     st.markdown(CSS, unsafe_allow_html=True)
-    st.header("Ficha por cliente")
+    encabezado("Ficha por cliente", "Análisis individual del hogar y recomendaciones personalizadas.")
     h = _selector(artefactos)
     _seccion(1, "Resumen del hogar", "ICE, segmento y semáforo", "resumen")
     _cabecera(h, len(artefactos.hogares.hogares))
     _seccion(2, "Perfil energético de 24 horas", "Curva de consumo de 24 horas", "perfil")
-    st.plotly_chart(_curva_24h(h, artefactos), width="stretch")
+    with tarjeta("ficha_perfil"):  # gráfico sobre superficie blanca, no suelto sobre el fondo gris
+        st.plotly_chart(_curva_24h(h, artefactos), width="stretch")
     _meta(h)
     _plan(h, artefactos)
     _seccion(5, "Riesgo de pago y central virtual", "Impacto financiero y energético", "rayo")
