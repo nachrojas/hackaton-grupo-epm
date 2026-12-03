@@ -21,6 +21,24 @@ INYECCION = "#54A24B"
 SEMAFORO = {"verde": "#2E7D32", "amarillo": "#EAB308", "rojo": "#C62828"}
 REFERENCIA = "#6B7280"
 
+# Superficies (punto 02 de la guía visual local): fondo general gris azulado, tarjetas blancas.
+FONDO_APP = "#F4F6F8"
+SUPERFICIE = "#FFFFFF"
+BORDE_NEUTRO = "#DCE3E7"
+FONDO_NEUTRO = "#F1F5F9"  # cuadros explicativos y justificaciones
+SOMBRA = "0 1px 3px rgba(23, 43, 58, 0.06)"
+
+# Estilos globales de la app (se inyectan una vez desde app.py). El fondo gris se pinta en el área de la
+# app y no en el tema: el tema conserva el blanco para que tablas (canvas), controles y gráficos sean blancos.
+# Las tarjetas de Streamlit son contenedores con borde y clave «tarjeta_…» (ver tarjeta()).
+CSS_APP = f"""
+<style>
+[data-testid="stAppViewContainer"], [data-testid="stHeader"] {{background: {FONDO_APP};}}
+[class*="st-key-tarjeta_"] {{background: {SUPERFICIE}; border-color: {BORDE_NEUTRO} !important;
+  border-radius: .5rem; box-shadow: {SOMBRA};}}
+</style>
+"""
+
 def numero(x: float, decimales: int | None = None) -> str:
     """Número en formato es-CO (punto de miles, coma decimal).
 
@@ -44,7 +62,9 @@ def cop(x: float) -> str:
 # Una sola plantilla Plotly para todo (§8.7): base plotly_white con la paleta del proyecto.
 pio.templates["ice_meta"] = go.layout.Template(
     # separators: coma decimal y punto de miles (es-CO), igual que estilo.numero().
-    layout=go.Layout(colorway=[PRIMARIO, *CAPAS.values(), INYECCION, REFERENCIA], separators=",.")
+    # Fondo blanco explícito: los gráficos van sobre superficies blancas (punto 02).
+    layout=go.Layout(colorway=[PRIMARIO, *CAPAS.values(), INYECCION, REFERENCIA], separators=",.",
+                     paper_bgcolor=SUPERFICIE, plot_bgcolor=SUPERFICIE)
 )
 pio.templates.default = "plotly_white+ice_meta"
 
@@ -90,8 +110,9 @@ CSS = """
 <style>
 .ice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;align-items:stretch;margin-bottom:.5rem}
 .ice-grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;align-items:stretch;margin-bottom:.5rem}
-.ice-card{border:1px solid rgba(49,51,63,.2);border-radius:.6rem;padding:1.1rem 1.25rem;height:100%;box-sizing:border-box}
-.ice-sep{border:0;border-top:1px solid rgba(49,51,63,.12);margin:.9rem 0}
+.ice-card{background:#FFFFFF;border:1px solid #DCE3E7;box-shadow:0 1px 3px rgba(23,43,58,.06);border-radius:.6rem;
+  padding:1.1rem 1.25rem;height:100%;box-sizing:border-box}
+.ice-sep{border:0;border-top:1px solid #DCE3E7;margin:.9rem 0}
 .ice-lbl{font-size:.85rem;color:#6B7280}
 .ice-val{font-size:1.55rem;font-weight:600;line-height:1.25;color:#1F2937}
 .ice-uni{font-size:.8rem;color:#6B7280}
@@ -110,7 +131,7 @@ CSS = """
 .ice-comp .ice-lbl{font-size:.8rem}
 .ice-comp .ice-ico{width:36px;height:36px}
 .ice-comp .ice-h{margin:.1rem 0 .2rem}
-.ice-neutro{background:#F3F4F6;border-radius:.5rem;padding:.55rem .75rem}
+.ice-neutro{background:#F1F5F9;border-radius:.5rem;padding:.55rem .75rem}
 .ice-sec-t{font-size:1.25rem;font-weight:600;color:#1F2937;line-height:1.2}
 .ice-sec-s{font-size:.85rem;color:#6B7280}
 .ice-cmp{display:grid;grid-template-columns:7.5rem 1fr 4rem;gap:.6rem;align-items:center;font-size:.85rem;margin:.3rem 0}
@@ -124,6 +145,11 @@ def svg(nombre: str, color: str = PRIMARIO, tam: int = 22) -> str:
               f"stroke='{color}' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>{ICONOS[nombre]}</svg>")
     src = "data:image/svg+xml;base64," + base64.b64encode(dibujo.encode("utf-8")).decode("ascii")
     return f"<img src='{src}' width='{tam}' height='{tam}' style='vertical-align:middle'/>"
+
+
+def tarjeta(clave: str, contenedor=None):
+    """Contenedor con borde de Streamlit con estilo de tarjeta (blanco, borde y sombra sutil de CSS_APP)."""
+    return (contenedor or st).container(border=True, key=f"tarjeta_{clave}")
 
 
 def caja_icono(nombre: str) -> str:

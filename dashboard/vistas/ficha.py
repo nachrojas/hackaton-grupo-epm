@@ -18,6 +18,7 @@ from dashboard.estilo import estado as _estado
 from dashboard.estilo import kpi as _kpi
 from dashboard.estilo import seccion as _seccion
 from dashboard.estilo import svg as _svg
+from dashboard.estilo import tarjeta
 
 NOMBRES_CAPAS = {"permanente": "Permanente", "alta_potencia": "Alta potencia", "motores": "Motores", "resto": "Resto"}
 HORAS = [f"{h:02d}:00" for h in range(24)]
@@ -67,14 +68,14 @@ def _cabecera(h: Hogar, n_hogares: int) -> None:
     circulo = (f"<span style='display:inline-block;width:0.8em;height:0.8em;border-radius:50%;"
                f"background:{color};margin-right:0.35em;vertical-align:middle'></span>")
     c1, c2, c3 = st.columns(3)
-    with c1.container(border=True):
+    with tarjeta("ficha_ice", c1):
         _recuadro("ICE", f"<span style='color:{PRIMARIO}'>{numero(h.ice.total, 1)}</span>"
                          f"<span style='font-size:1.1rem;font-weight:400;opacity:0.6'> / 100</span>",
                   f"Ranking {h.ice.ranking} de {n_hogares}")
-    with c2.container(border=True):
+    with tarjeta("ficha_segmento", c2):
         _recuadro("Segmento", f"{h.segmento.id} · {h.segmento.nombre}",
                   f"Tercil de consumo: {h.segmento.tercil_consumo}")
-    with c3.container(border=True):
+    with tarjeta("ficha_semaforo", c3):
         _recuadro("Semáforo", f"{circulo}{h.semaforo.final.capitalize()}", f"Motivo: {h.semaforo.motivo}")
 
 
@@ -145,7 +146,7 @@ def _meta(h: Hogar) -> None:
     """d. Cumplimiento de la meta CREG: meta, proyección, desviación, gráfico de bala y alerta."""
     m = h.meta_creg
     _seccion(3, "Meta energética CREG", "Identificación del problema frente a El Niño", "meta")
-    with st.container(border=True):
+    with tarjeta("ficha_meta"):
         if not m.aplica:
             texto = ("N/A meta (autogenerador con créditos de energía)" if m.motivo_na == "autogenerador_con_creditos"
                      else "N/A meta (menos de 180 días válidos)")
@@ -431,7 +432,8 @@ def render(artefactos: Artefactos) -> None:
     _seccion(1, "Resumen del hogar", "ICE, segmento y semáforo", "resumen")
     _cabecera(h, len(artefactos.hogares.hogares))
     _seccion(2, "Perfil energético de 24 horas", "Curva de consumo de 24 horas", "perfil")
-    st.plotly_chart(_curva_24h(h, artefactos), width="stretch")
+    with tarjeta("ficha_perfil"):  # gráfico sobre superficie blanca, no suelto sobre el fondo gris
+        st.plotly_chart(_curva_24h(h, artefactos), width="stretch")
     _meta(h)
     _plan(h, artefactos)
     _seccion(5, "Riesgo de pago y central virtual", "Impacto financiero y energético", "rayo")

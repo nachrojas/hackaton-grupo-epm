@@ -11,7 +11,7 @@ import streamlit as st
 
 from contract import reglas
 from contract.schemas import Artefactos
-from dashboard.estilo import CSS, PRIMARIO, REFERENCIA, SEMAFORO, barra, caja_icono, cop, numero, seccion, svg
+from dashboard.estilo import CSS, PRIMARIO, REFERENCIA, SEMAFORO, barra, caja_icono, cop, numero, seccion, svg, tarjeta
 
 ESCENARIOS = ("bajo", "base", "alto")
 NOMBRE_RESPUESTA = {"bajo": "Baja", "base": "Base", "alto": "Alta"}  # «la respuesta» del hogar
@@ -174,7 +174,7 @@ def _simulador(artefactos: Artefactos) -> None:
     seccion(2, f"Simulador {nombre}", "Escenarios de participación en la central virtual "
             + _sin_escala(artefactos), "rayo")
 
-    with st.container(border=True):
+    with tarjeta("impacto_simulador"):
         c1, c2 = st.columns([1, 1], gap="large")
         opciones = list(range(0, 101, 5))
         with c1:
@@ -251,7 +251,7 @@ def _riesgo(artefactos: Artefactos) -> None:
     escala = st.session_state["escala"]
     seccion(3, "Simulador de riesgo tarifario",
             "Escenario editable de estrés tarifario (supuesto de simulación, no cifra oficial)", "personas")
-    with st.container(border=True):
+    with tarjeta("impacto_riesgo"):
         st.select_slider("Alza tarifaria seleccionada", options=p.escenarios.alza_pct, key="alza_pct",
                          format_func=lambda x: f"{numero(x, 1)} %")
         alza = st.session_state["alza_pct"]

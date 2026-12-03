@@ -64,6 +64,7 @@ def _barra_lateral(art) -> None:
 
 def main() -> None:
     st.set_page_config(page_title="ICE Meta", layout="wide")
+    st.markdown(estilo.CSS_APP, unsafe_allow_html=True)  # fondo general y tarjetas, para las 4 vistas
     try:
         config = carga.configuracion()
         art = carga.cargar(config["modo"])
