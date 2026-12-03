@@ -1,5 +1,9 @@
 """Vista 2 · Tabla del ICE (docs/03 §8.4).
 
+a. Tabla de 22 filas ordenada por ICE y descarga de ice_tabla.csv tal cual (escenario base).
+b. ΔF y semáforos de pago y final recalculados con contract.reglas y el alza de la sesión.
+c. Filtros por segmento, color y producto; al seleccionar una fila se abre la Ficha (?hogar=).
+
 Desvío consciente de §8.4 (decisión de Henry, responsable visual): en lugar de los emojis
 🟢🟡🔴, el semáforo es un círculo plano con los colores de la paleta (§8.7), igual que en la
 Ficha por cliente, seguido del color y el motivo en texto oscuro. Como una celda de texto de
@@ -10,9 +14,12 @@ import base64
 import pandas as pd
 import streamlit as st
 
+from contract import reglas
 from contract.schemas import Artefactos
 from dashboard import carga
-from dashboard.estilo import SEMAFORO
+from dashboard.estilo import CSS, SEMAFORO, numero
+
+COLORES = ("verde", "amarillo", "rojo")
 
 
 def _celda_semaforo(color: str, motivo: str) -> str:
@@ -26,42 +33,95 @@ def _celda_semaforo(color: str, motivo: str) -> str:
     return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
 
 
-def _tabla(artefactos: Artefactos) -> pd.DataFrame:
-    motivo = {h.id_service: h.semaforo.motivo for h in artefactos.hogares.hogares}
+def _nombre_corto(nombre_display: str) -> str:
+    """«EPM_A_TU_PUERTA · Recambio Eficiente (Nevera A)» → «Recambio Eficiente» (solo para el filtro)."""
+    return (nombre_display.partition(" · ")[2] or nombre_display).split(" (")[0]
+
+
+def _tabla(artefactos: Artefactos, alza: float) -> pd.DataFrame:
+    """Filas de ice_tabla con ΔF y semáforos recalculados con reglas para el alza dada (§8.4 b)."""
+    u = artefactos.manifest.parametros.umbrales
+    hogares = {h.id_service: h for h in artefactos.hogares.hogares}
     filas = []
     for f in artefactos.ice_tabla:
+        h = hogares[f.id_service]
+        df = reglas.delta_f(h.pago.delta_f_recargo, alza)
+        pago = reglas.semaforo_pago(h.pago.p_mora, df, u)
+        final, motivo = reglas.semaforo_final(h.semaforo.meta, pago)
         filas.append({
             "id": f.id_service,
             "segmento": f"{f.segmento_id} · {f.segmento_nombre}",
             "ice": f.ice, "cb": f.cb, "pf": f.pf, "mm": f.mm, "sp": f.sp,
-            "semaforo": _celda_semaforo(f.semaforo, motivo[f.id_service]),
-            "r": f.r_proyectado, "p_mora": f.p_mora, "delta_f": f.delta_f_base,
+            "semaforo": _celda_semaforo(final, motivo),
+            "color": final,
+            # ΔF en % (como en la Ficha): 0,275 se lee «27,5 %» y no «0,28».
+            "r": f.r_proyectado, "p_mora": f.p_mora, "delta_f": 100 * df,
             "permanente": f.uso_permanente_pct, "alta_potencia": f.uso_alta_potencia_pct,
             "motores": f.uso_motores_pct, "resto": f.uso_resto_pct,
             "kw_flex": f.kw_flex_ventana,
             "productos": [p for p in (f.producto_1, f.producto_2, f.producto_3) if p],
         })
-    return pd.DataFrame(filas).sort_values("ice", ascending=False, kind="stable")
+    # Orden por ICE: el ICE no depende del alza (§7.8), así que el orden no cambia al recalcular.
+    return pd.DataFrame(filas).sort_values("ice", ascending=False, kind="stable").reset_index(drop=True)
+
+
+def _filtros(df: pd.DataFrame) -> pd.DataFrame:
+    """c. Filtros por segmento, color y producto (vacío = sin filtrar)."""
+    productos = sorted({p for lista in df["productos"] for p in lista}, key=_nombre_corto)
+    c1, c2, c3 = st.columns(3)
+    segmentos = c1.multiselect("Segmento", sorted(df["segmento"].unique()), placeholder="Todos")
+    colores = c2.multiselect("Semáforo", [c for c in COLORES if c in set(df["color"])], placeholder="Todos",
+                             format_func=str.capitalize)
+    elegidos = c3.multiselect("Producto", productos, placeholder="Todos", format_func=_nombre_corto)
+    if segmentos:
+        df = df[df["segmento"].isin(segmentos)]
+    if colores:
+        df = df[df["color"].isin(colores)]
+    if elegidos:
+        df = df[df["productos"].apply(lambda lista: any(p in lista for p in elegidos))]
+    return df.reset_index(drop=True)
 
 
 def render(artefactos: Artefactos) -> None:
+    st.markdown(CSS, unsafe_allow_html=True)
     st.header("Tabla del ICE")
+    alza_pct = st.session_state["alza_pct"]
+    alza_base_pct = 100 * artefactos.manifest.parametros.escenarios.alza_base
+    # Qué mueve esta tabla: el alza de la sesión, no la escala ni el escenario (§8.4).
+    st.markdown(
+        "<span class='ice-badge' title='Cada fila es un hogar de la muestra; sus datos no se escalan'>"
+        "Datos por hogar · no cambia con la escala</span> "
+        f"<span class='ice-badge' title='Ajusta el alza en «1 Impacto El Niño»'>"
+        f"Semáforo y ΔF con alza del {numero(alza_pct, 1)} %</span>",
+        unsafe_allow_html=True,
+    )
+    if alza_pct != alza_base_pct:
+        st.info(f"Semáforo recalculado para un alza de {numero(alza_pct, 1)} %", icon=":material/info:")
+
+    df = _filtros(_tabla(artefactos, alza_pct / 100.0))
+    st.caption(f"{len(df)} de {len(artefactos.ice_tabla)} hogares · Selecciona una fila para abrir su ficha.")
     num = st.column_config.NumberColumn
     # ICE en negrita para que sea lo que más destaque de la fila.
-    tabla = _tabla(artefactos).style.set_properties(subset=["ice"], **{"font-weight": "bold"})
-    st.dataframe(
+    tabla = df.style.set_properties(subset=["ice"], **{"font-weight": "bold"})
+    evento = st.dataframe(
         tabla,
         hide_index=True,
         width="stretch",
+        key="tabla_ice_seleccion",
+        on_select="rerun",
+        selection_mode="single-row",
+        column_order=[c for c in df.columns if c != "color"],
         column_config={
             "id": "Hogar",
             "segmento": "Segmento",
             "ice": st.column_config.ProgressColumn("ICE", min_value=0, max_value=100, format="%.1f"),
             "cb": num("CB", format="%.1f"), "pf": num("PF", format="%.1f"),
             "mm": num("MM", format="%.1f"), "sp": num("SP", format="%.1f"),
-            "semaforo": st.column_config.ImageColumn("Semáforo", width="medium"),
-            "r": num("R", format="%.2f"), "p_mora": num("P(mora)", format="%.2f"),
-            "delta_f": num("ΔF", format="%.2f"),
+            "semaforo": st.column_config.ImageColumn(
+                "Semáforo", width="medium", help="Peor entre el riesgo de meta y el de pago (cambia con el alza)"),
+            "r": num("R", format="%.2f", help="Relación proyección / meta CREG"),
+            "p_mora": num("P(mora)", format="%.2f", help="Probabilidad de mora"),
+            "delta_f": num("ΔF %", format="%.1f %%", help="Aumento de la factura = recargo CREG + alza tarifaria"),
             "permanente": num("Permanente %", format="%.1f"),
             "alta_potencia": num("Alta potencia %", format="%.1f"),
             "motores": num("Motores %", format="%.1f"), "resto": num("Resto %", format="%.1f"),
@@ -69,10 +129,19 @@ def render(artefactos: Artefactos) -> None:
             "productos": st.column_config.ListColumn("Productos"),
         },
     )
+    filas = evento.selection.rows if evento else []
+    pagina = st.session_state.get("pagina_ficha")
+    if filas and pagina is not None:
+        hogar = df.iloc[filas[0]]["id"]
+        st.session_state["hogar"] = hogar
+        st.query_params["hogar"] = hogar
+        st.switch_page(pagina)
+
     st.download_button(
         "Descargar CSV",
         data=(carga.carpeta(artefactos) / "ice_tabla.csv").read_bytes(),
         file_name="ice_tabla.csv",
         mime="text/csv",
         icon=":material/download:",
+        help="Entregable oficial: ice_tabla.csv tal cual, en el escenario base.",
     )
