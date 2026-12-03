@@ -278,6 +278,10 @@ artifacts/interim/
 venv/
 __pycache__/
 *.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
 .ipynb_checkpoints/
 .pytest_cache/
 *.sqlite3
@@ -356,7 +360,7 @@ Thumbs.db
 ### 6.1 Convenciones
 - `artifacts/<modo>/` contiene exactamente 6 archivos: `manifest.json`, `ice_tabla.csv`, `hogares.json`, `segmentos.json`, `kpis_nino.json` y `validacion.json`.
 - **Formato:** UTF-8; JSON con indentación 2; CSV separado por `,` y con punto decimal.
-- **Redondeo:** COP sin decimales; MW, MWh y GWh con 6; todo lo demás con 4.
+- **Redondeo:** COP sin decimales; MW, MWh y GWh con 6; todo lo demás con 4. Se redondea antes de derivar: lo que `validate` recalcula con `contract.reglas` (umbrales recalibrados, semáforos, `en_riesgo_base`, `kpis.muestra_22` y sensibilidades) se calcula sobre los campos ya redondeados de `hogares.json` y `manifest`, y después se redondea. Así, un `p_mora` a menos de 5e-5 de un umbral no cambia de color entre el pipeline y `validate`. `por_100k` y `universo_epm` escalan `muestra_22` antes de su redondeo, para no perder precisión.
 - **Unidad por sufijo:** `_kwh`, `_kwh_dia`, `_kwh_mes`, `_w`, `_kw`, `_mw`, `_mwh`, `_gwh`, `_cop`, `_cop_mes`, `_cop_kwh`, `_pct` (0–100), `_n` (conteo). Prefijo `p_` = probabilidad (0–1). `delta_f_*` = fracción de la factura.
 - **Ids:** `id_service` `^H(0[1-9]|1[0-9]|2[0-2])$`; segmento `^S[1-9]$`; arquetipo `^A[1-9]$`.
 - **Enumeraciones:**
@@ -441,6 +445,8 @@ Combinaciones válidas. Es el único lugar donde se definen; se cargan en `contr
 | escalas | `principal` | por_100k | — |
 | general | `dias_mes` | 30 | — |
 
+`contract/parametros.py` expone `parametros_por_defecto() -> Parametros` con estos valores: es el `p` que reciben las etapas del pipeline (§7.0).
+
 ### 6.3 `ice_tabla.csv` (22 filas, ordenadas por `id_service`, columnas en este orden)
 
 | # | Columna | Tipo | Regla |
@@ -473,7 +479,7 @@ Raíz: `{"contract_version": "1.0.0", "hogares": [Hogar × 22]}`, ordenada por `
 | Modelo.campo | Tipo | Regla |
 |---|---|---|
 | Segmento.`id` · `nombre` · `arquetipo_dominante` | str | — |
-| Segmento.`prop_arquetipos` | dict[A → float] | suma 1 ± 1e-6 |
+| Segmento.`prop_arquetipos` | dict[A → float] | suma 1 ± 1e-3 |
 | Segmento.`tercil_consumo` | bajo \| medio \| alto | — |
 | Segmento.`referencia_cb` | segmento \| global | global si el segmento tiene < 3 hogares |
 | Ice.`total` · `cb` · `pf` · `sp` | float 0–100 | — |
@@ -509,7 +515,7 @@ Raíz: `{"contract_version": "1.0.0", "hogares": [Hogar × 22]}`, ordenada por `
 | Usos.`pct` | {permanente, alta_potencia, motores, resto} | suma 100 ± 0,1 |
 | Usos.`kwh_mes` | ídem | suma = `kwh_mes` ± 0,5 % |
 | Usos.`autogeneracion_pct` · `inyeccion_kwh_mes` | float | 0 si no hay inyección |
-| Usos.`perfil_24h_kwh` | {permanente, alta_potencia, motores, resto, total, inyeccion}: list[24] | las 4 capas suman el total por hora ± 1e-6 |
+| Usos.`perfil_24h_kwh` | {permanente, alta_potencia, motores, resto, total, inyeccion}: list[24] | las 4 capas suman el total por hora ± 1e-3 |
 | Vpp.`elegible` | bool | — |
 | Vpp.`kw_ventana` · `kw_flex` | float | — |
 | Vpp.`w_evento` | {bajo, base, alto} | — |
@@ -525,7 +531,7 @@ Raíz: `{"contract_version": "1.0.0", "hogares": [Hogar × 22]}`, ordenada por `
 | Calidad.`conciliacion_error_mediano_pct` · `ciclos_fuera_tolerancia_n` | float · int | — |
 | Calidad.`nilm_cierre_ok` | bool | — |
 
-Ejemplo de un hogar (valores ilustrativos y coherentes entre sí):
+Ejemplo de un hogar (valores ilustrativos y coherentes entre sí; en `recomendaciones` se muestra solo la de prioridad 1, aunque las reglas de §7.9 pueden asignarle hasta 3):
 ```jsonc
 {
   "id_service": "H07",
@@ -580,7 +586,7 @@ Ejemplo de un hogar (valores ilustrativos y coherentes entre sí):
 |---|---|---|
 | `metodo` | {unidad: "dia_hogar", n_curvas, k_evaluados: [{k, silueta}], k_elegido, silueta, estabilidad_ari_media} | — |
 | `curva_referencia_reto` | {valle: {hora: 4, kwh: 0.12}, pico: {hora: 20, kwh: 0.30}} | fija |
-| `arquetipos` | list[{id, nombre, n_dias, pct_dias, hora_pico, curva_norm_24h[24]}] | cada curva suma 1 |
+| `arquetipos` | list[{id, nombre, n_dias, pct_dias, hora_pico, curva_norm_24h[24]}] | cada curva suma 1 ± 2e-3 |
 | `segmentos` | list[{id, nombre, arquetipo, hogares[], n_hogares, curva_kwh_24h[24], kwh_dia_mediana, w_permanente_mediana}] | hogares disjuntos; unión = 22 |
 | `patrones_portafolio` | {meses[18] (2025-04…2026-09), n_hogares_mes[18], kwh_dia_promedio_mes[18], heatmap_mes_hora_kwh[18][24], laboral_24h[24], no_laboral_24h[24]} | solo a nivel portafolio |
 | `correlaciones` | {variables[8], spearman[8][8]} | variables: kwh_dia, w_permanente, e_punta_pct, f_flex_pct, r_proyectado, p_mora, prop_subsidio_pct, ice |
@@ -638,23 +644,23 @@ CLI: `validar <dir> [--publicacion]` y `auditar-repo`. Imprime solo un resumen. 
   - Están los 6 archivos y cada uno parsea con su modelo.
   - `contract_version = 1.0.0`.
   - Ids H01–H22 únicos en `hogares.json` y en `ice_tabla.csv`.
-- **B · Coherencia** (modos `mock`, `parcial` y `real`):
+- **B · Coherencia** (modos `mock`, `parcial` y `real`; toda regla se evalúa con `manifest.parametros`, nunca con constantes del código, porque `p_amarillo` y `p_rojo` cambian entre `mock` y `real`):
   1. `ice_tabla` y `hogares` coinciden en ICE, subíndices, semáforos, `p_mora`, usos y productos.
   2. `ice.total = reglas.ice_total(...)` ± 0,05.
-  3. Los semáforos coinciden con `reglas` evaluadas con `alza_base`.
-  4. Las 4 capas NILM suman el total por hora (± 1e-6), todas ≥ 0, y `usos.pct` suma 100 ± 0,1.
+  3. Los semáforos coinciden exactamente con `reglas` evaluadas con `alza_base` y con `p_amarillo`, `p_rojo`, `tau`, `r_verde` y `r_rojo` de `manifest.parametros` (en `mock`, 0,30 · 0,55; en `real`, los recalibrados de §7.7).
+  4. Las 4 capas NILM suman el total por hora (± 1e-3; peor caso de redondeo: 2,5e-4), todas ≥ 0, y `usos.pct` suma 100 ± 0,1.
   5. Recomendaciones:
      - Entre 1 y 3, con prioridades consecutivas.
      - Combinación válida y `nombre_display` exacto.
      - Impactos ≥ 0 en cada recomendación. `bajo ≤ base ≤ alto` se exige en P1, en las recomendaciones de tipo `evento` y en la suma de las recomendaciones `estructural` del hogar (para `kwh_mes`, `cop_mes` y `w_20h`). En P2 y P3 estructurales no se exige: el tope sobre el remanente puede bajar el tramo `alto`.
-  6. `kpis.muestra_22 = reglas.kpis_bloque(...)` (tolerancia relativa 1e-6); `por_100k` y `universo_epm` escalan solo magnitudes extensivas con `escalar(muestra)` (`clientes_en_riesgo_pct` permanece invariante).
-  7. `sensibilidad_alza` en `alza_pct = alza_base × 100` = KPI muestra/base; `sensibilidad_vpp` con `participacion = participacion_pct / 100` = `reglas.mw_evento`.
-  8. Segmentos disjuntos con unión de 22 hogares; curvas de 24 valores; `prop_arquetipos` suma 1.
+  6. `kpis.muestra_22 = reglas.kpis_bloque(...)`; `por_100k` y `universo_epm` escalan solo magnitudes extensivas con `escalar(muestra)` (`clientes_en_riesgo_pct` permanece invariante). Los conteos coinciden exactamente; cada float `a` coincide con su recálculo `b` si `|a − b| ≤ (1 + f) · 0,5 · 10^(−d) + 1e-9`, con `d` = decimales de `a` según §6.1 (6 en MW, MWh y GWh; 0 en COP; 4 en el resto) y `f` = 0 en `muestra_22`, o escala / `n_hogares` en `por_100k` (100.000 / 22) y `universo_epm` (2.620.000 / 22 por defecto). Una tolerancia relativa fija falla: con MW de muestra ~1e-4, el redondeo a 6 decimales ya da un error relativo de hasta 5e-3.
+  7. `sensibilidad_alza` en `alza_pct = alza_base × 100` = KPI muestra/base; `sensibilidad_vpp` con `participacion = participacion_pct / 100` = `reglas.mw_evento`. Ambas con la tolerancia de B.6 y `f` = 0.
+  8. Segmentos disjuntos con unión de 22 hogares; curvas de 24 valores; cada `curva_norm_24h` suma 1 ± 2e-3 (peor caso de redondeo: 24 × 0,5e-4 = 1,2e-3) y `prop_arquetipos` suma 1 ± 1e-3.
   9. `calidad.huecos_internos_pct = 0` y `duplicados_n = 0`.
   10. Los sha256 y bytes de `manifest.archivos` coinciden.
 - **C · Publicación** (`--publicacion`; también en modo `parcial`):
   1. La carpeta contiene solo los 6 archivos.
-  2. No hay ejes de fechas por hogar: en `hogares.json`, toda lista tiene 24 elementos (perfiles) o ≤ 3 (recomendaciones). Ninguna clave contiene `fecha`, `date` o `timestamp` fuera de esta lista blanca: `manifest.generado_en`, `manifest.fecha_corte`, `kpis_nino.ventana_nino`, `segmentos.patrones_portafolio.meses`, `calidad.inicio_serie` y `calidad.fin_serie`.
+  2. No hay ejes de fechas por hogar: en `hogares.json`, salvo la lista raíz `hogares` (22 elementos), toda lista tiene 24 elementos (perfiles) o ≤ 3 (recomendaciones). Ninguna clave contiene `fecha`, `date` o `timestamp` fuera de esta lista blanca: `manifest.generado_en`, `manifest.fecha_corte`, `kpis_nino.ventana_nino`, `segmentos.patrones_portafolio.meses`, `calidad.inicio_serie` y `calidad.fin_serie`.
   3. Cada archivo pesa < 1 MB.
   4. `modo` es `real` o `parcial`; nunca `mock` dentro de `artifacts/real/`.
 - **D · `auditar-repo`:** `git ls-files` y `git log --all --name-only --format=` no deben contener `data/`, `artifacts/interim/`, `*.zip`, `*.parquet` ni CSV distintos de `artifacts/{mock,real}/ice_tabla.csv`. Imprime OK o la lista de rutas (solo rutas).
@@ -699,9 +705,13 @@ CLI: `validar <dir> [--publicacion]` y `auditar-repo`. Imprime solo un resumen. 
 | ice | `calcular(capas, perfiles, metas, mora, p) -> Indices` |
 | recomendador | `recomendar(datos, capas, perfiles, linea_base, metas, mora, indices, p) -> Planes` |
 | kpis | `calcular(hogares: list[Hogar], p) -> KpisNino` (delega en `contract.reglas`) |
-| export | `exportar(resultados, out_dir: Path, modo: Modo) -> Path` |
+| export | `construir_hogares(datos, ciclos, capas, perfiles, linea_base, metas, mora, indices, planes, p) -> list[Hogar]` · `exportar(resultados: Resultados, out_dir: Path, modo: Modo) -> Path` |
 
-`Datos`, `Capas`, `Perfiles`, etc. son dataclasses internas con DataFrames y no forman parte del contrato. `p` = parámetros de `contract.parametros`.
+`Datos`, `Capas`, `Perfiles`, etc. son dataclasses internas con DataFrames y no forman parte del contrato.
+- **`p`:** `contract.parametros.parametros_por_defecto() -> Parametros` (§6.2.1). `run_all` lo obtiene en diferido si `--hasta` va más allá de `etl`, y solo es obligatorio si va más allá de `ciclos`: mientras T0.5 no exista, `ciclos` recibe `None` porque no usa `p`. Así `--help`, `--hasta etl` y `--hasta ciclos` no dependen de T0.5.
+- **Etapa `kpis`:** `run_all` llama primero a `export.construir_hogares(...)`, que recibe `ciclos` para el bloque `calidad` de cada hogar (§7.2), y luego a `kpis.calcular(hogares, p)`; los KPIs salen de los mismos `Hogar` que el validador recalcula con `reglas.kpis_bloque` (§6.8, §6.9 B.6).
+- **`Resultados`:** dataclass interna de `export.py` con los campos `datos`, `ciclos`, `reporte_ciclos`, `capas`, `perfiles`, `linea_base`, `metas`, `mora`, `indices`, `planes`, `hogares`, `kpis`, `p` y `semilla` (`ICE_SEED`, para `manifest.semilla`). `p` viaja para que `export` escriba `manifest.parametros` (§6.2).
+- **Salida:** `run_all` llama a `exportar(resultados, <ICE_ARTIFACTS_DIR>/real, modo)` con `modo = "parcial"` si se pasa `--parcial` y `"real"` si no; `artifacts/real/` solo admite esos dos modos (§6.9 C.4).
 
 ### 7.1 ETL (`etl.py`)
 1. **Lectura:** tipos explícitos según `docs/01` §6.D. `consumos.date` → datetime sin zona (hora local de Colombia).
@@ -736,6 +746,7 @@ CLI: `validar <dir> [--publicacion]` y `auditar-repo`. Imprime solo un resumen. 
 - **Error:** `error_i = 100 × (kwh_ami_i − kwh_fact_i) / kwh_fact_i`.
 - **Desfase `L* ∈ {0…25}` días:** un único valor global, el que minimiza la mediana de |error|. Todos los L se evalúan sobre **el mismo conjunto de ciclos** (los conciliables con cualquier L del rango), para que el desfase no gane por dejar fuera ciclos difíciles.
 - **Reporte:** L*, error mediano, % de ciclos con |error| < 5 % y n.º fuera de tolerancia (sin fechas ni filas).
+- **Por hogar (`Calidad`):** `conciliacion_error_mediano_pct` (mediana de |error|) y `ciclos_fuera_tolerancia_n` (|error| ≥ 5 %) se calculan sobre los ciclos del hogar con `en_conjunto_comun`, de modo que la suma de `ciclos_fuera_tolerancia_n` de los 22 hogares coincide con `validacion.ciclos.ciclos_fuera_n`.
 - **Por ciclo:**
   - `tarifa_cop_kwh` = `unit_value` de `Energía activa`.
   - `subsidio_cop`, `reactiva_exceso_cop`, `intereses_mora_cop` y `contribucion_cop` = Σ `total` del concepto respectivo.
@@ -1145,26 +1156,26 @@ h. **Calidad:** `cobertura_18m_pct`, `huecos_internos_pct` (0,0 %), error de con
   - `__init__.py` vacíos en `contract/`, `src/icemeta/`, `dashboard/`, `dashboard/vistas/` y `entrega/`, y `contract/parametros.py` solo con `repo_root()` (§4.2), para que T1.1 lo use desde el inicio; Henry lo completa en T0.5;
   - `.gitkeep` en `artifacts/mock/` y `artifacts/real/`, y la carpeta `tests/`;
   - docs/02 con el parche y docs/03.
-- [ ] **T0.2 [Henry]** Revisar y aprobar el PR de T0.1 (≤ 15 min).
-- [ ] **T0.3 [Ignacio]** Mergear T0.1 en `dev` y actualizar `main` (`dev → main`, cerrando también PR #1 para que Claude Project sincronice `docs/02` y `docs/03` desde hoy); crear `feat/pipeline-ice` desde `dev`; instalar el entorno (§4.1); confirmar con `git status` que `data/` no aparece.
-- [ ] **T0.4 [Henry]** Crear `feat/dashboard` desde `dev`; instalar el entorno; verificar `python -c "import icemeta, contract, entrega"`.
-- [ ] **T0.5 [Henry]** Completar `contract/parametros.py` sobre el archivo existente de T0.1, conservando `repo_root()`, con §6.2.1 y la tabla de §6.1; y crear `contract/schemas.py` (§6.2–6.7).
-- [ ] **T0.6 [Henry]** `contract/reglas.py` (§6.8) + `tests/test_reglas.py`, con casos borde: τ exacto, `mm` nulo, empates en umbrales y combinaciones inválidas.
-- [ ] **T0.7 [Henry]** `contract/mock.py` (§6.10); generar y commitear `artifacts/mock/`.
-- [ ] **T0.8 [Henry]** `contract/validate.py` (§6.9) + `tests/test_contract.py`: el mock pasa A + B y un mock alterado falla B.2, B.4 y C.2.
-- [ ] **T0.9 [Henry]** PR `feat/dashboard → dev`: `feat(contract): contrato v1.0.0, reglas y mocks`.
+- [x] **T0.2 [Henry]** Revisar y aprobar el PR de T0.1 (≤ 15 min).
+- [x] **T0.3 [Ignacio]** Mergear T0.1 en `dev` y actualizar `main` (`dev → main`, cerrando también PR #1 para que Claude Project sincronice `docs/02` y `docs/03` desde hoy); crear `feat/pipeline-ice` desde `dev`; instalar el entorno (§4.1); confirmar con `git status` que `data/` no aparece.
+- [x] **T0.4 [Henry]** Crear `feat/dashboard` desde `dev`; instalar el entorno; verificar `python -c "import icemeta, contract, entrega"`.
+- [x] **T0.5 [Henry]** Completar `contract/parametros.py` sobre el archivo existente de T0.1, conservando `repo_root()`, con §6.2.1 y la tabla de §6.1; y crear `contract/schemas.py` (§6.2–6.7).
+- [x] **T0.6 [Henry]** `contract/reglas.py` (§6.8) + `tests/test_reglas.py`, con casos borde: τ exacto, `mm` nulo, empates en umbrales y combinaciones inválidas.
+- [x] **T0.7 [Henry]** `contract/mock.py` (§6.10); generar y commitear `artifacts/mock/`.
+- [x] **T0.8 [Henry]** `contract/validate.py` (§6.9) + `tests/test_contract.py`: el mock pasa A + B y un mock alterado falla B.2, B.4 y C.2.
+- [x] **T0.9 [Henry]** PR `feat/dashboard → dev`: `feat(contract): contrato v1.0.0, reglas y mocks`.
 - [ ] **T0.10 [Ignacio]** Revisar y mergear T0.9; `git merge dev` en `feat/pipeline-ice`.
 
 ### Bloque 1 · v0.2.0 (mar 1 dic · meta 23:00 / 21:00)
-- [ ] **T1.1 [Ignacio]** `config.py` y `run_all.py` con `--hasta` y `--parcial` (§7.0). Puede empezar tras T0.3, en paralelo con la Fase 0.
-- [ ] **T1.2 [Ignacio]** `etl.py` (§7.1) + `tests/test_pipeline.py`: ratio exacto 3,0 en las 345 facturas (`facturas_ratio_no_3_n == 0`), `pct_facturas_suma_ok >= 70.0`, 0 huecos y 0 duplicados, 32/32 en `dias_mora`. Recalcular el máximo de reactiva por factura (§7.1, punto 14).
-- [ ] **T1.3 [Ignacio]** `ciclos.py` (§7.2): L* y conciliación.
-- [ ] **T1.4 [Henry]** Esqueleto del dashboard (§8.1, §8.2, §8.7): `app.py`, `carga.py`, `estilo.py`, `.streamlit/config.toml`, las 4 vistas en la navegación, franjas y barra lateral.
-- [ ] **T1.5 [Henry]** Vista 1 básica: tiles por escala y escenario (§8.3 a).
-- [ ] **T1.6 [Henry]** Vista 2 básica: tabla, semáforo y descarga (§8.4 a).
-- [ ] **T1.7 [Henry]** Vista 3 básica: selector, cabecera y curva de 24 h (§8.5 a–c).
-- [ ] **T1.8 [Henry]** `tests/test_dashboard_smoke.py` (§8.8).
-- [ ] **T1.9 [Henry]** PR `feat/dashboard → dev`.
+- [x] **T1.1 [Ignacio]** `config.py` y `run_all.py` con `--hasta` y `--parcial` (§7.0). Puede empezar tras T0.3, en paralelo con la Fase 0.
+- [x] **T1.2 [Ignacio]** `etl.py` (§7.1) + `tests/test_pipeline.py`: ratio exacto 3,0 en las 345 facturas (`facturas_ratio_no_3_n == 0`), `pct_facturas_suma_ok >= 70.0`, 0 huecos y 0 duplicados, 32/32 en `dias_mora`. Recalcular el máximo de reactiva por factura (§7.1, punto 14).
+- [x] **T1.3 [Ignacio]** `ciclos.py` (§7.2): L* y conciliación.
+- [x] **T1.4 [Henry]** Esqueleto del dashboard (§8.1, §8.2, §8.7): `app.py`, `carga.py`, `estilo.py`, `.streamlit/config.toml`, las 4 vistas en la navegación, franjas y barra lateral.
+- [x] **T1.5 [Henry]** Vista 1 básica: tiles por escala y escenario (§8.3 a).
+- [x] **T1.6 [Henry]** Vista 2 básica: tabla, semáforo y descarga (§8.4 a).
+- [x] **T1.7 [Henry]** Vista 3 básica: selector, cabecera y curva de 24 h (§8.5 a–c).
+- [x] **T1.8 [Henry]** `tests/test_dashboard_smoke.py` (§8.8).
+- [x] **T1.9 [Henry]** PR `feat/dashboard → dev`.
 - [ ] **T1.10 [Ignacio]** PR `feat/pipeline-ice → dev` (ETL y ciclos).
 - [ ] **T1.11 [Ignacio]** Release **v0.2.0** (PR `dev → main` + tag). Criterio:
   - `pytest` en verde;
@@ -1183,12 +1194,12 @@ h. **Calidad:** `cobertura_18m_pct`, `huecos_internos_pct` (0,0 %), error de con
 - [ ] **T2.10 [Ignacio]** `kpis.py` (§7.10).
 - [ ] **T2.4 [Ignacio]** *(Opcional; requiere T2.5, T2.6, la regla base de T2.7 y T2.8–T2.10)* Export preliminar `--parcial` (§7.11, punto 3) con `regla_base` sobre los 22 hogares, para verificar rangos antes de cerrar el modelo logístico.
 - [ ] **T2.11 [Ignacio]** Export real completo + `validar artifacts/real --publicacion` + PR: `feat(export): artefactos reales v1`.
-- [ ] **T2.12 [Henry]** Vista 1 completa (§8.3).
-- [ ] **T2.13 [Henry]** Vista 2 completa (§8.4).
-- [ ] **T2.14 [Henry]** Vista 3 completa (§8.5).
-- [ ] **T2.15 [Henry]** Pulido visual de ejes, etiquetas y casos borde en Vistas 1–3 sobre `artifacts/mock/` (y corte preliminar de T2.4 si existe).
+- [x] **T2.12 [Henry]** Vista 1 completa (§8.3).
+- [x] **T2.13 [Henry]** Vista 2 completa (§8.4).
+- [x] **T2.14 [Henry]** Vista 3 completa (§8.5).
+- [x] **T2.15 [Henry]** Pulido visual de ejes, etiquetas y casos borde en Vistas 1–3 sobre `artifacts/mock/` (y corte preliminar de T2.4 si existe).
 - [ ] **T2.16 [Henry]** Vista 4 (§8.6), recortable según §10.
-- [ ] **T2.17 [Henry]** `entrega/build_entrega.py` (§9.1), probado con mocks.
+- [x] **T2.17 [Henry]** `entrega/build_entrega.py` (§9.1), probado con mocks.
 - [ ] **T2.18 [Henry]** Si el foro cambió un parámetro (T2.1), actualizar `contract/parametros.py` por PR.
 - [ ] **T2.19 [Henry]** Integrar los artefactos reales de T2.11; smoke test en modo real.
 - [ ] **T2.20 [Ignacio]** Release **v0.3.0**. Criterio:
@@ -1252,5 +1263,5 @@ h. **Calidad:** `cobertura_18m_pct`, `huecos_internos_pct` (0,0 %), error de con
 | Recambio Eficiente y Central Virtual | §7.9; `nombre_display` |
 | MW estructurales y por evento por separado | `kpis_nino`, §7.10 |
 | Escalamiento por 100.000 hogares | `reglas.escalar`, `kpis_nino` |
-| Conciliación < 5 % y cierre NILM 100 % | §7.2, §7.3; `validate` B.4 |
+| Conciliación reportada (`L*`, error mediano y ciclos fuera de ±5 %) y cierre NILM 100 % | §7.2, §7.3; `validate` B.4 |
 | Datos sin publicar ni interpolar | §4.3–4.5, §7.1; `validate` C y D |

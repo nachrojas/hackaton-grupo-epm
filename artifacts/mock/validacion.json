@@ -1,0 +1,234 @@
+{
+  "etl": {
+    "facturas_n": 330,
+    "facturas_validas_n": 306,
+    "ratio_dup_concepts": 3.0,
+    "facturas_ratio_no_3_n": 0,
+    "pct_facturas_suma_ok": 74.5,
+    "ratio_dup_platform_payments": 3.0,
+    "horas_n": 266448,
+    "huecos_internos_pct": 0.0,
+    "duplicados_n": 0,
+    "join_dias_mora_ok_n": 30
+  },
+  "ciclos": {
+    "desfase_L_dias": 3,
+    "ciclos_n": 259,
+    "error_mediano_pct": 3.7954,
+    "pct_ciclos_bajo_5": 81.5,
+    "ciclos_fuera_n": 23
+  },
+  "nilm": {
+    "max_error_cierre_kwh": 0.0,
+    "valores_negativos_n": 0,
+    "pct_energia_capa": {
+      "permanente": 39.7005,
+      "alta_potencia": 7.5698,
+      "motores": 9.2237,
+      "resto": 43.506
+    },
+    "pct_ap_en_franjas": 78.0,
+    "pct_motores_madrugada": 6.5
+  },
+  "perfiles": {
+    "k_evaluados": [
+      {
+        "k": 3,
+        "silueta": 0.21
+      },
+      {
+        "k": 4,
+        "silueta": 0.27
+      },
+      {
+        "k": 5,
+        "silueta": 0.24
+      },
+      {
+        "k": 6,
+        "silueta": 0.22
+      },
+      {
+        "k": 7,
+        "silueta": 0.19
+      },
+      {
+        "k": 8,
+        "silueta": 0.18
+      }
+    ],
+    "k_elegido": 4,
+    "silueta": 0.27,
+    "ari_media": 0.86,
+    "ari_min": 0.74
+  },
+  "linea_base": {
+    "cvrmse_pct": 21.4,
+    "sesgo_pct": -1.3,
+    "dias_evaluados_n": 7820
+  },
+  "mora": {
+    "etiquetas": {
+      "base": {
+        "n": 290,
+        "positivos_n": 128,
+        "tasa": 0.4414
+      },
+      "severidad": {
+        "n": 290,
+        "positivos_n": 52,
+        "tasa": 0.1793,
+        "por_condicion": {
+          "atraso_30_n": 24,
+          "dias_mora_n": 30,
+          "intereses_siguiente_n": 18
+        }
+      }
+    },
+    "censuradas_n": 16,
+    "modelo_elegido": "logistica_l2",
+    "variables": [
+      "mora_previa",
+      "atraso_previo_dias",
+      "intereses_mora_cop",
+      "factura_relativa",
+      "prop_subsidio",
+      "pago_digital_previo"
+    ],
+    "coeficientes": [
+      {
+        "variable": "mora_previa",
+        "coef": 0.82,
+        "odds_ratio": 2.2705
+      },
+      {
+        "variable": "atraso_previo_dias",
+        "coef": 0.41,
+        "odds_ratio": 1.5068
+      },
+      {
+        "variable": "intereses_mora_cop",
+        "coef": 0.33,
+        "odds_ratio": 1.391
+      },
+      {
+        "variable": "factura_relativa",
+        "coef": 0.18,
+        "odds_ratio": 1.1972
+      },
+      {
+        "variable": "prop_subsidio",
+        "coef": -0.12,
+        "odds_ratio": 0.8869
+      },
+      {
+        "variable": "pago_digital_previo",
+        "coef": -0.25,
+        "odds_ratio": 0.7788
+      }
+    ],
+    "auc_logo": {
+      "valor": 0.74,
+      "ic95": [
+        0.66,
+        0.81
+      ]
+    },
+    "auc_regla_base": {
+      "valor": 0.67,
+      "ic95": [
+        0.59,
+        0.75
+      ]
+    },
+    "auc_temporal": 0.71,
+    "brier": 0.198,
+    "brier_regla_base": 0.221,
+    "calibracion": [
+      {
+        "bin": 1,
+        "p_media": 0.18,
+        "obs": 0.16,
+        "n": 58
+      },
+      {
+        "bin": 2,
+        "p_media": 0.32,
+        "obs": 0.35,
+        "n": 58
+      },
+      {
+        "bin": 3,
+        "p_media": 0.44,
+        "obs": 0.42,
+        "n": 58
+      },
+      {
+        "bin": 4,
+        "p_media": 0.56,
+        "obs": 0.58,
+        "n": 58
+      },
+      {
+        "bin": 5,
+        "p_media": 0.71,
+        "obs": 0.69,
+        "n": 58
+      }
+    ],
+    "auc_logo_severidad": 0.69,
+    "umbrales": {
+      "p_amarillo": 0.3,
+      "p_rojo": 0.55
+    }
+  },
+  "ice": {
+    "robustez": [
+      {
+        "juego": "iguales",
+        "spearman": 0.9864,
+        "cambian_tercil_n": 0
+      },
+      {
+        "juego": "energia",
+        "spearman": 0.93,
+        "cambian_tercil_n": 4
+      },
+      {
+        "juego": "pago",
+        "spearman": 0.8374,
+        "cambian_tercil_n": 6
+      }
+    ],
+    "anclas": {
+      "b_ratio": [
+        0.7689,
+        1.4121
+      ],
+      "e_punta_pct": [
+        15.0498,
+        23.566
+      ],
+      "f_flex_pct": [
+        4.2889,
+        26.4756
+      ]
+    }
+  },
+  "recomendador": {
+    "por_producto_n": {
+      "EFICIENCIA · Diagnóstico Energético": 14,
+      "SOLAR_COMUNITARIA · Pico Cero EPM (Central Virtual)": 7,
+      "EPM_A_TU_PUERTA · Corrección Reactiva": 2,
+      "EPM_A_TU_PUERTA · Recambio Eficiente (Nevera A)": 9,
+      "PREPAGO · Energía Prepago": 9,
+      "SOLAR_BATERIAS · Paneles + Baterías": 1
+    },
+    "hogares_con_3_n": 7
+  },
+  "cobertura": {
+    "pct_global": 92.3786,
+    "horas_min": 8736,
+    "horas_max": 13104
+  }
+}

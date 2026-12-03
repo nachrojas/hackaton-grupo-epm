@@ -1,0 +1,13 @@
+[theme]
+base = "light"
+primaryColor = "#0F766E"
+# Bordes de las tablas con el color neutro aprobado (punto 02 de la guía visual local).
+dataframeBorderColor = "#DCE3E7"
+# Cabecera de la tabla: fondo neutro y texto #475569 (punto 10). Opciones oficiales del tema; solo hay una
+# tabla nativa en el dashboard (Tabla del ICE).
+dataframeHeaderBackgroundColor = "#F8FAFB"
+dataframeHeaderTextColor = "#475569"
+
+[theme.sidebar]
+# Fondo de la barra lateral (punto 03 de la guía visual local).
+backgroundColor = "#F8FAFB"
