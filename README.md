@@ -31,7 +31,9 @@ Los resultados por 100.000 hogares y para el universo EPM escalan linealmente la
 
 ## 3. Video
 
-⏳ Pendiente: link público de YouTube (≤ 3 min).
+▶️ **[Ver el pitch de ICE Meta en YouTube (≤ 3 min)](https://youtu.be/qG-fAABJ9Bs)**
+
+La demostración del dashboard en el video usa datos sintéticos (`artifacts/mock/`), con el mismo esquema que los datos de EPM.
 
 ## 4. Cómo reproducir
 
