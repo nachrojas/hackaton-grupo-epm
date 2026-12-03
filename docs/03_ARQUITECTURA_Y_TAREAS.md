@@ -1197,7 +1197,7 @@ h. **Calidad:** `cobertura_18m_pct`, `huecos_internos_pct` (0,0 %), error de con
 - [x] **T2.12 [Henry]** Vista 1 completa (§8.3).
 - [x] **T2.13 [Henry]** Vista 2 completa (§8.4).
 - [x] **T2.14 [Henry]** Vista 3 completa (§8.5).
-- [] **T2.15 [Henry]** Pulido visual de ejes, etiquetas y casos borde en Vistas 1–3 sobre `artifacts/mock/` (y corte preliminar de T2.4 si existe).
+- [ ] **T2.15 [Henry]** Pulido visual de ejes, etiquetas y casos borde en Vistas 1–3 sobre `artifacts/mock/` (y corte preliminar de T2.4 si existe).
 - [ ] **T2.16 [Henry]** Vista 4 (§8.6), recortable según §10.
 - [x] **T2.17 [Henry]** `entrega/build_entrega.py` (§9.1), probado con mocks.
 - [ ] **T2.18 [Henry]** Si el foro cambió un parámetro (T2.1), actualizar `contract/parametros.py` por PR.
